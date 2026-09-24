@@ -1,0 +1,666 @@
+{
+  "@@locale": "en",
+  "appTitle": "PinkPath",
+  "@appTitle": {
+    "description": "Application title shown in the OS task switcher."
+  },
+  "switchLanguage": "Translate to Telugu",
+  "@switchLanguage": {
+    "description": "Button that switches to the other language. Named in the CURRENT language, naming the language it switches TO."
+  },
+  "signOutTooltip": "Sign out",
+  "@signOutTooltip": {
+    "description": "Tooltip on the header sign-out icon button."
+  },
+  "backTooltip": "Back",
+  "@backTooltip": {
+    "description": "Tooltip on the onboarding back button."
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Top nav bar label for the home section."
+  },
+  "navLearn": "Learn",
+  "@navLearn": {
+    "description": "Top nav bar label for the learn section."
+  },
+  "navSelfCheck": "Self-check",
+  "@navSelfCheck": {
+    "description": "Top nav bar label for the self-check section."
+  },
+  "navHealthyLiving": "Health",
+  "@navHealthyLiving": {
+    "description": "Top nav bar label for the healthy living section."
+  },
+  "navHelp": "Help",
+  "@navHelp": {
+    "description": "Top nav bar label for the help section."
+  },
+  "volNavSessions": "Sessions",
+  "@volNavSessions": {
+    "description": "Volunteer nav bar label for the sessions section."
+  },
+  "volNavResources": "Resources",
+  "@volNavResources": {
+    "description": "Volunteer nav bar label for the resources section."
+  },
+  "volNavVolunteer": "Volunteer",
+  "@volNavVolunteer": {
+    "description": "Volunteer nav bar label for the volunteer section."
+  },
+  "homeCard1Title": "What is Breast Cancer?",
+  "@homeCard1Title": {
+    "description": "Title of the first Home tab card."
+  },
+  "homeCard1Body": "Breast cancer is a disease in which cells in the breast grow out of control. Knowing the basics — how it develops and who it affects — is the first step toward prevention and early detection.",
+  "@homeCard1Body": {
+    "description": "Body text of the first Home tab card."
+  },
+  "homeCard2Title": "Why Early Detection Matters",
+  "@homeCard2Title": {
+    "description": "Title of the second Home tab card."
+  },
+  "homeCard2StatTitle": "DID YOU KNOW?",
+  "@homeCard2StatTitle": {
+    "description": "Header of the dark stat box on the second Home tab card."
+  },
+  "homeCard2StatBody": "Detecting breast cancer early can increase survival rates up to 90%. Screening saves lives.",
+  "@homeCard2StatBody": {
+    "description": "Body of the dark stat box on the second Home tab card."
+  },
+  "homeCard2SideBody": "Early detection greatly improves treatment success and recovery.",
+  "@homeCard2SideBody": {
+    "description": "Paragraph beside the stat box on the second Home tab card."
+  },
+  "homeCard3Title": "How The App Helps You",
+  "@homeCard3Title": {
+    "description": "Title of the third Home tab card."
+  },
+  "homeCard3Body": "PinkPath guides you through self-check reminders, healthy-living tips, and trusted information so you can take charge of your breast health with confidence.",
+  "@homeCard3Body": {
+    "description": "Body text of the third Home tab card."
+  },
+  "mythVsFactTitle": "MYTH VS FACT CARDS",
+  "@mythVsFactTitle": {
+    "description": "Heading of the myth vs fact cards screen."
+  },
+  "mythVsFactSubtitle": "Tap a card to flip it and reveal the fact.",
+  "@mythVsFactSubtitle": {
+    "description": "Instruction under the myth vs fact heading."
+  },
+  "mythLabel": "MYTH",
+  "@mythLabel": {
+    "description": "Header strip label on the front (myth) side of a flip card."
+  },
+  "factLabel": "FACT",
+  "@factLabel": {
+    "description": "Header strip label on the back (fact) side of a flip card."
+  },
+  "myth1": "Only women with a family history get breast cancer.",
+  "@myth1": {
+    "description": "Myth side of card 1."
+  },
+  "fact1": "Most people diagnosed with breast cancer have no family history of it at all.",
+  "@fact1": {
+    "description": "Fact side of card 1."
+  },
+  "myth2": "A mammogram causes breast cancer to spread.",
+  "@myth2": {
+    "description": "Myth side of card 2."
+  },
+  "fact2": "Mammograms use a very low dose of radiation and do not cause cancer to spread.",
+  "@fact2": {
+    "description": "Fact side of card 2."
+  },
+  "myth3": "Breast cancer always causes a noticeable lump.",
+  "@myth3": {
+    "description": "Myth side of card 3."
+  },
+  "fact3": "Early breast cancer often has no symptoms at all, which is why screening matters.",
+  "@fact3": {
+    "description": "Fact side of card 3."
+  },
+  "myth4": "Men cannot get breast cancer.",
+  "@myth4": {
+    "description": "Myth side of card 4."
+  },
+  "fact4": "Men have breast tissue too and can develop breast cancer.",
+  "@fact4": {
+    "description": "Fact side of card 4."
+  },
+  "myth5": "Wearing an underwire bra increases your risk of breast cancer.",
+  "@myth5": {
+    "description": "Myth side of card 5."
+  },
+  "fact5": "There is no scientific evidence linking bra style or underwire to breast cancer risk.",
+  "@fact5": {
+    "description": "Fact side of card 5."
+  },
+  "selfCheckHeaderTitle": "SELF-CHECK",
+  "@selfCheckHeaderTitle": {
+    "description": "Heading of the self-check page."
+  },
+  "selfCheckSubtitle": "Do this self-check each month to help you notice any unusual changes and take action early if needed!",
+  "@selfCheckSubtitle": {
+    "description": "Instruction under the self-check heading."
+  },
+  "selfCheckStep1Video": "Doctor-led self examination video step 1\n(short video — add the real asset here)",
+  "@selfCheckStep1Video": {
+    "description": "Video slot description for self-check step 1."
+  },
+  "selfCheckStep2Video": "Doctor-led self examination video step 2\n(short video — add the real asset here)\n\nContinue with a checkpoint question, and so on for as many steps as there are for an effective examination.",
+  "@selfCheckStep2Video": {
+    "description": "Video slot description for self-check step 2."
+  },
+  "selfCheckCheckpointLabel": "Checkpoint Question {number}:",
+  "@selfCheckCheckpointLabel": {
+    "description": "Heading for a checkpoint quiz, with the step number.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "selfCheckPrompt1": "What should you do first? (ex)",
+  "@selfCheckPrompt1": {
+    "description": "Checkpoint question prompt for self-check step 1."
+  },
+  "selfCheckOption1a": "Stand in front of a mirror",
+  "@selfCheckOption1a": {
+    "description": "Checkpoint 1, option A (correct)."
+  },
+  "selfCheckOption1b": "Lie down immediately",
+  "@selfCheckOption1b": {
+    "description": "Checkpoint 1, option B."
+  },
+  "selfCheckOption1c": "Start exercising",
+  "@selfCheckOption1c": {
+    "description": "Checkpoint 1, option C."
+  },
+  "selfCheckOption1d": "Call a friend",
+  "@selfCheckOption1d": {
+    "description": "Checkpoint 1, option D."
+  },
+  "selfCheckFootNote1": "If you notice any unusual changes during your self-check, such as a lump, swelling, skin changes, or nipple changes, consult a healthcare professional.",
+  "@selfCheckFootNote1": {
+    "description": "First guidance note at the bottom of the self-check page."
+  },
+  "selfCheckFootNote2": "You can review the Symptoms page for more information. Early action can make a difference.",
+  "@selfCheckFootNote2": {
+    "description": "Second guidance note at the bottom of the self-check page."
+  },
+  "selfCheckQuizCorrect": "Correct!",
+  "@selfCheckQuizCorrect": {
+    "description": "Shown when the correct checkpoint option is tapped."
+  },
+  "selfCheckQuizWrong": "Not quite — try again.",
+  "@selfCheckQuizWrong": {
+    "description": "Shown when an incorrect checkpoint option is tapped."
+  },
+  "symptomsTitle": "SYMPTOMS OF BREAST CANCER",
+  "@symptomsTitle": {
+    "description": "Heading of the symptoms page."
+  },
+  "symptomsImportantNote": "Important: Having one or more of these symptoms does not necessarily mean a person has breast cancer. However, any unusual or persistent changes should be discussed with a healthcare professional as early detection can significantly improve outcomes!",
+  "@symptomsImportantNote": {
+    "description": "Closing note on the symptoms page."
+  },
+  "symptom1Label": "Nipple Turning Inward (Nipple Retraction)",
+  "@symptom1Label": {
+    "description": "Label of symptom 1."
+  },
+  "symptom1Desc": "A nipple that suddenly begins to turn inward or change its usual position may be a warning sign of changes occurring within the breast tissue.",
+  "@symptom1Desc": {
+    "description": "Description of symptom 1."
+  },
+  "symptom2Label": "Nipple Discharge",
+  "@symptom2Label": {
+    "description": "Label of symptom 2."
+  },
+  "symptom2Desc": "Unusual discharge from the nipple, especially if it is bloody or occurs without squeezing, should be checked by a healthcare professional.",
+  "@symptom2Desc": {
+    "description": "Description of symptom 2."
+  },
+  "symptom3Label": "Lump in the Underarm Area",
+  "@symptom3Label": {
+    "description": "Label of symptom 3."
+  },
+  "symptom3Desc": "A lump or swelling in the underarm area may indicate enlarged lymph nodes, which can sometimes be associated with breast cancer.",
+  "@symptom3Desc": {
+    "description": "Description of symptom 3."
+  },
+  "symptom4Label": "Swelling of Part of the Breast",
+  "@symptom4Label": {
+    "description": "Label of symptom 4."
+  },
+  "symptom4Desc": "Swelling in one area of the breast may occur even if no distinct lump is felt and can indicate underlying changes in breast tissue.",
+  "@symptom4Desc": {
+    "description": "Description of symptom 4."
+  },
+  "symptom5Label": "Swelling of All the Breast",
+  "@symptom5Label": {
+    "description": "Label of symptom 5."
+  },
+  "symptom5Desc": "Unexplained enlargement or swelling of the entire breast can be a symptom of certain types of breast cancer and should not be ignored.",
+  "@symptom5Desc": {
+    "description": "Description of symptom 5."
+  },
+  "symptom6Label": "Skin Dimpling",
+  "@symptom6Label": {
+    "description": "Label of symptom 6."
+  },
+  "symptom6Desc": "The skin may appear puckered, dimpled, or resemble the texture of an orange peel due to changes beneath the surface of the breast.",
+  "@symptom6Desc": {
+    "description": "Description of symptom 6."
+  },
+  "symptom7Label": "Breast or Nipple Pain",
+  "@symptom7Label": {
+    "description": "Label of symptom 7."
+  },
+  "symptom7Desc": "Persistent pain in the breast or nipple that does not go away and has no obvious cause should be evaluated by a medical professional.",
+  "@symptom7Desc": {
+    "description": "Description of symptom 7."
+  },
+  "symptom8Label": "Skin Irritation",
+  "@symptom8Label": {
+    "description": "Label of symptom 8."
+  },
+  "symptom8Desc": "Redness, rash-like changes, thickening, or irritation of the breast skin may be a sign of an underlying breast condition and should be examined.",
+  "@symptom8Desc": {
+    "description": "Description of symptom 8."
+  },
+  "helpTitle": "Help",
+  "@helpTitle": {
+    "description": "Heading of the help page."
+  },
+  "helpBody": "If you notice any unusual changes, such as a lump, swelling, skin changes, nipple changes, or unusual discharge (refer to Symptoms and Self-Check pages), please consult a healthcare professional. Early action can make a difference.",
+  "@helpBody": {
+    "description": "Intro paragraph on the help page."
+  },
+  "helpSection1Title": "Government hospitals:",
+  "@helpSection1Title": {
+    "description": "Title of the first help resource box."
+  },
+  "helpSection2Subtitle": "Need support or have questions?",
+  "@helpSection2Subtitle": {
+    "description": "Lead-in question above the second help resource box."
+  },
+  "helpSection2Title": "Contact SLCF:",
+  "@helpSection2Title": {
+    "description": "Title of the second help resource box."
+  },
+  "helpDetailsComingSoon": "Details coming soon.",
+  "@helpDetailsComingSoon": {
+    "description": "Placeholder shown in a help resource box with no items yet."
+  },
+  "exercisesTitle": "EXERCISES",
+  "@exercisesTitle": {
+    "description": "Heading of the healthy living page."
+  },
+  "exercisesIntro": "Physical activity has been associated with reductions in risk of breast cancer among both premenopausal and postmenopausal women.\n\nDo these exercises every ___ to stay active, maintain a healthy lifestyle, and support your overall well-being.",
+  "@exercisesIntro": {
+    "description": "Intro paragraph on the healthy living page. The \"___\" blank needs a real frequency once decided."
+  },
+  "exerciseVideoPlaceholder": "(Silent video of professional showing the exercise step by step)",
+  "@exerciseVideoPlaceholder": {
+    "description": "Placeholder note in each exercise video slot."
+  },
+  "exerciseHeading": "EXERCISE {number}: {name}",
+  "@exerciseHeading": {
+    "description": "Heading of one exercise entry, with its number and name.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exercisePlaceholderName": "(name)",
+  "@exercisePlaceholderName": {
+    "description": "Placeholder exercise name until real exercises are decided."
+  },
+  "exercisePlaceholderInstruction": "(any instuction eg: do 30 times)",
+  "@exercisePlaceholderInstruction": {
+    "description": "Placeholder exercise instruction until real exercises are decided."
+  },
+  "gettingStartedTitle": "Let's get started!",
+  "@gettingStartedTitle": {
+    "description": "Heading of the onboarding page."
+  },
+  "onboardingSubtitle": "Choose how you'd like to continue.",
+  "@onboardingSubtitle": {
+    "description": "Subtitle under the onboarding title."
+  },
+  "userCardTitle": "User",
+  "@userCardTitle": {
+    "description": "Title on the User mode card."
+  },
+  "userCardDescription": "Learn about breast health and early detection.",
+  "@userCardDescription": {
+    "description": "Description on the User mode card."
+  },
+  "volunteerCardTitle": "Volunteer",
+  "@volunteerCardTitle": {
+    "description": "Title on the Volunteer mode card."
+  },
+  "volunteerCardDescription": "Spread awareness and support women's health.",
+  "@volunteerCardDescription": {
+    "description": "Description on the Volunteer mode card."
+  },
+  "continueWithGoogle": "Continue with Google",
+  "@continueWithGoogle": {
+    "description": "Label of the Google sign-in button."
+  },
+  "agreeToTermsPrefix": "By continuing, you agree to our",
+  "@agreeToTermsPrefix": {
+    "description": "Text before the Terms of Service / Privacy Policy links."
+  },
+  "andConnector": "and",
+  "@andConnector": {
+    "description": "The word \"and\" joining the two legal links."
+  },
+  "termsOfServiceLink": "Terms of Service",
+  "@termsOfServiceLink": {
+    "description": "The \"Terms of Service\" link text."
+  },
+  "privacyPolicyLink": "Privacy Policy",
+  "@privacyPolicyLink": {
+    "description": "The \"Privacy Policy\" link text."
+  },
+  "googleSignInFailed": "Google sign-in failed. Please try again.",
+  "@googleSignInFailed": {
+    "description": "Shown if the Google sign-in flow fails or throws an error."
+  },
+  "accountModeMismatchError": "This email is already registered as {mode}. Tap Continue with Google again and choose \"Add another account\" to sign in with a different one.",
+  "@accountModeMismatchError": {
+    "description": "Shown when an existing account tries to sign in under the other mode (User vs Volunteer) than what it's already registered as.",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "legalPageComingSoon": "Coming soon.",
+  "@legalPageComingSoon": {
+    "description": "Shown when tapping the Terms of Service / Privacy Policy links, since those pages don't exist yet."
+  },
+  "signInWithEmailLink": "or sign in with email",
+  "@signInWithEmailLink": {
+    "description": "Link under each card's Google button that expands the email/password form."
+  },
+  "emailFieldHint": "Email address",
+  "@emailFieldHint": {
+    "description": "Hint text of the inline email field."
+  },
+  "passwordFieldHint": "Password",
+  "@passwordFieldHint": {
+    "description": "Hint text of the inline password field."
+  },
+  "emailContinueButton": "Continue",
+  "@emailContinueButton": {
+    "description": "Submit button inside the inline email form."
+  },
+  "emailRequiredError": "Please enter your email.",
+  "@emailRequiredError": {
+    "description": "Validation error: empty email field."
+  },
+  "invalidEmailError": "Please enter a valid email address.",
+  "@invalidEmailError": {
+    "description": "Shown when Firebase rejects the email as malformed."
+  },
+  "passwordRequiredError": "Please enter your password.",
+  "@passwordRequiredError": {
+    "description": "Validation error: empty password field."
+  },
+  "weakPasswordError": "Password should be at least 6 characters.",
+  "@weakPasswordError": {
+    "description": "Shown when creating a new account with too short a password."
+  },
+  "wrongPasswordError": "Incorrect password. Please try again.",
+  "@wrongPasswordError": {
+    "description": "Shown when the password doesn't match an existing account."
+  },
+  "emailSignInFailedError": "Sign-in failed. Please check your email and password and try again.",
+  "@emailSignInFailedError": {
+    "description": "Generic fallback error for email/password sign-in failures not covered by a more specific message."
+  },
+  "appTagline": "Breast Cancer App",
+  "@appTagline": {
+    "description": "Tagline under the logo on the splash screen."
+  },
+  "knowledgeAwareness": "Knowledge. Awareness.",
+  "@knowledgeAwareness": {
+    "description": "First line of the splash screen slogan."
+  },
+  "strongerTogether": "Stronger Together.",
+  "@strongerTogether": {
+    "description": "Second line of the splash screen slogan."
+  },
+  "getStarted": "Get Started",
+  "@getStarted": {
+    "description": "Label of the splash screen's main button."
+  },
+  "privacyFooter": "Your health. Your privacy.\nWe're here to support you.",
+  "@privacyFooter": {
+    "description": "Footer note on the splash screen."
+  },
+  "ourMissionTitle": "Our Mission",
+  "@ourMissionTitle": {
+    "description": "Title of the third Volunteer home section."
+  },
+  "volunteerContentComingSoon": "Content coming soon.",
+  "@volunteerContentComingSoon": {
+    "description": "Placeholder shown in a Volunteer home section with no body copy yet."
+  },
+  "volunteerAwarenessStatBody": "For every two women newly diagnosed with breast cancer, one woman dies of it in India.",
+  "@volunteerAwarenessStatBody": {
+    "description": "Statistic shown in the \"Did You Know?\" awareness box on the Volunteer home page. Reuses homeCard2StatTitle for the \"DID YOU KNOW?\" header."
+  },
+  "resourcesTabMythVsFacts": "Myth vs Facts",
+  "@resourcesTabMythVsFacts": {
+    "description": "Resources tab sub-nav label for the myth vs facts page."
+  },
+  "resourcesTabQuestions": "Common Questions",
+  "@resourcesTabQuestions": {
+    "description": "Resources tab sub-nav label for the FAQ page."
+  },
+  "faqTitle": "COMMON QUESTIONS",
+  "@faqTitle": {
+    "description": "Heading of the FAQ page."
+  },
+  "faqQuestion1Example": "Does every lump mean cancer? (ex)",
+  "@faqQuestion1Example": {
+    "description": "Sample FAQ question 1 — a placeholder example, not a real answer yet."
+  },
+  "sessionsTabPreQuiz": "Pre-Quiz",
+  "@sessionsTabPreQuiz": {
+    "description": "Sessions tab sub-nav label for the pre-session quiz."
+  },
+  "sessionsTabPostQuiz": "Post-Quiz",
+  "@sessionsTabPostQuiz": {
+    "description": "Sessions tab sub-nav label for the post-session quiz."
+  },
+  "preSessionQuizTitle": "PRE-SESSION QUIZ",
+  "@preSessionQuizTitle": {
+    "description": "Heading of the pre-session quiz page."
+  },
+  "postSessionQuizTitle": "POST-SESSION QUIZ",
+  "@postSessionQuizTitle": {
+    "description": "Heading of the post-session quiz page."
+  },
+  "sessionQuizQ1Prompt": "Does breast cancer affect only older women?",
+  "@sessionQuizQ1Prompt": {
+    "description": "Sample session quiz question 1 (True/False). Currently shared by both pre- and post-session quizzes."
+  },
+  "sessionQuizQ2Prompt": "Which of the following should be checked by a healthcare professional?",
+  "@sessionQuizQ2Prompt": {
+    "description": "Sample session quiz question 2 (multiple choice)."
+  },
+  "sessionQuizQ2OptionA": "New lump",
+  "@sessionQuizQ2OptionA": {
+    "description": "Session quiz question 2, option A."
+  },
+  "sessionQuizQ2OptionB": "Unusual swelling",
+  "@sessionQuizQ2OptionB": {
+    "description": "Session quiz question 2, option B."
+  },
+  "sessionQuizQ2OptionC": "Nipple changes",
+  "@sessionQuizQ2OptionC": {
+    "description": "Session quiz question 2, option C."
+  },
+  "sessionQuizQ2OptionD": "All of the above",
+  "@sessionQuizQ2OptionD": {
+    "description": "Session quiz question 2, option D (correct)."
+  },
+  "sessionQuizMoreComingSoon": "More questions coming soon.",
+  "@sessionQuizMoreComingSoon": {
+    "description": "Placeholder shown for the remaining, not-yet-authored quiz questions."
+  },
+  "volunteerPageTitle": "VOLUNTEER",
+  "@volunteerPageTitle": {
+    "description": "Heading of the Volunteer tab page."
+  },
+  "volunteerWhyHeading": "Why Volunteer? / Why Volunteers Matter",
+  "@volunteerWhyHeading": {
+    "description": "Subheading on the Volunteer tab page."
+  },
+  "volunteerNowHeading": "Volunteer Now!",
+  "@volunteerNowHeading": {
+    "description": "Call-to-action heading on the Volunteer tab page."
+  },
+  "volunteerFormComingSoon": "Coming Soon!",
+  "@volunteerFormComingSoon": {
+    "description": "Shown in place of the sign-up form/link until it's ready."
+  },
+  "learnTabMythVsFact": "Myth vs Fact",
+  "@learnTabMythVsFact": {
+    "description": "Learn tab sub-nav label for Myth vs Fact."
+  },
+  "learnTabBreastCancer": "Breast Cancer",
+  "@learnTabBreastCancer": {
+    "description": "Learn tab sub-nav label for the Breast Cancer symptoms list."
+  },
+  "learnTabSurvivor": "Survivor",
+  "@learnTabSurvivor": {
+    "description": "Learn tab sub-nav label for Survivors' Stories."
+  },
+  "learnTabKnowledge": "Knowledge",
+  "@learnTabKnowledge": {
+    "description": "Learn tab sub-nav label for Knowledge Checks."
+  },
+  "healthTabDietGuide": "Diet Guide",
+  "@healthTabDietGuide": {
+    "description": "Health tab sub-nav label for the Diet Guide."
+  },
+  "healthTabExercises": "Exercises",
+  "@healthTabExercises": {
+    "description": "Health tab sub-nav label for Exercises."
+  },
+  "healthTabLifeStyle": "Life Style",
+  "@healthTabLifeStyle": {
+    "description": "Health tab sub-nav label for Life Style."
+  },
+  "dietGuideTitle": "DIET GUIDE",
+  "@dietGuideTitle": {
+    "description": "Heading of the Diet Guide page."
+  },
+  "dietGuideDosHeader": "DO'S OF A DIET",
+  "@dietGuideDosHeader": {
+    "description": "Green header of the \"do's\" list."
+  },
+  "dietGuideDontsHeader": "DON'TS OF A DIET",
+  "@dietGuideDontsHeader": {
+    "description": "Red header of the \"don'ts\" list."
+  },
+  "lifeStyleTitle": "Importance of maintaining a healthy lifestyle",
+  "@lifeStyleTitle": {
+    "description": "Heading of the Life Style page."
+  },
+  "lifeStyleEnglishLabel": "English:",
+  "@lifeStyleEnglishLabel": {
+    "description": "Label above the English-language animation slot."
+  },
+  "lifeStyleTeluguLabel": "Telugu:",
+  "@lifeStyleTeluguLabel": {
+    "description": "Label above the Telugu-language animation slot."
+  },
+  "animationPlaceholder": "(Insert animation)",
+  "@animationPlaceholder": {
+    "description": "Placeholder shown in an empty animation slot."
+  },
+  "survivorPageTitle": "Survivors' Stories",
+  "@survivorPageTitle": {
+    "description": "Heading of the Survivors' Stories page."
+  },
+  "survivorImagePlaceholder": "Image\n(maybe)",
+  "@survivorImagePlaceholder": {
+    "description": "Placeholder label for a survivor story's image slot."
+  },
+  "survivorBodyPlaceholder": "(Video or text)",
+  "@survivorBodyPlaceholder": {
+    "description": "Placeholder label for a survivor story's video/text content slot."
+  },
+  "knowledgeChecksTitle": "KNOWLEDGE CHECKS",
+  "@knowledgeChecksTitle": {
+    "description": "Heading of the Knowledge Checks page."
+  },
+  "knowledgeCheckLabel": "Knowledge check {number}",
+  "@knowledgeCheckLabel": {
+    "description": "Header of one knowledge check, with its number.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "knowledgeCheckHint": "(click and dropdown of questions appear)",
+  "@knowledgeCheckHint": {
+    "description": "Instruction under each knowledge check's header."
+  },
+  "knowledgeQuestionsComingSoon": "More questions coming soon.",
+  "@knowledgeQuestionsComingSoon": {
+    "description": "Placeholder shown when an empty knowledge check is expanded."
+  },
+  "knowledgeMoreQuestionsNote": "(10 such questions in each knowledge check)",
+  "@knowledgeMoreQuestionsNote": {
+    "description": "Note shown under the first knowledge check's sample questions."
+  },
+  "trueLabel": "True",
+  "@trueLabel": {
+    "description": "A True/False question's \"True\" option."
+  },
+  "falseLabel": "False",
+  "@falseLabel": {
+    "description": "A True/False question's \"False\" option."
+  },
+  "knowledgeQ1Prompt": "Breast cancer only affects older women.",
+  "@knowledgeQ1Prompt": {
+    "description": "Knowledge check 1, sample question 1 (True/False)."
+  },
+  "knowledgeQ2Prompt": "Which of these may be a warning sign?",
+  "@knowledgeQ2Prompt": {
+    "description": "Knowledge check 1, sample question 2 (multiple choice)."
+  },
+  "knowledgeQ2OptionA": "Lump",
+  "@knowledgeQ2OptionA": {
+    "description": "Knowledge check 1, question 2, option A (correct)."
+  },
+  "knowledgeQ2OptionB": "Headache",
+  "@knowledgeQ2OptionB": {
+    "description": "Knowledge check 1, question 2, option B."
+  },
+  "knowledgeQ2OptionC": "Fever",
+  "@knowledgeQ2OptionC": {
+    "description": "Knowledge check 1, question 2, option C."
+  },
+  "knowledgeQ2OptionD": "Cold",
+  "@knowledgeQ2OptionD": {
+    "description": "Knowledge check 1, question 2, option D."
+  },
+  "knowledgeQ3Prompt": "If you notice unusual changes, should you ignore them if they do not hurt?",
+  "@knowledgeQ3Prompt": {
+    "description": "Knowledge check 1, sample question 3 (True/False)."
+  }
+}
