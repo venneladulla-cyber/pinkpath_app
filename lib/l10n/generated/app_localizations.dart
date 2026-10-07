@@ -650,66 +650,6 @@ abstract class AppLocalizations {
   /// **'Coming soon.'**
   String get legalPageComingSoon;
 
-  /// Link under each card's Google button that expands the email/password form.
-  ///
-  /// In en, this message translates to:
-  /// **'or sign in with email'**
-  String get signInWithEmailLink;
-
-  /// Hint text of the inline email field.
-  ///
-  /// In en, this message translates to:
-  /// **'Email address'**
-  String get emailFieldHint;
-
-  /// Hint text of the inline password field.
-  ///
-  /// In en, this message translates to:
-  /// **'Password'**
-  String get passwordFieldHint;
-
-  /// Submit button inside the inline email form.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue'**
-  String get emailContinueButton;
-
-  /// Validation error: empty email field.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter your email.'**
-  String get emailRequiredError;
-
-  /// Shown when Firebase rejects the email as malformed.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter a valid email address.'**
-  String get invalidEmailError;
-
-  /// Validation error: empty password field.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter your password.'**
-  String get passwordRequiredError;
-
-  /// Shown when creating a new account with too short a password.
-  ///
-  /// In en, this message translates to:
-  /// **'Password should be at least 6 characters.'**
-  String get weakPasswordError;
-
-  /// Shown when the password doesn't match an existing account.
-  ///
-  /// In en, this message translates to:
-  /// **'Incorrect password. Please try again.'**
-  String get wrongPasswordError;
-
-  /// Generic fallback error for email/password sign-in failures not covered by a more specific message.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign-in failed. Please check your email and password and try again.'**
-  String get emailSignInFailedError;
-
   /// Tagline under the logo on the splash screen.
   ///
   /// In en, this message translates to:
@@ -805,48 +745,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'POST-SESSION QUIZ'**
   String get postSessionQuizTitle;
-
-  /// Sample session quiz question 1 (True/False). Currently shared by both pre- and post-session quizzes.
-  ///
-  /// In en, this message translates to:
-  /// **'Does breast cancer affect only older women?'**
-  String get sessionQuizQ1Prompt;
-
-  /// Sample session quiz question 2 (multiple choice).
-  ///
-  /// In en, this message translates to:
-  /// **'Which of the following should be checked by a healthcare professional?'**
-  String get sessionQuizQ2Prompt;
-
-  /// Session quiz question 2, option A.
-  ///
-  /// In en, this message translates to:
-  /// **'New lump'**
-  String get sessionQuizQ2OptionA;
-
-  /// Session quiz question 2, option B.
-  ///
-  /// In en, this message translates to:
-  /// **'Unusual swelling'**
-  String get sessionQuizQ2OptionB;
-
-  /// Session quiz question 2, option C.
-  ///
-  /// In en, this message translates to:
-  /// **'Nipple changes'**
-  String get sessionQuizQ2OptionC;
-
-  /// Session quiz question 2, option D (correct).
-  ///
-  /// In en, this message translates to:
-  /// **'All of the above'**
-  String get sessionQuizQ2OptionD;
-
-  /// Placeholder shown for the remaining, not-yet-authored quiz questions.
-  ///
-  /// In en, this message translates to:
-  /// **'More questions coming soon.'**
-  String get sessionQuizMoreComingSoon;
 
   /// Heading of the Volunteer tab page.
   ///
@@ -1057,6 +955,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'If you notice unusual changes, should you ignore them if they do not hurt?'**
   String get knowledgeQ3Prompt;
+
+  /// Link under each card's Google button that opens Android's add-account screen, so a new Google account can be created and then picked in the sign-in popup.
+  ///
+  /// In en, this message translates to:
+  /// **'New to Google? Create a Google account'**
+  String get createGoogleAccountLink;
+
+  /// Shown if the add-account screen could not be launched.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the add-account screen. Please add a Google account from your device Settings.'**
+  String get addAccountOpenFailed;
+
+  /// Title of the logout confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logoutDialogTitle;
+
+  /// Body text of the logout confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout?'**
+  String get logoutDialogMessage;
+
+  /// Button that confirms logging out.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get logoutDialogConfirm;
+
+  /// Button that dismisses the logout confirmation without logging out.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get logoutDialogCancel;
+
+  /// Admin button and editor title for adding a quiz question.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Question'**
+  String get addQuestionLabel;
+
+  /// Admin edit-button tooltip and editor title for changing a quiz question.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Question'**
+  String get editQuestionLabel;
+
+  /// Label of the English question field in the quiz editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Question (English)'**
+  String get questionEnglishLabel;
+
+  /// Label of the Telugu question field in the quiz editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Question (Telugu)'**
+  String get questionTeluguLabel;
+
+  /// Header of one answer option in the quiz editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Option {number}'**
+  String optionNumberLabel(int number);
+
+  /// Label of an option's English text field.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get optionEnglishLabel;
+
+  /// Label of an option's Telugu text field.
+  ///
+  /// In en, this message translates to:
+  /// **'Telugu'**
+  String get optionTeluguLabel;
+
+  /// Instruction above the option list in the quiz editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the circle beside the correct answer.'**
+  String get correctAnswerHint;
+
+  /// Button in the quiz editor that adds another answer option.
+  ///
+  /// In en, this message translates to:
+  /// **'Add option'**
+  String get addOptionButton;
+
+  /// Tooltip on the button that removes an answer option.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove option'**
+  String get removeOptionTooltip;
+
+  /// Button that saves a quiz question to Firestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveButton;
+
+  /// Shown on a quiz page when Firestore has no questions for it.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions have been added yet.'**
+  String get quizNoQuestionsYet;
+
+  /// Shown when reading a quiz from Firestore fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the questions. Please check your connection and try again.'**
+  String get quizLoadFailed;
+
+  /// Editor validation: no question text in either language.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the question in English or Telugu.'**
+  String get quizValidationPrompt;
+
+  /// Editor validation: fewer than 2 options, or an option with no text.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add at least 2 options, each with text in English or Telugu.'**
+  String get quizValidationOptions;
+
+  /// Generic failure when saving a quiz question.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the question. Please try again.'**
+  String get quizSaveFailed;
+
+  /// Shown when Firestore rejects a quiz write as not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to edit questions.'**
+  String get quizPermissionDeniedError;
+
+  /// Admin-only button on an empty quiz that writes the sample questions to Firestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load sample questions'**
+  String get loadSampleQuestionsButton;
+
+  /// Label of the optional name field in the quiz editor; the name becomes the question's ID in the database.
+  ///
+  /// In en, this message translates to:
+  /// **'Question name (optional)'**
+  String get questionNameLabel;
+
+  /// Helper text under the question name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Used as this question\'s ID in the database. It can\'t be changed after saving.'**
+  String get questionNameHint;
+
+  /// Editor validation: the typed name has nothing usable left after cleanup.
+  ///
+  /// In en, this message translates to:
+  /// **'Use English letters, numbers, spaces, hyphens or underscores for the name.'**
+  String get quizNameInvalid;
+
+  /// Shown when the chosen question name is already used.
+  ///
+  /// In en, this message translates to:
+  /// **'Another question already has that name. Please choose a different one.'**
+  String get quizNameTaken;
 }
 
 class _AppLocalizationsDelegate

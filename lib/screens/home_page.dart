@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
+import '../widgets/confirm_logout_dialog.dart';
 import '../theme/app_tab.dart';
 import '../widgets/pinkpath_header.dart';
 import '../widgets/pinkpath_bottom_nav.dart';
@@ -51,6 +52,7 @@ class _HomePageState extends State<HomePage> {
       setState(() => _healthSubTabIndex = index);
 
   void _signOut() async {
+    if (!await confirmLogout(context)) return;
     await AuthService.signOut();
     if (!mounted) return;
     Navigator.of(context).pushAndRemoveUntil(

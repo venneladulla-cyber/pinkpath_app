@@ -386,46 +386,6 @@
   "@legalPageComingSoon": {
     "description": "Shown when tapping the Terms of Service / Privacy Policy links, since those pages don't exist yet."
   },
-  "signInWithEmailLink": "or sign in with email",
-  "@signInWithEmailLink": {
-    "description": "Link under each card's Google button that expands the email/password form."
-  },
-  "emailFieldHint": "Email address",
-  "@emailFieldHint": {
-    "description": "Hint text of the inline email field."
-  },
-  "passwordFieldHint": "Password",
-  "@passwordFieldHint": {
-    "description": "Hint text of the inline password field."
-  },
-  "emailContinueButton": "Continue",
-  "@emailContinueButton": {
-    "description": "Submit button inside the inline email form."
-  },
-  "emailRequiredError": "Please enter your email.",
-  "@emailRequiredError": {
-    "description": "Validation error: empty email field."
-  },
-  "invalidEmailError": "Please enter a valid email address.",
-  "@invalidEmailError": {
-    "description": "Shown when Firebase rejects the email as malformed."
-  },
-  "passwordRequiredError": "Please enter your password.",
-  "@passwordRequiredError": {
-    "description": "Validation error: empty password field."
-  },
-  "weakPasswordError": "Password should be at least 6 characters.",
-  "@weakPasswordError": {
-    "description": "Shown when creating a new account with too short a password."
-  },
-  "wrongPasswordError": "Incorrect password. Please try again.",
-  "@wrongPasswordError": {
-    "description": "Shown when the password doesn't match an existing account."
-  },
-  "emailSignInFailedError": "Sign-in failed. Please check your email and password and try again.",
-  "@emailSignInFailedError": {
-    "description": "Generic fallback error for email/password sign-in failures not covered by a more specific message."
-  },
   "appTagline": "Breast Cancer App",
   "@appTagline": {
     "description": "Tagline under the logo on the splash screen."
@@ -489,34 +449,6 @@
   "postSessionQuizTitle": "POST-SESSION QUIZ",
   "@postSessionQuizTitle": {
     "description": "Heading of the post-session quiz page."
-  },
-  "sessionQuizQ1Prompt": "Does breast cancer affect only older women?",
-  "@sessionQuizQ1Prompt": {
-    "description": "Sample session quiz question 1 (True/False). Currently shared by both pre- and post-session quizzes."
-  },
-  "sessionQuizQ2Prompt": "Which of the following should be checked by a healthcare professional?",
-  "@sessionQuizQ2Prompt": {
-    "description": "Sample session quiz question 2 (multiple choice)."
-  },
-  "sessionQuizQ2OptionA": "New lump",
-  "@sessionQuizQ2OptionA": {
-    "description": "Session quiz question 2, option A."
-  },
-  "sessionQuizQ2OptionB": "Unusual swelling",
-  "@sessionQuizQ2OptionB": {
-    "description": "Session quiz question 2, option B."
-  },
-  "sessionQuizQ2OptionC": "Nipple changes",
-  "@sessionQuizQ2OptionC": {
-    "description": "Session quiz question 2, option C."
-  },
-  "sessionQuizQ2OptionD": "All of the above",
-  "@sessionQuizQ2OptionD": {
-    "description": "Session quiz question 2, option D (correct)."
-  },
-  "sessionQuizMoreComingSoon": "More questions coming soon.",
-  "@sessionQuizMoreComingSoon": {
-    "description": "Placeholder shown for the remaining, not-yet-authored quiz questions."
   },
   "volunteerPageTitle": "VOLUNTEER",
   "@volunteerPageTitle": {
@@ -662,5 +594,122 @@
   "knowledgeQ3Prompt": "If you notice unusual changes, should you ignore them if they do not hurt?",
   "@knowledgeQ3Prompt": {
     "description": "Knowledge check 1, sample question 3 (True/False)."
+  },
+  "createGoogleAccountLink": "New to Google? Create a Google account",
+  "@createGoogleAccountLink": {
+    "description": "Link under each card's Google button that opens Android's add-account screen, so a new Google account can be created and then picked in the sign-in popup."
+  },
+  "addAccountOpenFailed": "Couldn't open the add-account screen. Please add a Google account from your device Settings.",
+  "@addAccountOpenFailed": {
+    "description": "Shown if the add-account screen could not be launched."
+  },
+  "logoutDialogTitle": "Logout",
+  "@logoutDialogTitle": {
+    "description": "Title of the logout confirmation dialog."
+  },
+  "logoutDialogMessage": "Are you sure you want to logout?",
+  "@logoutDialogMessage": {
+    "description": "Body text of the logout confirmation dialog."
+  },
+  "logoutDialogConfirm": "Yes",
+  "@logoutDialogConfirm": {
+    "description": "Button that confirms logging out."
+  },
+  "logoutDialogCancel": "Cancel",
+  "@logoutDialogCancel": {
+    "description": "Button that dismisses the logout confirmation without logging out."
+  },
+  "addQuestionLabel": "Add Question",
+  "@addQuestionLabel": {
+    "description": "Admin button and editor title for adding a quiz question."
+  },
+  "editQuestionLabel": "Edit Question",
+  "@editQuestionLabel": {
+    "description": "Admin edit-button tooltip and editor title for changing a quiz question."
+  },
+  "questionEnglishLabel": "Question (English)",
+  "@questionEnglishLabel": {
+    "description": "Label of the English question field in the quiz editor."
+  },
+  "questionTeluguLabel": "Question (Telugu)",
+  "@questionTeluguLabel": {
+    "description": "Label of the Telugu question field in the quiz editor."
+  },
+  "optionNumberLabel": "Option {number}",
+  "@optionNumberLabel": {
+    "description": "Header of one answer option in the quiz editor.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "optionEnglishLabel": "English",
+  "@optionEnglishLabel": {
+    "description": "Label of an option's English text field."
+  },
+  "optionTeluguLabel": "Telugu",
+  "@optionTeluguLabel": {
+    "description": "Label of an option's Telugu text field."
+  },
+  "correctAnswerHint": "Tap the circle beside the correct answer.",
+  "@correctAnswerHint": {
+    "description": "Instruction above the option list in the quiz editor."
+  },
+  "addOptionButton": "Add option",
+  "@addOptionButton": {
+    "description": "Button in the quiz editor that adds another answer option."
+  },
+  "removeOptionTooltip": "Remove option",
+  "@removeOptionTooltip": {
+    "description": "Tooltip on the button that removes an answer option."
+  },
+  "saveButton": "Save",
+  "@saveButton": {
+    "description": "Button that saves a quiz question to Firestore."
+  },
+  "quizNoQuestionsYet": "No questions have been added yet.",
+  "@quizNoQuestionsYet": {
+    "description": "Shown on a quiz page when Firestore has no questions for it."
+  },
+  "quizLoadFailed": "Couldn't load the questions. Please check your connection and try again.",
+  "@quizLoadFailed": {
+    "description": "Shown when reading a quiz from Firestore fails."
+  },
+  "quizValidationPrompt": "Please enter the question in English or Telugu.",
+  "@quizValidationPrompt": {
+    "description": "Editor validation: no question text in either language."
+  },
+  "quizValidationOptions": "Please add at least 2 options, each with text in English or Telugu.",
+  "@quizValidationOptions": {
+    "description": "Editor validation: fewer than 2 options, or an option with no text."
+  },
+  "quizSaveFailed": "Couldn't save the question. Please try again.",
+  "@quizSaveFailed": {
+    "description": "Generic failure when saving a quiz question."
+  },
+  "quizPermissionDeniedError": "You don't have permission to edit questions.",
+  "@quizPermissionDeniedError": {
+    "description": "Shown when Firestore rejects a quiz write as not allowed."
+  },
+  "loadSampleQuestionsButton": "Load sample questions",
+  "@loadSampleQuestionsButton": {
+    "description": "Admin-only button on an empty quiz that writes the sample questions to Firestore."
+  },
+  "questionNameLabel": "Question name (optional)",
+  "@questionNameLabel": {
+    "description": "Label of the optional name field in the quiz editor; the name becomes the question's ID in the database."
+  },
+  "questionNameHint": "Used as this question's ID in the database. It can't be changed after saving.",
+  "@questionNameHint": {
+    "description": "Helper text under the question name field."
+  },
+  "quizNameInvalid": "Use English letters, numbers, spaces, hyphens or underscores for the name.",
+  "@quizNameInvalid": {
+    "description": "Editor validation: the typed name has nothing usable left after cleanup."
+  },
+  "quizNameTaken": "Another question already has that name. Please choose a different one.",
+  "@quizNameTaken": {
+    "description": "Shown when the chosen question name is already used."
   }
 }

@@ -1,5 +1,7 @@
+import 'package:android_intent_plus/android_intent.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../models/user_mode.dart';
@@ -16,6 +18,7 @@ import '../models/user_mode.dart';
 ///   "email": "someone@example.com",
 ///   "userType": "user" | "volunteer",
 ///   "createdAt": <server timestamp>,
+///   "isAdmin": false,   // new records only; older records may lack it
 /// }
 /// ```
 class AuthService {
@@ -58,8 +61,24 @@ class AuthService {
     return typeString == 'volunteer' ? UserType.volunteer : UserType.user;
   }
 
+  /// Live `isAdmin` flag for the signed-in user — emits again if it's
+  /// changed in Firestore while the app is open. Emits false when
+  /// nobody is signed in or the record has no `isAdmin` field (older
+  /// accounts). This only decides what the UI shows; Firestore security
+  /// rules are what actually stop non-admins from writing.
+  static Stream<bool> watchIsAdmin() {
+    final uid = _auth.currentUser?.uid;
+    if (uid == null) return Stream.value(false);
+    return _firestore
+        .collection('users')
+        .doc(uid)
+        .snapshots()
+        .map((doc) => doc.data()?['isAdmin'] == true);
+  }
+
   /// Creates the Firestore record for a brand-new account, tagged with
   /// whichever mode card the person tapped ("User" or "Volunteer").
+  /// New records always start with `isAdmin: false`.
   static Future<void> createUserRecord({
     required String uid,
     required String email,
@@ -69,56 +88,31 @@ class AuthService {
       'email': email,
       'userType': type == UserType.volunteer ? 'volunteer' : 'user',
       'createdAt': FieldValue.serverTimestamp(),
+      'isAdmin': false,
     });
   }
 
-  /// Signs in with email/password — or, if no account exists yet for
-  /// this email, creates one. This single method covers both login
-  /// and signup so the UI doesn't need a separate toggle between them
-  /// (mirroring how Google Sign-In already unifies the two).
-  ///
-  /// Throws the underlying [FirebaseAuthException] for genuine
-  /// failures (wrong password on an existing account, malformed
-  /// email, a new password that's too weak, etc.) — callers should
-  /// catch it and map `e.code` to a user-facing message.
-  static Future<User?> signInOrSignUpWithEmail({
-    required String email,
-    required String password,
-  }) async {
+  /// Opens Android's own "add account" screen (preselected to Google
+  /// where the system honors it) so a person can create or add a Google
+  /// account on the device. This has to happen at the OS level: with
+  /// only ONE Google account on the device, Android's sign-in skips
+  /// the account picker and silently reuses that account, so a newly
+  /// created account must be added to the device before the picker can
+  /// offer it. Android-only — returns false anywhere else, or if the
+  /// screen couldn't be launched.
+  static Future<bool> openAddGoogleAccountScreen() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return false;
     try {
-      final credential = await _auth.signInWithEmailAndPassword(
-        email: email,
-        password: password,
+      const intent = AndroidIntent(
+        action: 'android.settings.ADD_ACCOUNT_SETTINGS',
+        arguments: <String, dynamic>{
+          'account_types': <String>['com.google'],
+        },
       );
-      return credential.user;
-    } on FirebaseAuthException catch (e) {
-      // Newer Firebase Auth versions return 'invalid-credential' for
-      // BOTH "no such account" and "wrong password" (to avoid leaking
-      // which emails are registered) — 'user-not-found' alone isn't a
-      // reliable signal anymore. Try creating the account on either
-      // code; if the account genuinely already exists, creation
-      // itself fails with 'email-already-in-use', which is re-mapped
-      // to a wrong-password-style failure below rather than surfacing
-      // a confusing "email already in use" message for what was, from
-      // the person's point of view, just a login attempt.
-      if (e.code != 'user-not-found' && e.code != 'invalid-credential') {
-        rethrow;
-      }
-      try {
-        final credential = await _auth.createUserWithEmailAndPassword(
-          email: email,
-          password: password,
-        );
-        return credential.user;
-      } on FirebaseAuthException catch (createError) {
-        if (createError.code == 'email-already-in-use') {
-          throw FirebaseAuthException(
-            code: 'wrong-password',
-            message: 'Wrong password for an existing account.',
-          );
-        }
-        rethrow;
-      }
+      await intent.launch();
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 

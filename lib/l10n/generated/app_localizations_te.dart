@@ -326,39 +326,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get legalPageComingSoon => 'త్వరలో వస్తుంది.';
 
   @override
-  String get signInWithEmailLink => 'లేదా ఇమెయిల్‌తో సైన్ ఇన్ చేయండి';
-
-  @override
-  String get emailFieldHint => 'ఇమెయిల్ చిరునామా';
-
-  @override
-  String get passwordFieldHint => 'పాస్‌వర్డ్';
-
-  @override
-  String get emailContinueButton => 'కొనసాగించండి';
-
-  @override
-  String get emailRequiredError => 'దయచేసి మీ ఇమెయిల్ నమోదు చేయండి.';
-
-  @override
-  String get invalidEmailError =>
-      'దయచేసి సరైన ఇమెయిల్ చిరునామాను నమోదు చేయండి.';
-
-  @override
-  String get passwordRequiredError => 'దయచేసి మీ పాస్‌వర్డ్ నమోదు చేయండి.';
-
-  @override
-  String get weakPasswordError => 'పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి.';
-
-  @override
-  String get wrongPasswordError =>
-      'తప్పు పాస్‌వర్డ్. దయచేసి మళ్ళీ ప్రయత్నించండి.';
-
-  @override
-  String get emailSignInFailedError =>
-      'సైన్-ఇన్ విఫలమైంది. దయచేసి మీ ఇమెయిల్ మరియు పాస్‌వర్డ్‌ను తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.';
-
-  @override
   String get appTagline => 'బ్రెస్ట్ క్యాన్సర్ యాప్';
 
   @override
@@ -407,29 +374,6 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get postSessionQuizTitle => 'తదుపరి సెషన్ క్విజ్';
-
-  @override
-  String get sessionQuizQ1Prompt =>
-      'బ్రెస్ట్ క్యాన్సర్ వృద్ధ మహిళలను మాత్రమే ప్రభావితం చేస్తుందా?';
-
-  @override
-  String get sessionQuizQ2Prompt =>
-      'వీటిలో దేనిని వైద్య నిపుణుడు పరీక్షించాలి?';
-
-  @override
-  String get sessionQuizQ2OptionA => 'కొత్త గడ్డ';
-
-  @override
-  String get sessionQuizQ2OptionB => 'అసాధారణ వాపు';
-
-  @override
-  String get sessionQuizQ2OptionC => 'నిపుల్ మార్పులు';
-
-  @override
-  String get sessionQuizQ2OptionD => 'పైవన్నీ';
-
-  @override
-  String get sessionQuizMoreComingSoon => 'మరిన్ని ప్రశ్నలు త్వరలో వస్తాయి.';
 
   @override
   String get volunteerPageTitle => 'వాలంటీర్';
@@ -542,4 +486,101 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get knowledgeQ3Prompt =>
       'మీరు అసాధారణ మార్పులను గమనిస్తే, అవి నొప్పి కలిగించకపోతే వాటిని నిర్లక్ష్యం చేయాలా?';
+
+  @override
+  String get createGoogleAccountLink =>
+      'గూగుల్‌కు కొత్తా? గూగుల్ ఖాతాను సృష్టించండి';
+
+  @override
+  String get addAccountOpenFailed =>
+      'ఖాతా జోడించే స్క్రీన్‌ను తెరవలేకపోయాము. దయచేసి మీ పరికర సెట్టింగ్‌ల నుండి గూగుల్ ఖాతాను జోడించండి.';
+
+  @override
+  String get logoutDialogTitle => 'లాగ్ అవుట్';
+
+  @override
+  String get logoutDialogMessage =>
+      'మీరు ఖచ్చితంగా లాగ్ అవుట్ చేయాలనుకుంటున్నారా?';
+
+  @override
+  String get logoutDialogConfirm => 'అవును';
+
+  @override
+  String get logoutDialogCancel => 'రద్దు చేయండి';
+
+  @override
+  String get addQuestionLabel => 'ప్రశ్నను జోడించండి';
+
+  @override
+  String get editQuestionLabel => 'ప్రశ్నను సవరించండి';
+
+  @override
+  String get questionEnglishLabel => 'ప్రశ్న (ఆంగ్లం)';
+
+  @override
+  String get questionTeluguLabel => 'ప్రశ్న (తెలుగు)';
+
+  @override
+  String optionNumberLabel(int number) {
+    return 'ఎంపిక $number';
+  }
+
+  @override
+  String get optionEnglishLabel => 'ఆంగ్లం';
+
+  @override
+  String get optionTeluguLabel => 'తెలుగు';
+
+  @override
+  String get correctAnswerHint => 'సరైన సమాధానం పక్కన ఉన్న వృత్తాన్ని తాకండి.';
+
+  @override
+  String get addOptionButton => 'ఎంపికను జోడించండి';
+
+  @override
+  String get removeOptionTooltip => 'ఎంపికను తొలగించండి';
+
+  @override
+  String get saveButton => 'సేవ్ చేయండి';
+
+  @override
+  String get quizNoQuestionsYet => 'ఇంకా ప్రశ్నలు జోడించబడలేదు.';
+
+  @override
+  String get quizLoadFailed =>
+      'ప్రశ్నలను లోడ్ చేయలేకపోయాము. దయచేసి మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.';
+
+  @override
+  String get quizValidationPrompt =>
+      'దయచేసి ప్రశ్నను ఆంగ్లంలో లేదా తెలుగులో నమోదు చేయండి.';
+
+  @override
+  String get quizValidationOptions =>
+      'దయచేసి కనీసం 2 ఎంపికలను జోడించండి, ప్రతిదానికి ఆంగ్లంలో లేదా తెలుగులో వచనం ఉండాలి.';
+
+  @override
+  String get quizSaveFailed =>
+      'ప్రశ్నను సేవ్ చేయలేకపోయాము. దయచేసి మళ్ళీ ప్రయత్నించండి.';
+
+  @override
+  String get quizPermissionDeniedError =>
+      'ప్రశ్నలను సవరించడానికి మీకు అనుమతి లేదు.';
+
+  @override
+  String get loadSampleQuestionsButton => 'నమూనా ప్రశ్నలను లోడ్ చేయండి';
+
+  @override
+  String get questionNameLabel => 'ప్రశ్న పేరు (ఐచ్ఛికం)';
+
+  @override
+  String get questionNameHint =>
+      'ఇది డేటాబేస్‌లో ఈ ప్రశ్న యొక్క ID గా ఉపయోగించబడుతుంది. సేవ్ చేసిన తర్వాత దీన్ని మార్చలేరు.';
+
+  @override
+  String get quizNameInvalid =>
+      'పేరు కోసం ఆంగ్ల అక్షరాలు, సంఖ్యలు, ఖాళీలు, హైఫన్‌లు లేదా అండర్‌స్కోర్‌లను ఉపయోగించండి.';
+
+  @override
+  String get quizNameTaken =>
+      'ఆ పేరుతో మరొక ప్రశ్న ఇప్పటికే ఉంది. దయచేసి వేరే పేరును ఎంచుకోండి.';
 }

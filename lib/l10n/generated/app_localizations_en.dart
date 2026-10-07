@@ -322,37 +322,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legalPageComingSoon => 'Coming soon.';
 
   @override
-  String get signInWithEmailLink => 'or sign in with email';
-
-  @override
-  String get emailFieldHint => 'Email address';
-
-  @override
-  String get passwordFieldHint => 'Password';
-
-  @override
-  String get emailContinueButton => 'Continue';
-
-  @override
-  String get emailRequiredError => 'Please enter your email.';
-
-  @override
-  String get invalidEmailError => 'Please enter a valid email address.';
-
-  @override
-  String get passwordRequiredError => 'Please enter your password.';
-
-  @override
-  String get weakPasswordError => 'Password should be at least 6 characters.';
-
-  @override
-  String get wrongPasswordError => 'Incorrect password. Please try again.';
-
-  @override
-  String get emailSignInFailedError =>
-      'Sign-in failed. Please check your email and password and try again.';
-
-  @override
   String get appTagline => 'Breast Cancer App';
 
   @override
@@ -401,29 +370,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get postSessionQuizTitle => 'POST-SESSION QUIZ';
-
-  @override
-  String get sessionQuizQ1Prompt =>
-      'Does breast cancer affect only older women?';
-
-  @override
-  String get sessionQuizQ2Prompt =>
-      'Which of the following should be checked by a healthcare professional?';
-
-  @override
-  String get sessionQuizQ2OptionA => 'New lump';
-
-  @override
-  String get sessionQuizQ2OptionB => 'Unusual swelling';
-
-  @override
-  String get sessionQuizQ2OptionC => 'Nipple changes';
-
-  @override
-  String get sessionQuizQ2OptionD => 'All of the above';
-
-  @override
-  String get sessionQuizMoreComingSoon => 'More questions coming soon.';
 
   @override
   String get volunteerPageTitle => 'VOLUNTEER';
@@ -533,4 +479,99 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get knowledgeQ3Prompt =>
       'If you notice unusual changes, should you ignore them if they do not hurt?';
+
+  @override
+  String get createGoogleAccountLink =>
+      'New to Google? Create a Google account';
+
+  @override
+  String get addAccountOpenFailed =>
+      'Couldn\'t open the add-account screen. Please add a Google account from your device Settings.';
+
+  @override
+  String get logoutDialogTitle => 'Logout';
+
+  @override
+  String get logoutDialogMessage => 'Are you sure you want to logout?';
+
+  @override
+  String get logoutDialogConfirm => 'Yes';
+
+  @override
+  String get logoutDialogCancel => 'Cancel';
+
+  @override
+  String get addQuestionLabel => 'Add Question';
+
+  @override
+  String get editQuestionLabel => 'Edit Question';
+
+  @override
+  String get questionEnglishLabel => 'Question (English)';
+
+  @override
+  String get questionTeluguLabel => 'Question (Telugu)';
+
+  @override
+  String optionNumberLabel(int number) {
+    return 'Option $number';
+  }
+
+  @override
+  String get optionEnglishLabel => 'English';
+
+  @override
+  String get optionTeluguLabel => 'Telugu';
+
+  @override
+  String get correctAnswerHint => 'Tap the circle beside the correct answer.';
+
+  @override
+  String get addOptionButton => 'Add option';
+
+  @override
+  String get removeOptionTooltip => 'Remove option';
+
+  @override
+  String get saveButton => 'Save';
+
+  @override
+  String get quizNoQuestionsYet => 'No questions have been added yet.';
+
+  @override
+  String get quizLoadFailed =>
+      'Couldn\'t load the questions. Please check your connection and try again.';
+
+  @override
+  String get quizValidationPrompt =>
+      'Please enter the question in English or Telugu.';
+
+  @override
+  String get quizValidationOptions =>
+      'Please add at least 2 options, each with text in English or Telugu.';
+
+  @override
+  String get quizSaveFailed => 'Couldn\'t save the question. Please try again.';
+
+  @override
+  String get quizPermissionDeniedError =>
+      'You don\'t have permission to edit questions.';
+
+  @override
+  String get loadSampleQuestionsButton => 'Load sample questions';
+
+  @override
+  String get questionNameLabel => 'Question name (optional)';
+
+  @override
+  String get questionNameHint =>
+      'Used as this question\'s ID in the database. It can\'t be changed after saving.';
+
+  @override
+  String get quizNameInvalid =>
+      'Use English letters, numbers, spaces, hyphens or underscores for the name.';
+
+  @override
+  String get quizNameTaken =>
+      'Another question already has that name. Please choose a different one.';
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-
 import '../../l10n/generated/app_localizations.dart';
 import '../../services/auth_service.dart';
+import '../../widgets/confirm_logout_dialog.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/responsive.dart';
 import '../theme/volunteer_tab.dart';
@@ -47,7 +47,8 @@ class _VolunteerHomePageState extends State<VolunteerHomePage> {
   /// Questions). Same reasoning as [_sessionsSubTabIndex].
   int _resourcesSubTabIndex = 0;
 
-  void _onTabSelected(VolunteerTab tab) => setState(() => _selectedTab = tab);
+  void _onTabSelected(VolunteerTab tab) =>
+      setState(() => _selectedTab = tab);
 
   void _onSessionsSubTabSelected(int index) =>
       setState(() => _sessionsSubTabIndex = index);
@@ -56,6 +57,7 @@ class _VolunteerHomePageState extends State<VolunteerHomePage> {
       setState(() => _resourcesSubTabIndex = index);
 
   void _signOut() async {
+    if (!await confirmLogout(context)) return;
     await AuthService.signOut();
     if (!mounted) return;
     Navigator.of(context).pushAndRemoveUntil(
@@ -118,9 +120,8 @@ class _VolunteerHomePageState extends State<VolunteerHomePage> {
       // ResourcesBottomNav is a plain Container, not a
       // BottomNavigationBar — it won't avoid the system gesture/home
       // indicator area on its own.
-      bottomNavigationBar: bottomBar == null
-          ? null
-          : SafeArea(top: false, child: bottomBar),
+      bottomNavigationBar:
+          bottomBar == null ? null : SafeArea(top: false, child: bottomBar),
     );
   }
 }
