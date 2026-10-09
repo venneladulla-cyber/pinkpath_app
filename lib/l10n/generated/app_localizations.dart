@@ -956,17 +956,11 @@ abstract class AppLocalizations {
   /// **'If you notice unusual changes, should you ignore them if they do not hurt?'**
   String get knowledgeQ3Prompt;
 
-  /// Link under each card's Google button that opens Android's add-account screen, so a new Google account can be created and then picked in the sign-in popup.
+  /// Link under each card's email option that opens Google's web sign-in page, where a new Google account can be created and is then signed in automatically.
   ///
   /// In en, this message translates to:
   /// **'New to Google? Create a Google account'**
   String get createGoogleAccountLink;
-
-  /// Shown if the add-account screen could not be launched.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t open the add-account screen. Please add a Google account from your device Settings.'**
-  String get addAccountOpenFailed;
 
   /// Title of the logout confirmation dialog.
   ///
@@ -1123,6 +1117,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Another question already has that name. Please choose a different one.'**
   String get quizNameTaken;
+
+  /// Link under each card's Google button that expands the email/password form.
+  ///
+  /// In en, this message translates to:
+  /// **'or sign in with email'**
+  String get signInWithEmailLink;
+
+  /// Label of the inline email field.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get emailFieldHint;
+
+  /// Label of the inline password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordFieldHint;
+
+  /// Submit button inside the inline email form.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get emailContinueButton;
+
+  /// Validation error: empty email field.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email.'**
+  String get emailRequiredError;
+
+  /// Shown when Firebase rejects the email as malformed.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address.'**
+  String get invalidEmailError;
+
+  /// Validation error: empty password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your password.'**
+  String get passwordRequiredError;
+
+  /// Shown when creating a new account with too short a password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password should be at least 6 characters.'**
+  String get weakPasswordError;
+
+  /// Shown when Firebase directly reports the password doesn't match.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect password. Please try again.'**
+  String get wrongPasswordError;
+
+  /// Shown when the email already has an account and the typed password didn't sign in.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered. Please try a different email address.'**
+  String get emailAlreadyInUseError;
+
+  /// Generic fallback error for email/password sign-in failures.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in failed. Please check your email and password and try again.'**
+  String get emailSignInFailedError;
 }
 
 class _AppLocalizationsDelegate

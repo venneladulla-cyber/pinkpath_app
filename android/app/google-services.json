@@ -5,7 +5,95 @@
     "storage_bucket": "pinkpath-831fe.firebasestorage.app"
   },
   "client": [
-     {
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:704526365899:android:f0a9f42893fa5b0736574e",
+        "android_client_info": {
+          "package_name": "com.breastcancer.pinkpath"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "704526365899-if6a6rl3phq7e7o92433pnuglk2qmrbh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.breastcancer.pinkpath",
+            "certificate_hash": "75fe02b3fa69539eb3057ee244175f57ef91110e"
+          }
+        },
+        {
+          "client_id": "704526365899-5shp6v4ccfjqg4f0oanjpsfcqjl2fpif.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwmHc-tl-yr18CVLdz9GNM_FbRy6IPHFs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "704526365899-5shp6v4ccfjqg4f0oanjpsfcqjl2fpif.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "704526365899-o4rhrr9hmt7tceaf175u32do7in544ne.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.pinkpath"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:704526365899:android:fa8df7c64659bc9436574e",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "704526365899-9360s70s7s3s3o2pr7ig81semi5sbkph.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.flutter_application_1",
+            "certificate_hash": "75fe02b3fa69539eb3057ee244175f57ef91110e"
+          }
+        },
+        {
+          "client_id": "704526365899-5shp6v4ccfjqg4f0oanjpsfcqjl2fpif.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwmHc-tl-yr18CVLdz9GNM_FbRy6IPHFs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "704526365899-5shp6v4ccfjqg4f0oanjpsfcqjl2fpif.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "704526365899-o4rhrr9hmt7tceaf175u32do7in544ne.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.pinkpath"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "client_info": {
         "mobilesdk_app_id": "1:704526365899:android:277cfbf280dd435d36574e",
         "android_client_info": {

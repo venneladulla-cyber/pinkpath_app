@@ -492,10 +492,6 @@ class AppLocalizationsTe extends AppLocalizations {
       'గూగుల్‌కు కొత్తా? గూగుల్ ఖాతాను సృష్టించండి';
 
   @override
-  String get addAccountOpenFailed =>
-      'ఖాతా జోడించే స్క్రీన్‌ను తెరవలేకపోయాము. దయచేసి మీ పరికర సెట్టింగ్‌ల నుండి గూగుల్ ఖాతాను జోడించండి.';
-
-  @override
   String get logoutDialogTitle => 'లాగ్ అవుట్';
 
   @override
@@ -583,4 +579,41 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get quizNameTaken =>
       'ఆ పేరుతో మరొక ప్రశ్న ఇప్పటికే ఉంది. దయచేసి వేరే పేరును ఎంచుకోండి.';
+
+  @override
+  String get signInWithEmailLink => 'లేదా ఇమెయిల్‌తో సైన్ ఇన్ చేయండి';
+
+  @override
+  String get emailFieldHint => 'ఇమెయిల్ చిరునామా';
+
+  @override
+  String get passwordFieldHint => 'పాస్‌వర్డ్';
+
+  @override
+  String get emailContinueButton => 'కొనసాగించండి';
+
+  @override
+  String get emailRequiredError => 'దయచేసి మీ ఇమెయిల్ నమోదు చేయండి.';
+
+  @override
+  String get invalidEmailError =>
+      'దయచేసి సరైన ఇమెయిల్ చిరునామాను నమోదు చేయండి.';
+
+  @override
+  String get passwordRequiredError => 'దయచేసి మీ పాస్‌వర్డ్ నమోదు చేయండి.';
+
+  @override
+  String get weakPasswordError => 'పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి.';
+
+  @override
+  String get wrongPasswordError =>
+      'తప్పు పాస్‌వర్డ్. దయచేసి మళ్ళీ ప్రయత్నించండి.';
+
+  @override
+  String get emailAlreadyInUseError =>
+      'ఈ ఇమెయిల్ ఇప్పటికే నమోదు చేయబడింది. దయచేసి వేరే ఇమెయిల్ చిరునామాను ప్రయత్నించండి.';
+
+  @override
+  String get emailSignInFailedError =>
+      'సైన్-ఇన్ విఫలమైంది. దయచేసి మీ ఇమెయిల్ మరియు పాస్‌వర్డ్‌ను తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.';
 }

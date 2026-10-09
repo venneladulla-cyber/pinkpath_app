@@ -1,7 +1,5 @@
-import 'package:android_intent_plus/android_intent.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../models/user_mode.dart';
@@ -92,27 +90,65 @@ class AuthService {
     });
   }
 
-  /// Opens Android's own "add account" screen (preselected to Google
-  /// where the system honors it) so a person can create or add a Google
-  /// account on the device. This has to happen at the OS level: with
-  /// only ONE Google account on the device, Android's sign-in skips
-  /// the account picker and silently reuses that account, so a newly
-  /// created account must be added to the device before the picker can
-  /// offer it. Android-only — returns false anywhere else, or if the
-  /// screen couldn't be launched.
-  static Future<bool> openAddGoogleAccountScreen() async {
-    if (defaultTargetPlatform != TargetPlatform.android) return false;
+  /// Signs in with email/password — or, if no account exists yet for
+  /// this email, creates one. This single method covers both signing in
+  /// and signing up, so the UI doesn't need a separate sign-up screen.
+  ///
+  /// Throws the underlying [FirebaseAuthException] for genuine failures
+  /// (malformed email, a new password that's too weak, the email being
+  /// registered with a different password, etc.) — callers should catch
+  /// it and map `e.code` to a user-facing message.
+  static Future<User?> signInOrSignUpWithEmail({
+    required String email,
+    required String password,
+  }) async {
     try {
-      const intent = AndroidIntent(
-        action: 'android.settings.ADD_ACCOUNT_SETTINGS',
-        arguments: <String, dynamic>{
-          'account_types': <String>['com.google'],
-        },
+      final credential = await _auth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
       );
-      await intent.launch();
-      return true;
-    } catch (_) {
-      return false;
+      return credential.user;
+    } on FirebaseAuthException catch (e) {
+      // Newer Firebase Auth versions return 'invalid-credential' for
+      // BOTH "no such account" and "wrong password" (to avoid leaking
+      // which emails are registered), so 'user-not-found' alone isn't a
+      // reliable signal. Try creating the account on either code; if the
+      // account genuinely exists, creation fails with
+      // 'email-already-in-use', which propagates up as-is.
+      if (e.code != 'user-not-found' && e.code != 'invalid-credential') {
+        rethrow;
+      }
+      final credential = await _auth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      return credential.user;
+    }
+  }
+
+  /// Signs in through Google's web sign-in page (shown in a browser
+  /// sheet) instead of the device's account picker. Unlike
+  /// [signInWithGoogle], that page offers "Create account" — and once
+  /// the new account exists, the flow carries straight on and signs in
+  /// with it, so a brand-new account lands in the app without being
+  /// picked from a list afterwards.
+  ///
+  /// Returns the signed-in [User], or null if the person closed the
+  /// sheet before finishing (not an error).
+  static Future<User?> signInWithGoogleWeb() async {
+    // 'select_account' makes Google show its account chooser (with "Use
+    // another account" → "Create account") even if a Google session is
+    // already open in the browser.
+    final provider = GoogleAuthProvider()
+      ..setCustomParameters({'prompt': 'select_account'});
+    try {
+      final credential = await _auth.signInWithProvider(provider);
+      return credential.user;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'web-context-canceled' || e.code == 'canceled') {
+        return null;
+      }
+      rethrow;
     }
   }
 

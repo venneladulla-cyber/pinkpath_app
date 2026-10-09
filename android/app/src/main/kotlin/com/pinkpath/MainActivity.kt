@@ -1,4 +1,4 @@
-package com.example.pinkpath
+package com.breastcancer.pinkpath
 
 import io.flutter.embedding.android.FlutterActivity
 

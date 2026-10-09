@@ -1,9 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart'
-    show defaultTargetPlatform, TargetPlatform;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-
 import '../l10n/generated/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/responsive.dart';
@@ -15,13 +13,16 @@ import 'home_page.dart';
 import '../volunteer/screens/volunteer_home_page.dart';
 
 /// Screen 2 — "Let's get started!" with a User card and a Volunteer
-/// card, each with its own "Continue with Google" button and a "New to
-/// Google? Create a Google account" link. Signing in goes through
-/// [AuthService], which looks the account up in Firestore: brand new →
-/// creates a record tagged with whichever card was tapped; existing
-/// account under the SAME mode → proceeds; existing account under the
-/// OTHER mode → rejected with an error, rather than silently switching
-/// them into whichever mode is actually stored.
+/// card. Each card offers, top to bottom: "Continue with Google", an
+/// expandable "or sign in with email" form, and (on Android/iOS) a "New to
+/// Google? Create a Google account" link.
+///
+/// Both sign-in methods funnel into the same [_handleSignedInUser] once
+/// they produce a Firebase [User]: [AuthService] looks the account up
+/// in Firestore — brand new → creates a record tagged with whichever
+/// card was tapped; existing account under the SAME mode → proceeds;
+/// existing account under the OTHER mode → rejected with an error,
+/// rather than silently switching them into whichever mode is stored.
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
 
@@ -30,9 +31,13 @@ class OnboardingPage extends StatefulWidget {
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
-  /// Which card is mid-sign-in, so both cards can be disabled while it's
-  /// in flight. Null means nothing in progress.
+  /// Which card is mid-sign-in (by either method), so both cards can be
+  /// disabled while it's in flight. Null means nothing in progress.
   UserType? _signingInAs;
+
+  /// Whether the in-flight attempt is the email one — tells a card
+  /// which of its two buttons should show the spinner.
+  bool _emailInProgress = false;
 
   late final TapGestureRecognizer _termsRecognizer;
   late final TapGestureRecognizer _privacyRecognizer;
@@ -67,28 +72,16 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   void _resetInProgress() {
     if (!mounted) return;
-    setState(() => _signingInAs = null);
+    setState(() {
+      _signingInAs = null;
+      _emailInProgress = false;
+    });
   }
 
-  /// Opens Android's add-account screen so a new Google account can be
-  /// created on the device. Afterwards the person comes back and taps
-  /// "Continue with Google" — with 2+ accounts on the device, the
-  /// account picker appears and offers the new one.
-  Future<void> _createGoogleAccount() async {
-    final l10n = AppLocalizations.of(context);
-    final opened = await AuthService.openAddGoogleAccountScreen();
-    if (!opened && mounted) {
-      _showSnack(
-        l10n.addAccountOpenFailed,
-        duration: const Duration(seconds: 6),
-      );
-    }
-  }
-
-  /// Once Google sign-in produces a signed-in [User], looks the account
-  /// up in Firestore and either rejects a mode mismatch, registers a
-  /// brand-new account, or routes an existing one to its stored mode's
-  /// home page.
+  /// Once either sign-in method produces a signed-in [User], looks the
+  /// account up in Firestore and either rejects a mode mismatch,
+  /// registers a brand-new account, or routes an existing one to its
+  /// stored mode's home page.
   Future<void> _handleSignedInUser(User user, UserType requestedType) async {
     final l10n = AppLocalizations.of(context);
 
@@ -130,15 +123,26 @@ class _OnboardingPageState extends State<OnboardingPage> {
     }
   }
 
-  Future<void> _continueWithGoogle(UserType requestedType) async {
+  /// Runs one Google sign-in attempt for [requestedType]'s card. [signIn]
+  /// is either [AuthService.signInWithGoogle] (the device's account
+  /// picker) or [AuthService.signInWithGoogleWeb] (Google's web page,
+  /// which offers "Create account"). Both end the same way: Firestore
+  /// check, then the matching home page.
+  Future<void> _signInWithGoogle(
+    UserType requestedType,
+    Future<User?> Function() signIn,
+  ) async {
     if (_signingInAs != null) return; // an attempt is already in flight
-    setState(() => _signingInAs = requestedType);
+    setState(() {
+      _signingInAs = requestedType;
+      _emailInProgress = false;
+    });
     final l10n = AppLocalizations.of(context);
 
     try {
-      final user = await AuthService.signInWithGoogle();
+      final user = await signIn();
       if (user == null) {
-        // Person cancelled the Google account picker — not an error.
+        // Person cancelled the Google account picker / sheet — not an error.
         _resetInProgress();
         return;
       }
@@ -151,6 +155,70 @@ class _OnboardingPageState extends State<OnboardingPage> {
       debugPrint('Google sign-in failed: $e');
       if (!mounted) return;
       _showSnack(l10n.googleSignInFailed);
+      _resetInProgress();
+    }
+  }
+
+  Future<void> _continueWithEmail(
+    UserType requestedType,
+    String email,
+    String password,
+  ) async {
+    if (_signingInAs != null) return; // an attempt is already in flight
+    final l10n = AppLocalizations.of(context);
+
+    final trimmedEmail = email.trim();
+    if (trimmedEmail.isEmpty) {
+      _showSnack(l10n.emailRequiredError);
+      return;
+    }
+    if (password.isEmpty) {
+      _showSnack(l10n.passwordRequiredError);
+      return;
+    }
+
+    setState(() {
+      _signingInAs = requestedType;
+      _emailInProgress = true;
+    });
+
+    try {
+      final user = await AuthService.signInOrSignUpWithEmail(
+        email: trimmedEmail,
+        password: password,
+      );
+      if (user == null) {
+        _resetInProgress();
+        return;
+      }
+      await _handleSignedInUser(user, requestedType);
+    } on FirebaseAuthException catch (e) {
+      debugPrint('Email sign-in failed: ${e.code} — $e');
+      if (!mounted) return;
+      final String message;
+      switch (e.code) {
+        case 'wrong-password':
+          message = l10n.wrongPasswordError;
+          break;
+        case 'email-already-in-use':
+        case 'invalid-credential':
+          message = l10n.emailAlreadyInUseError;
+          break;
+        case 'invalid-email':
+          message = l10n.invalidEmailError;
+          break;
+        case 'weak-password':
+          message = l10n.weakPasswordError;
+          break;
+        default:
+          message = l10n.emailSignInFailedError;
+      }
+      _showSnack(message);
+      _resetInProgress();
+    } catch (e) {
+      debugPrint('Email sign-in failed: $e');
+      if (!mounted) return;
+      _showSnack(l10n.emailSignInFailedError);
       _resetInProgress();
     }
   }
@@ -203,22 +271,35 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           icon: Icons.favorite,
                           title: l10n.userCardTitle,
                           description: l10n.userCardDescription,
-                          isLoading: _signingInAs == UserType.user,
+                          isGoogleLoading:
+                              _signingInAs == UserType.user && !_emailInProgress,
+                          isEmailLoading:
+                              _signingInAs == UserType.user && _emailInProgress,
                           enabled: enabled,
                           onGoogleContinue: () =>
-                              _continueWithGoogle(UserType.user),
-                          onCreateAccount: _createGoogleAccount,
+                              _signInWithGoogle(UserType.user, AuthService.signInWithGoogle),
+                          onEmailContinue: (email, password) =>
+                              _continueWithEmail(UserType.user, email, password),
+                          onCreateAccount: () =>
+                              _signInWithGoogle(UserType.user, AuthService.signInWithGoogleWeb),
                         ),
                         SizedBox(height: r.font(20)),
                         _ModeCard(
                           icon: Icons.volunteer_activism,
                           title: l10n.volunteerCardTitle,
                           description: l10n.volunteerCardDescription,
-                          isLoading: _signingInAs == UserType.volunteer,
+                          isGoogleLoading: _signingInAs == UserType.volunteer &&
+                              !_emailInProgress,
+                          isEmailLoading: _signingInAs == UserType.volunteer &&
+                              _emailInProgress,
                           enabled: enabled,
                           onGoogleContinue: () =>
-                              _continueWithGoogle(UserType.volunteer),
-                          onCreateAccount: _createGoogleAccount,
+                              _signInWithGoogle(UserType.volunteer, AuthService.signInWithGoogle),
+                          onEmailContinue: (email, password) =>
+                              _continueWithEmail(
+                                  UserType.volunteer, email, password),
+                          onCreateAccount: () =>
+                              _signInWithGoogle(UserType.volunteer, AuthService.signInWithGoogleWeb),
                         ),
                         SizedBox(height: r.font(28)),
                         RichText(
@@ -274,33 +355,67 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 }
 
-/// One mode card: an icon, a title + description, a "Continue with
-/// Google" button, and (on Android) a "New to Google? Create a Google
-/// account" link underneath it.
+/// One mode card: an icon, a title + description, then — top to bottom —
+/// a "Continue with Google" button, an expandable "or sign in with
+/// email" form, and (on Android/iOS) a "New to Google? Create a Google
+/// account" link.
 ///
 /// TODO: `icon` is a placeholder (a generic Material icon) standing in
 /// for the reference design's custom illustrations (a woman icon for
 /// User, hands-holding-a-heart for Volunteer) — swap for
 /// Image.asset(...) once real icon assets exist. (The Google "G" logo
 /// itself is already real — assets/images/google_logo.png.)
-class _ModeCard extends StatelessWidget {
+class _ModeCard extends StatefulWidget {
   final IconData icon;
   final String title;
   final String description;
-  final bool isLoading;
+  final bool isGoogleLoading;
+  final bool isEmailLoading;
   final bool enabled;
   final VoidCallback onGoogleContinue;
+  final Future<void> Function(String email, String password) onEmailContinue;
   final VoidCallback onCreateAccount;
 
   const _ModeCard({
     required this.icon,
     required this.title,
     required this.description,
-    required this.isLoading,
+    required this.isGoogleLoading,
+    required this.isEmailLoading,
     required this.enabled,
     required this.onGoogleContinue,
+    required this.onEmailContinue,
     required this.onCreateAccount,
   });
+
+  @override
+  State<_ModeCard> createState() => _ModeCardState();
+}
+
+class _ModeCardState extends State<_ModeCard> {
+  bool _emailExpanded = false;
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  InputDecoration _fieldDecoration(Responsive r, String hint, IconData icon) {
+    return InputDecoration(
+      isDense: true,
+      hintText: hint,
+      prefixIcon: Icon(icon),
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: r.font(12),
+        vertical: r.font(12),
+      ),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -318,7 +433,7 @@ class _ModeCard extends StatelessWidget {
                 radius: r.font(28),
                 backgroundColor: AppColors.lightPinkBg,
                 child: Icon(
-                  icon,
+                  widget.icon,
                   color: AppColors.primaryPink,
                   size: r.font(28),
                 ),
@@ -329,7 +444,7 @@ class _ModeCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      title,
+                      widget.title,
                       style: TextStyle(
                         fontSize: r.font(20),
                         fontWeight: FontWeight.bold,
@@ -338,7 +453,7 @@ class _ModeCard extends StatelessWidget {
                     ),
                     SizedBox(height: r.font(4)),
                     Text(
-                      description,
+                      widget.description,
                       style: TextStyle(
                         fontSize: r.font(13),
                         color: AppColors.textDark,
@@ -350,12 +465,13 @@ class _ModeCard extends StatelessWidget {
             ],
           ),
           SizedBox(height: r.font(16)),
+          // 1. Continue with Google
           SizedBox(
             width: double.infinity,
             height: r.font(48),
             child: OutlinedButton.icon(
-              onPressed: enabled ? onGoogleContinue : null,
-              icon: isLoading
+              onPressed: widget.enabled ? widget.onGoogleContinue : null,
+              icon: widget.isGoogleLoading
                   ? SizedBox(
                       width: r.font(18),
                       height: r.font(18),
@@ -378,13 +494,95 @@ class _ModeCard extends StatelessWidget {
               ),
             ),
           ),
-          // Opens Android's own add-account screen, so it's only offered
-          // on Android — see AuthService.openAddGoogleAccountScreen.
-          if (defaultTargetPlatform == TargetPlatform.android) ...[
-            SizedBox(height: r.font(8)),
+          SizedBox(height: r.font(8)),
+          // 2. Sign in with email (expands the form)
+          Center(
+            child: TextButton(
+              onPressed: widget.enabled
+                  ? () => setState(() => _emailExpanded = !_emailExpanded)
+                  : null,
+              child: Text(
+                l10n.signInWithEmailLink,
+                style: TextStyle(
+                  fontSize: r.font(13),
+                  color: AppColors.primaryPink,
+                ),
+              ),
+            ),
+          ),
+          if (_emailExpanded) ...[
+            SizedBox(height: r.font(4)),
+            TextField(
+              controller: _emailController,
+              enabled: widget.enabled,
+              keyboardType: TextInputType.emailAddress,
+              autocorrect: false,
+              enableSuggestions: false,
+              style: TextStyle(fontSize: r.font(14)),
+              decoration: _fieldDecoration(
+                r,
+                l10n.emailFieldHint,
+                Icons.email_outlined,
+              ),
+            ),
+            SizedBox(height: r.font(10)),
+            TextField(
+              controller: _passwordController,
+              enabled: widget.enabled,
+              obscureText: true,
+              autocorrect: false,
+              enableSuggestions: false,
+              style: TextStyle(fontSize: r.font(14)),
+              decoration: _fieldDecoration(
+                r,
+                l10n.passwordFieldHint,
+                Icons.lock_outline,
+              ),
+            ),
+            SizedBox(height: r.font(10)),
+            SizedBox(
+              width: double.infinity,
+              height: r.font(44),
+              child: ElevatedButton(
+                onPressed: widget.enabled
+                    ? () => widget.onEmailContinue(
+                          _emailController.text,
+                          _passwordController.text,
+                        )
+                    : null,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primaryPink,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                ),
+                child: widget.isEmailLoading
+                    ? SizedBox(
+                        width: r.font(18),
+                        height: r.font(18),
+                        child: const CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : Text(
+                        l10n.emailContinueButton,
+                        style: TextStyle(fontSize: r.font(15)),
+                      ),
+              ),
+            ),
+          ],
+          // 3. New to Google? Create a Google account. Opens Google's
+          // web sign-in page (which offers "Create account") and signs in
+          // with the new account — see AuthService.signInWithGoogleWeb.
+          // The browser-sheet sign-in is only supported on Android/iOS.
+          if (defaultTargetPlatform == TargetPlatform.android ||
+              defaultTargetPlatform == TargetPlatform.iOS) ...[
+            SizedBox(height: r.font(4)),
             Center(
               child: TextButton(
-                onPressed: enabled ? onCreateAccount : null,
+                onPressed: widget.enabled ? widget.onCreateAccount : null,
                 child: Text(
                   l10n.createGoogleAccountLink,
                   textAlign: TextAlign.center,

@@ -597,11 +597,7 @@
   },
   "createGoogleAccountLink": "New to Google? Create a Google account",
   "@createGoogleAccountLink": {
-    "description": "Link under each card's Google button that opens Android's add-account screen, so a new Google account can be created and then picked in the sign-in popup."
-  },
-  "addAccountOpenFailed": "Couldn't open the add-account screen. Please add a Google account from your device Settings.",
-  "@addAccountOpenFailed": {
-    "description": "Shown if the add-account screen could not be launched."
+    "description": "Link under each card's email option that opens Google's web sign-in page, where a new Google account can be created and is then signed in automatically."
   },
   "logoutDialogTitle": "Logout",
   "@logoutDialogTitle": {
@@ -711,5 +707,49 @@
   "quizNameTaken": "Another question already has that name. Please choose a different one.",
   "@quizNameTaken": {
     "description": "Shown when the chosen question name is already used."
+  },
+  "signInWithEmailLink": "or sign in with email",
+  "@signInWithEmailLink": {
+    "description": "Link under each card's Google button that expands the email/password form."
+  },
+  "emailFieldHint": "Email address",
+  "@emailFieldHint": {
+    "description": "Label of the inline email field."
+  },
+  "passwordFieldHint": "Password",
+  "@passwordFieldHint": {
+    "description": "Label of the inline password field."
+  },
+  "emailContinueButton": "Continue",
+  "@emailContinueButton": {
+    "description": "Submit button inside the inline email form."
+  },
+  "emailRequiredError": "Please enter your email.",
+  "@emailRequiredError": {
+    "description": "Validation error: empty email field."
+  },
+  "invalidEmailError": "Please enter a valid email address.",
+  "@invalidEmailError": {
+    "description": "Shown when Firebase rejects the email as malformed."
+  },
+  "passwordRequiredError": "Please enter your password.",
+  "@passwordRequiredError": {
+    "description": "Validation error: empty password field."
+  },
+  "weakPasswordError": "Password should be at least 6 characters.",
+  "@weakPasswordError": {
+    "description": "Shown when creating a new account with too short a password."
+  },
+  "wrongPasswordError": "Incorrect password. Please try again.",
+  "@wrongPasswordError": {
+    "description": "Shown when Firebase directly reports the password doesn't match."
+  },
+  "emailAlreadyInUseError": "This email is already registered. Please try a different email address.",
+  "@emailAlreadyInUseError": {
+    "description": "Shown when the email already has an account and the typed password didn't sign in."
+  },
+  "emailSignInFailedError": "Sign-in failed. Please check your email and password and try again.",
+  "@emailSignInFailedError": {
+    "description": "Generic fallback error for email/password sign-in failures."
   }
 }

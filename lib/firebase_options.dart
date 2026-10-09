@@ -51,12 +51,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyBwmHc-tl-yr18CVLdz9GNM_FbRy6IPHFs',
-    appId: '1:704526365899:android:277cfbf280dd435d36574e',
+    appId: '1:704526365899:android:f0a9f42893fa5b0736574e',
     messagingSenderId: '704526365899',
     projectId: 'pinkpath-831fe',
     storageBucket: 'pinkpath-831fe.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyD469Y8C4r1KHulUaBpxYItcd4ArglmtA8',
     appId: '1:704526365899:ios:36e1d31bda18209336574e',

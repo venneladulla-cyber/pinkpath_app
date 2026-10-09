@@ -485,10 +485,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'New to Google? Create a Google account';
 
   @override
-  String get addAccountOpenFailed =>
-      'Couldn\'t open the add-account screen. Please add a Google account from your device Settings.';
-
-  @override
   String get logoutDialogTitle => 'Logout';
 
   @override
@@ -574,4 +570,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get quizNameTaken =>
       'Another question already has that name. Please choose a different one.';
+
+  @override
+  String get signInWithEmailLink => 'or sign in with email';
+
+  @override
+  String get emailFieldHint => 'Email address';
+
+  @override
+  String get passwordFieldHint => 'Password';
+
+  @override
+  String get emailContinueButton => 'Continue';
+
+  @override
+  String get emailRequiredError => 'Please enter your email.';
+
+  @override
+  String get invalidEmailError => 'Please enter a valid email address.';
+
+  @override
+  String get passwordRequiredError => 'Please enter your password.';
+
+  @override
+  String get weakPasswordError => 'Password should be at least 6 characters.';
+
+  @override
+  String get wrongPasswordError => 'Incorrect password. Please try again.';
+
+  @override
+  String get emailAlreadyInUseError =>
+      'This email is already registered. Please try a different email address.';
+
+  @override
+  String get emailSignInFailedError =>
+      'Sign-in failed. Please check your email and password and try again.';
 }
