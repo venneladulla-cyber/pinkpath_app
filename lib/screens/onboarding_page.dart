@@ -1,7 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+
 import '../l10n/generated/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/responsive.dart';
@@ -11,6 +13,13 @@ import '../widgets/app_background.dart';
 import '../widgets/pinkpath_card.dart';
 import 'home_page.dart';
 import '../volunteer/screens/volunteer_home_page.dart';
+
+/// Whether each card shows the "New to Google? Create a Google account"
+/// link (under "or sign in with email"). On. The link opens Google's web
+/// sign-in page in a browser sheet, which came up black on the old test
+/// emulator, so check it on a real phone or a standard emulator before
+/// publishing — and set this to `false` if it misbehaves there.
+const bool kShowCreateGoogleAccountLink = true;
 
 /// Screen 2 — "Let's get started!" with a User card and a Volunteer
 /// card. Each card offers, top to bottom: "Continue with Google", an
@@ -272,34 +281,52 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           title: l10n.userCardTitle,
                           description: l10n.userCardDescription,
                           isGoogleLoading:
-                              _signingInAs == UserType.user && !_emailInProgress,
+                              _signingInAs == UserType.user &&
+                              !_emailInProgress,
                           isEmailLoading:
                               _signingInAs == UserType.user && _emailInProgress,
                           enabled: enabled,
-                          onGoogleContinue: () =>
-                              _signInWithGoogle(UserType.user, AuthService.signInWithGoogle),
+                          onGoogleContinue: () => _signInWithGoogle(
+                            UserType.user,
+                            AuthService.signInWithGoogle,
+                          ),
                           onEmailContinue: (email, password) =>
-                              _continueWithEmail(UserType.user, email, password),
-                          onCreateAccount: () =>
-                              _signInWithGoogle(UserType.user, AuthService.signInWithGoogleWeb),
+                              _continueWithEmail(
+                                UserType.user,
+                                email,
+                                password,
+                              ),
+                          onCreateAccount: () => _signInWithGoogle(
+                            UserType.user,
+                            AuthService.signInWithGoogleWeb,
+                          ),
                         ),
                         SizedBox(height: r.font(20)),
                         _ModeCard(
                           icon: Icons.volunteer_activism,
                           title: l10n.volunteerCardTitle,
                           description: l10n.volunteerCardDescription,
-                          isGoogleLoading: _signingInAs == UserType.volunteer &&
+                          isGoogleLoading:
+                              _signingInAs == UserType.volunteer &&
                               !_emailInProgress,
-                          isEmailLoading: _signingInAs == UserType.volunteer &&
+                          isEmailLoading:
+                              _signingInAs == UserType.volunteer &&
                               _emailInProgress,
                           enabled: enabled,
-                          onGoogleContinue: () =>
-                              _signInWithGoogle(UserType.volunteer, AuthService.signInWithGoogle),
+                          onGoogleContinue: () => _signInWithGoogle(
+                            UserType.volunteer,
+                            AuthService.signInWithGoogle,
+                          ),
                           onEmailContinue: (email, password) =>
                               _continueWithEmail(
-                                  UserType.volunteer, email, password),
-                          onCreateAccount: () =>
-                              _signInWithGoogle(UserType.volunteer, AuthService.signInWithGoogleWeb),
+                                UserType.volunteer,
+                                email,
+                                password,
+                              ),
+                          onCreateAccount: () => _signInWithGoogle(
+                            UserType.volunteer,
+                            AuthService.signInWithGoogleWeb,
+                          ),
                         ),
                         SizedBox(height: r.font(28)),
                         RichText(
@@ -546,9 +573,9 @@ class _ModeCardState extends State<_ModeCard> {
               child: ElevatedButton(
                 onPressed: widget.enabled
                     ? () => widget.onEmailContinue(
-                          _emailController.text,
-                          _passwordController.text,
-                        )
+                        _emailController.text,
+                        _passwordController.text,
+                      )
                     : null,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primaryPink,
@@ -577,8 +604,9 @@ class _ModeCardState extends State<_ModeCard> {
           // web sign-in page (which offers "Create account") and signs in
           // with the new account — see AuthService.signInWithGoogleWeb.
           // The browser-sheet sign-in is only supported on Android/iOS.
-          if (defaultTargetPlatform == TargetPlatform.android ||
-              defaultTargetPlatform == TargetPlatform.iOS) ...[
+          if (kShowCreateGoogleAccountLink &&
+              (defaultTargetPlatform == TargetPlatform.android ||
+                  defaultTargetPlatform == TargetPlatform.iOS)) ...[
             SizedBox(height: r.font(4)),
             Center(
               child: TextButton(

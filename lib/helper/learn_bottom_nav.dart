@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-
 import '../l10n/generated/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/responsive.dart';
 import 'nav_item.dart';
 
 /// Bottom nav shown only while the Learn tab is active — its four
-/// sub-sections (Myth vs Fact / Breast Cancer / Survivor / Knowledge),
+/// sub-sections (Myth vs Fact / Breast Cancer / Common Questions /
+/// Knowledge),
 /// styled like [TopNavBar] so switching to Learn doesn't feel like a
 /// different navigation system, even though it replaces the main tab
 /// row rather than sitting alongside it.
@@ -27,7 +27,7 @@ class LearnBottomNav extends StatelessWidget {
     final labels = [
       l10n.learnTabMythVsFact,
       l10n.learnTabBreastCancer,
-      l10n.learnTabSurvivor,
+      l10n.learnTabCommonQuestions,
       l10n.learnTabKnowledge,
     ];
 

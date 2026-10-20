@@ -200,12 +200,6 @@ abstract class AppLocalizations {
   /// **'Detecting breast cancer early can increase survival rates up to 90%. Screening saves lives.'**
   String get homeCard2StatBody;
 
-  /// Paragraph beside the stat box on the second Home tab card.
-  ///
-  /// In en, this message translates to:
-  /// **'Early detection greatly improves treatment success and recovery.'**
-  String get homeCard2SideBody;
-
   /// Title of the third Home tab card.
   ///
   /// In en, this message translates to:
@@ -242,64 +236,64 @@ abstract class AppLocalizations {
   /// **'FACT'**
   String get factLabel;
 
-  /// Myth side of card 1.
+  /// Myth card 1, front (myth) side.
   ///
   /// In en, this message translates to:
-  /// **'Only women with a family history get breast cancer.'**
+  /// **'Breast cancer only affects older women.'**
   String get myth1;
 
-  /// Fact side of card 1.
+  /// Myth card 1, back (fact) side.
   ///
   /// In en, this message translates to:
-  /// **'Most people diagnosed with breast cancer have no family history of it at all.'**
+  /// **'Breast cancer is more common in older women, but younger women can also develop it. Women of all ages should be aware of changes in their breasts.'**
   String get fact1;
 
-  /// Myth side of card 2.
+  /// Myth card 2, front (myth) side.
   ///
   /// In en, this message translates to:
-  /// **'A mammogram causes breast cancer to spread.'**
+  /// **'If there is no pain, there is no breast cancer.'**
   String get myth2;
 
-  /// Fact side of card 2.
+  /// Myth card 2, back (fact) side.
   ///
   /// In en, this message translates to:
-  /// **'Mammograms use a very low dose of radiation and do not cause cancer to spread.'**
+  /// **'Breast cancer can develop without causing pain. A painless lump or another unusual breast change should also be taken seriously.'**
   String get fact2;
 
-  /// Myth side of card 3.
+  /// Myth card 3, front (myth) side.
   ///
   /// In en, this message translates to:
-  /// **'Breast cancer always causes a noticeable lump.'**
+  /// **'Breast cancer is always hereditary.'**
   String get myth3;
 
-  /// Fact side of card 3.
+  /// Myth card 3, back (fact) side.
   ///
   /// In en, this message translates to:
-  /// **'Early breast cancer often has no symptoms at all, which is why screening matters.'**
+  /// **'Most women diagnosed with breast cancer do not have a known family history of the disease. Family history can increase risk, but breast cancer can also occur without it.'**
   String get fact3;
 
-  /// Myth side of card 4.
+  /// Myth card 4, front (myth) side.
   ///
   /// In en, this message translates to:
-  /// **'Men cannot get breast cancer.'**
+  /// **'Wearing a tight bra causes breast cancer.'**
   String get myth4;
 
-  /// Fact side of card 4.
+  /// Myth card 4, back (fact) side.
   ///
   /// In en, this message translates to:
-  /// **'Men have breast tissue too and can develop breast cancer.'**
+  /// **'There is no reliable scientific evidence that wearing tight bras or underwire bras causes breast cancer.'**
   String get fact4;
 
-  /// Myth side of card 5.
+  /// Myth card 5, front (myth) side.
   ///
   /// In en, this message translates to:
-  /// **'Wearing an underwire bra increases your risk of breast cancer.'**
+  /// **'Breast cancer is contagious.'**
   String get myth5;
 
-  /// Fact side of card 5.
+  /// Myth card 5, back (fact) side.
   ///
   /// In en, this message translates to:
-  /// **'There is no scientific evidence linking bra style or underwire to breast cancer risk.'**
+  /// **'Breast cancer cannot spread from one person to another through touching, hugging, sharing food, or living in the same household.'**
   String get fact5;
 
   /// Heading of the self-check page.
@@ -506,12 +500,6 @@ abstract class AppLocalizations {
   /// **'If you notice any unusual changes, such as a lump, swelling, skin changes, nipple changes, or unusual discharge (refer to Symptoms and Self-Check pages), please consult a healthcare professional. Early action can make a difference.'**
   String get helpBody;
 
-  /// Title of the first help resource box.
-  ///
-  /// In en, this message translates to:
-  /// **'Government hospitals:'**
-  String get helpSection1Title;
-
   /// Lead-in question above the second help resource box.
   ///
   /// In en, this message translates to:
@@ -680,12 +668,6 @@ abstract class AppLocalizations {
   /// **'Your health. Your privacy.\nWe\'re here to support you.'**
   String get privacyFooter;
 
-  /// Title of the third Volunteer home section.
-  ///
-  /// In en, this message translates to:
-  /// **'Our Mission'**
-  String get ourMissionTitle;
-
   /// Placeholder shown in a Volunteer home section with no body copy yet.
   ///
   /// In en, this message translates to:
@@ -715,12 +697,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'COMMON QUESTIONS'**
   String get faqTitle;
-
-  /// Sample FAQ question 1 — a placeholder example, not a real answer yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Does every lump mean cancer? (ex)'**
-  String get faqQuestion1Example;
 
   /// Sessions tab sub-nav label for the pre-session quiz.
   ///
@@ -755,7 +731,7 @@ abstract class AppLocalizations {
   /// Subheading on the Volunteer tab page.
   ///
   /// In en, this message translates to:
-  /// **'Why Volunteer? / Why Volunteers Matter'**
+  /// **'Why Volunteer?'**
   String get volunteerWhyHeading;
 
   /// Call-to-action heading on the Volunteer tab page.
@@ -781,12 +757,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Breast Cancer'**
   String get learnTabBreastCancer;
-
-  /// Learn tab sub-nav label for Survivors' Stories.
-  ///
-  /// In en, this message translates to:
-  /// **'Survivor'**
-  String get learnTabSurvivor;
 
   /// Learn tab sub-nav label for Knowledge Checks.
   ///
@@ -821,13 +791,13 @@ abstract class AppLocalizations {
   /// Green header of the "do's" list.
   ///
   /// In en, this message translates to:
-  /// **'DO\'S OF A DIET'**
+  /// **'Do’s: Diet to Reduce Breast Cancer Risk'**
   String get dietGuideDosHeader;
 
   /// Red header of the "don'ts" list.
   ///
   /// In en, this message translates to:
-  /// **'DON\'TS OF A DIET'**
+  /// **'Don’ts: Diet to Reduce Breast Cancer Risk'**
   String get dietGuideDontsHeader;
 
   /// Heading of the Life Style page.
@@ -854,53 +824,11 @@ abstract class AppLocalizations {
   /// **'(Insert animation)'**
   String get animationPlaceholder;
 
-  /// Heading of the Survivors' Stories page.
-  ///
-  /// In en, this message translates to:
-  /// **'Survivors\' Stories'**
-  String get survivorPageTitle;
-
-  /// Placeholder label for a survivor story's image slot.
-  ///
-  /// In en, this message translates to:
-  /// **'Image\n(maybe)'**
-  String get survivorImagePlaceholder;
-
-  /// Placeholder label for a survivor story's video/text content slot.
-  ///
-  /// In en, this message translates to:
-  /// **'(Video or text)'**
-  String get survivorBodyPlaceholder;
-
   /// Heading of the Knowledge Checks page.
   ///
   /// In en, this message translates to:
   /// **'KNOWLEDGE CHECKS'**
   String get knowledgeChecksTitle;
-
-  /// Header of one knowledge check, with its number.
-  ///
-  /// In en, this message translates to:
-  /// **'Knowledge check {number}'**
-  String knowledgeCheckLabel(int number);
-
-  /// Instruction under each knowledge check's header.
-  ///
-  /// In en, this message translates to:
-  /// **'(click and dropdown of questions appear)'**
-  String get knowledgeCheckHint;
-
-  /// Placeholder shown when an empty knowledge check is expanded.
-  ///
-  /// In en, this message translates to:
-  /// **'More questions coming soon.'**
-  String get knowledgeQuestionsComingSoon;
-
-  /// Note shown under the first knowledge check's sample questions.
-  ///
-  /// In en, this message translates to:
-  /// **'(10 such questions in each knowledge check)'**
-  String get knowledgeMoreQuestionsNote;
 
   /// A True/False question's "True" option.
   ///
@@ -913,48 +841,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'False'**
   String get falseLabel;
-
-  /// Knowledge check 1, sample question 1 (True/False).
-  ///
-  /// In en, this message translates to:
-  /// **'Breast cancer only affects older women.'**
-  String get knowledgeQ1Prompt;
-
-  /// Knowledge check 1, sample question 2 (multiple choice).
-  ///
-  /// In en, this message translates to:
-  /// **'Which of these may be a warning sign?'**
-  String get knowledgeQ2Prompt;
-
-  /// Knowledge check 1, question 2, option A (correct).
-  ///
-  /// In en, this message translates to:
-  /// **'Lump'**
-  String get knowledgeQ2OptionA;
-
-  /// Knowledge check 1, question 2, option B.
-  ///
-  /// In en, this message translates to:
-  /// **'Headache'**
-  String get knowledgeQ2OptionB;
-
-  /// Knowledge check 1, question 2, option C.
-  ///
-  /// In en, this message translates to:
-  /// **'Fever'**
-  String get knowledgeQ2OptionC;
-
-  /// Knowledge check 1, question 2, option D.
-  ///
-  /// In en, this message translates to:
-  /// **'Cold'**
-  String get knowledgeQ2OptionD;
-
-  /// Knowledge check 1, sample question 3 (True/False).
-  ///
-  /// In en, this message translates to:
-  /// **'If you notice unusual changes, should you ignore them if they do not hurt?'**
-  String get knowledgeQ3Prompt;
 
   /// Link under each card's email option that opens Google's web sign-in page, where a new Google account can be created and is then signed in automatically.
   ///
@@ -1088,12 +974,6 @@ abstract class AppLocalizations {
   /// **'You don\'t have permission to edit questions.'**
   String get quizPermissionDeniedError;
 
-  /// Admin-only button on an empty quiz that writes the sample questions to Firestore.
-  ///
-  /// In en, this message translates to:
-  /// **'Load sample questions'**
-  String get loadSampleQuestionsButton;
-
   /// Label of the optional name field in the quiz editor; the name becomes the question's ID in the database.
   ///
   /// In en, this message translates to:
@@ -1183,6 +1063,918 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign-in failed. Please check your email and password and try again.'**
   String get emailSignInFailedError;
+
+  /// Early detection point 1, bold lead-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Better chances of successful treatment'**
+  String get earlyDetectionPoint1Title;
+
+  /// Early detection point 1, explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Breast cancer detected early is generally easier to treat and has better outcomes.'**
+  String get earlyDetectionPoint1Body;
+
+  /// Early detection point 2, bold lead-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Prevents the cancer from spreading'**
+  String get earlyDetectionPoint2Title;
+
+  /// Early detection point 2, explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Early diagnosis can help doctors treat cancer before it spreads to other parts of the body.'**
+  String get earlyDetectionPoint2Body;
+
+  /// Early detection point 3, bold lead-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Less intensive treatment'**
+  String get earlyDetectionPoint3Title;
+
+  /// Early detection point 3, explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Some early-stage cancers can be treated with less extensive surgery or other treatments.'**
+  String get earlyDetectionPoint3Body;
+
+  /// Early detection point 4, bold lead-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves lives'**
+  String get earlyDetectionPoint4Title;
+
+  /// Early detection point 4, explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Early detection can reduce the risk of dying from breast cancer.'**
+  String get earlyDetectionPoint4Body;
+
+  /// Early detection point 5, bold lead-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Protects your health and well-being'**
+  String get earlyDetectionPoint5Title;
+
+  /// Early detection point 5, explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognizing changes early and seeking medical advice can help people make informed decisions about their treatment.'**
+  String get earlyDetectionPoint5Body;
+
+  /// Bold lead-in of the closing note under the early detection points.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember'**
+  String get earlyDetectionRememberTitle;
+
+  /// Closing note under the early detection points.
+  ///
+  /// In en, this message translates to:
+  /// **'A new lump, change in breast shape, skin changes, or unusual nipple discharge should be checked by a healthcare professional. These changes do not always mean cancer, but they should not be ignored.'**
+  String get earlyDetectionRememberBody;
+
+  /// Body of the "Why Volunteer?" box on the Volunteer tab page.
+  ///
+  /// In en, this message translates to:
+  /// **'Volunteering with the Stargazer Lily Cancer Foundation is an opportunity to make a meaningful difference in the fight against breast cancer stigma in India. Through awareness programs, hospital initiatives, and the distribution of care packages, we work to educate communities, encourage early detection, and support patients and their families. By joining us, you can help spread awareness, break misconceptions, and create a more informed, compassionate, and supportive society. Your time and efforts can make a lasting impact on someone\'s life.'**
+  String get volunteerWhyBody;
+
+  /// Admin delete-button tooltip and title of the delete confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Question'**
+  String get deleteQuestionLabel;
+
+  /// Body of the delete-question confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently delete this question for everyone. This can\'t be undone.'**
+  String get deleteQuestionMessage;
+
+  /// Confirm button in the delete confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteButton;
+
+  /// Cancel button in confirmation dialogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelButton;
+
+  /// Shown when deleting a quiz question fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete the question. Please try again.'**
+  String get quizDeleteFailed;
+
+  /// Admin-only button on an empty quiz that writes the standard questions to Firestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load standard questions'**
+  String get loadStandardQuestionsButton;
+
+  /// Myth card 6, front (myth) side.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a lump means you definitely have cancer.'**
+  String get myth6;
+
+  /// Myth card 6, back (fact) side.
+  ///
+  /// In en, this message translates to:
+  /// **'Many breast lumps are non-cancerous. However, every new or unusual lump should be examined by a qualified healthcare professional.'**
+  String get fact6;
+
+  /// Myth card 7, front (myth) side.
+  ///
+  /// In en, this message translates to:
+  /// **'Breast cancer cannot be treated.'**
+  String get myth7;
+
+  /// Myth card 7, back (fact) side.
+  ///
+  /// In en, this message translates to:
+  /// **'Breast cancer is treatable, especially when detected early. Treatment options depend on the type and stage of cancer and may include surgery, radiation, chemotherapy, hormone therapy, or targeted medicines.'**
+  String get fact7;
+
+  /// Myth card 8, front (myth) side.
+  ///
+  /// In en, this message translates to:
+  /// **'Only women who have children can get breast cancer.'**
+  String get myth8;
+
+  /// Myth card 8, back (fact) side.
+  ///
+  /// In en, this message translates to:
+  /// **'Women who have never been pregnant can also develop breast cancer. Pregnancy and breastfeeding can influence risk, but they do not guarantee protection.'**
+  String get fact8;
+
+  /// Myth card 9, front (myth) side.
+  ///
+  /// In en, this message translates to:
+  /// **'A breast examination is shameful or inappropriate.'**
+  String get myth9;
+
+  /// Myth card 9, back (fact) side.
+  ///
+  /// In en, this message translates to:
+  /// **'Breast health is a normal part of healthcare. Women have the right to ask questions, request a female healthcare provider where available, and seek a private, respectful examination.'**
+  String get fact9;
+
+  /// Myth card 10, front (myth) side.
+  ///
+  /// In en, this message translates to:
+  /// **'If breast cancer runs in the family, nothing can be done to reduce the risk.'**
+  String get myth10;
+
+  /// Myth card 10, back (fact) side.
+  ///
+  /// In en, this message translates to:
+  /// **'Family history can increase risk, but knowing your family history and discussing it with a healthcare professional can help you make informed decisions about screening and risk management.'**
+  String get fact10;
+
+  /// Common question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'What is breast cancer?'**
+  String get faq1Question;
+
+  /// Answer to common question 1. Lines are separated by \n; a line starting with "• " is shown as a bullet point.
+  ///
+  /// In en, this message translates to:
+  /// **'Breast cancer is a disease in which cells in the breast grow abnormally and form a lump or tumour. Sometimes these cells can spread to other parts of the body.'**
+  String get faq1Answer;
+
+  /// Common question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'What are the warning signs of breast cancer?'**
+  String get faq2Question;
+
+  /// Answer to common question 2. Lines are separated by \n; a line starting with "• " is shown as a bullet point.
+  ///
+  /// In en, this message translates to:
+  /// **'Look out for:\n• A new lump or thickening in the breast or armpit.\n• A sudden change in the size or shape of a breast.\n• Dimpling or puckering of the skin.\n• A nipple that has recently turned inward.\n• Unusual fluid or blood coming from the nipple.\n• Redness, swelling or changes in the skin of the breast.\nIf any of these changes occur, visit a healthcare professional. These signs do not necessarily mean cancer, but they need attention.'**
+  String get faq2Answer;
+
+  /// Common question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'How can I check for changes in my breasts?'**
+  String get faq3Question;
+
+  /// Answer to common question 3. Lines are separated by \n; a line starting with "• " is shown as a bullet point.
+  ///
+  /// In en, this message translates to:
+  /// **'Become familiar with how your breasts normally look and feel. Notice any new changes when bathing, dressing or doing everyday activities. You do not need to follow a complicated routine or perform a special monthly test. If you notice a change, consult a healthcare professional.'**
+  String get faq3Answer;
+
+  /// Common question 4.
+  ///
+  /// In en, this message translates to:
+  /// **'At what age should I start worrying about breast cancer?'**
+  String get faq4Question;
+
+  /// Answer to common question 4. Lines are separated by \n; a line starting with "• " is shown as a bullet point.
+  ///
+  /// In en, this message translates to:
+  /// **'Breast cancer can occur at different ages, although the risk increases with age. Women should be aware of breast changes throughout adulthood. Women aged 30 and above can ask their healthcare providers about clinical breast examinations and appropriate screening options available locally.'**
+  String get faq4Answer;
+
+  /// Common question 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Does every breast lump mean cancer?'**
+  String get faq5Question;
+
+  /// Answer to common question 5. Lines are separated by \n; a line starting with "• " is shown as a bullet point.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Many breast lumps are caused by non-cancerous conditions, such as cysts or other benign changes. However, you cannot reliably determine whether a lump is cancerous by touching it. Have every new or unusual lump examined by a healthcare professional.'**
+  String get faq5Answer;
+
+  /// Common question 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Is breast cancer curable?'**
+  String get faq6Question;
+
+  /// Answer to common question 6. Lines are separated by \n; a line starting with "• " is shown as a bullet point.
+  ///
+  /// In en, this message translates to:
+  /// **'Many breast cancers can be treated successfully, particularly when detected early. Treatment depends on the type and stage of the cancer. Early medical attention can make a significant difference.'**
+  String get faq6Answer;
+
+  /// Common question 7.
+  ///
+  /// In en, this message translates to:
+  /// **'Does breastfeeding protect against breast cancer?'**
+  String get faq7Question;
+
+  /// Answer to common question 7. Lines are separated by \n; a line starting with "• " is shown as a bullet point.
+  ///
+  /// In en, this message translates to:
+  /// **'Breastfeeding is associated with a reduced risk of breast cancer. However, breastfeeding does not completely prevent breast cancer, and women who breastfeed can still develop it.'**
+  String get faq7Answer;
+
+  /// Common question 8.
+  ///
+  /// In en, this message translates to:
+  /// **'What is a mammogram? Is it painful?'**
+  String get faq8Question;
+
+  /// Answer to common question 8. Lines are separated by \n; a line starting with "• " is shown as a bullet point.
+  ///
+  /// In en, this message translates to:
+  /// **'A mammogram is an X-ray examination of the breast that can help detect changes that may be too small to feel. During the test, the breast is briefly compressed between two plates. Some women experience discomfort, but the test is generally quick. Ask a healthcare professional whether you need one based on your age, risk and symptoms.'**
+  String get faq8Answer;
+
+  /// Common question 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Can breast cancer be prevented?'**
+  String get faq9Question;
+
+  /// Answer to common question 9. Lines are separated by \n; a line starting with "• " is shown as a bullet point.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no guaranteed way to prevent breast cancer. However, avoiding tobacco, limiting alcohol, staying physically active and maintaining overall health may help reduce certain risks. Some risk factors, including age and inherited genes, cannot be changed.'**
+  String get faq9Answer;
+
+  /// Common question 10.
+  ///
+  /// In en, this message translates to:
+  /// **'What should I do if I notice a breast lump but cannot afford a doctor?'**
+  String get faq10Question;
+
+  /// Answer to common question 10. Lines are separated by \n; a line starting with "• " is shown as a bullet point.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not ignore a new lump because of financial concerns. Contact your nearest government primary health centre (PHC), community health centre (CHC) or government hospital. Ask an ASHA worker or ANM about available examinations, referrals and financial assistance.'**
+  String get faq10Answer;
+
+  /// Common question 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Can breast cancer affect both breasts?'**
+  String get faq11Question;
+
+  /// Answer to common question 11. Lines are separated by \n; a line starting with "• " is shown as a bullet point.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Breast cancer can develop in either breast. In some cases, it can develop in both breasts, either at the same time or at different times.'**
+  String get faq11Answer;
+
+  /// Common question 12.
+  ///
+  /// In en, this message translates to:
+  /// **'Will I lose my breast if I have breast cancer?'**
+  String get faq12Question;
+
+  /// Answer to common question 12. Lines are separated by \n; a line starting with "• " is shown as a bullet point.
+  ///
+  /// In en, this message translates to:
+  /// **'Not necessarily. Some women can have breast-conserving surgery, which removes the cancer while keeping much of the breast. Others may need a mastectomy, which removes the breast. The appropriate treatment depends on the cancer and the individual\'s medical circumstances. Doctors can discuss available options, including reconstruction where appropriate.'**
+  String get faq12Answer;
+
+  /// Common question 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I get breast cancer if nobody in my family has had it?'**
+  String get faq13Question;
+
+  /// Answer to common question 13. Lines are separated by \n; a line starting with "• " is shown as a bullet point.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Most women diagnosed with breast cancer have no known family history. A lack of family history does not mean there is no risk.'**
+  String get faq13Answer;
+
+  /// Common question 14.
+  ///
+  /// In en, this message translates to:
+  /// **'Whom should I approach if I am scared or embarrassed to get examined?'**
+  String get faq14Question;
+
+  /// Answer to common question 14. Lines are separated by \n; a line starting with "• " is shown as a bullet point.
+  ///
+  /// In en, this message translates to:
+  /// **'You can speak to a female doctor, nurse, ASHA worker or ANM if one is available. You can request privacy and ask the healthcare worker to explain each step before an examination. Your concerns are valid, and seeking care is a normal part of looking after your health.'**
+  String get faq14Answer;
+
+  /// Learn tab sub-nav label for the common questions page (replaces the old Survivor tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Common Questions'**
+  String get learnTabCommonQuestions;
+
+  /// Answer option "Yes" in Yes/No quiz questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yesLabel;
+
+  /// Answer option "No" in Yes/No quiz questions.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get noLabel;
+
+  /// Heading of Knowledge Check 1, with its title.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge Check 1 — Breast Cancer Basics'**
+  String get knowledgeCheck1Heading;
+
+  /// Knowledge Check 1, question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Breast cancer can affect women of different ages.'**
+  String get kc1Q1Prompt;
+
+  /// Knowledge Check 1, question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'What is breast cancer?'**
+  String get kc1Q2Prompt;
+
+  /// Knowledge Check 1, question 2, option 1.
+  ///
+  /// In en, this message translates to:
+  /// **'An infection of the breast'**
+  String get kc1Q2Option1;
+
+  /// Knowledge Check 1, question 2, option 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncontrolled growth of abnormal breast cells'**
+  String get kc1Q2Option2;
+
+  /// Knowledge Check 1, question 2, option 3.
+  ///
+  /// In en, this message translates to:
+  /// **'A hormonal imbalance'**
+  String get kc1Q2Option3;
+
+  /// Knowledge Check 1, question 2, option 4.
+  ///
+  /// In en, this message translates to:
+  /// **'A skin disease'**
+  String get kc1Q2Option4;
+
+  /// Knowledge Check 1, question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Which may be a warning sign of breast cancer?'**
+  String get kc1Q3Prompt;
+
+  /// Knowledge Check 1, question 3, option 1.
+  ///
+  /// In en, this message translates to:
+  /// **'A new lump'**
+  String get kc1Q3Option1;
+
+  /// Knowledge Check 1, question 3, option 2.
+  ///
+  /// In en, this message translates to:
+  /// **'A change in breast shape'**
+  String get kc1Q3Option2;
+
+  /// Knowledge Check 1, question 3, option 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Nipple discharge'**
+  String get kc1Q3Option3;
+
+  /// Knowledge Check 1, question 3, option 4.
+  ///
+  /// In en, this message translates to:
+  /// **'All of the above'**
+  String get kc1Q3Option4;
+
+  /// Knowledge Check 1, question 4.
+  ///
+  /// In en, this message translates to:
+  /// **'A breast lump always means cancer.'**
+  String get kc1Q4Prompt;
+
+  /// Knowledge Check 1, question 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Breast cancer can sometimes have no noticeable symptoms.'**
+  String get kc1Q5Prompt;
+
+  /// Knowledge Check 1, question 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Breast cancer only occurs in women with a family history of cancer.'**
+  String get kc1Q6Prompt;
+
+  /// Knowledge Check 1, question 7.
+  ///
+  /// In en, this message translates to:
+  /// **'What should you do if you notice an unusual breast change?'**
+  String get kc1Q7Prompt;
+
+  /// Knowledge Check 1, question 7, option 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ignore it if it doesn\'t hurt'**
+  String get kc1Q7Option1;
+
+  /// Knowledge Check 1, question 7, option 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait several months'**
+  String get kc1Q7Option2;
+
+  /// Knowledge Check 1, question 7, option 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak to a healthcare professional'**
+  String get kc1Q7Option3;
+
+  /// Knowledge Check 1, question 7, option 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnose yourself online'**
+  String get kc1Q7Option4;
+
+  /// Heading of Knowledge Check 2, with its title.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge Check 2 — Know Your Breast Health'**
+  String get knowledgeCheck2Heading;
+
+  /// Knowledge Check 2, question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowing how your breasts normally look and feel can help you notice changes.'**
+  String get kc2Q1Prompt;
+
+  /// Knowledge Check 2, question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Which can be a warning sign?'**
+  String get kc2Q2Prompt;
+
+  /// Knowledge Check 2, question 2, option 1.
+  ///
+  /// In en, this message translates to:
+  /// **'A new lump under the arm'**
+  String get kc2Q2Option1;
+
+  /// Knowledge Check 2, question 2, option 2.
+  ///
+  /// In en, this message translates to:
+  /// **'A change in breast size or shape'**
+  String get kc2Q2Option2;
+
+  /// Knowledge Check 2, question 2, option 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Nipple pulling inward'**
+  String get kc2Q2Option3;
+
+  /// Knowledge Check 2, question 2, option 4.
+  ///
+  /// In en, this message translates to:
+  /// **'All of the above'**
+  String get kc2Q2Option4;
+
+  /// Knowledge Check 2, question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Breast cancer always causes pain.'**
+  String get kc2Q3Prompt;
+
+  /// Knowledge Check 2, question 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Which type of nipple discharge may need medical attention?'**
+  String get kc2Q4Prompt;
+
+  /// Knowledge Check 2, question 4, option 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood-stained discharge'**
+  String get kc2Q4Option1;
+
+  /// Knowledge Check 2, question 4, option 2.
+  ///
+  /// In en, this message translates to:
+  /// **'No discharge'**
+  String get kc2Q4Option2;
+
+  /// Knowledge Check 2, question 4, option 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal breast milk during breastfeeding'**
+  String get kc2Q4Option3;
+
+  /// Knowledge Check 2, question 4, option 4.
+  ///
+  /// In en, this message translates to:
+  /// **'None of these'**
+  String get kc2Q4Option4;
+
+  /// Knowledge Check 2, question 5.
+  ///
+  /// In en, this message translates to:
+  /// **'A change in only one breast should be ignored if the other looks normal.'**
+  String get kc2Q5Prompt;
+
+  /// Knowledge Check 2, question 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Which skin change may be a warning sign?'**
+  String get kc2Q6Prompt;
+
+  /// Knowledge Check 2, question 6, option 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Dimpling'**
+  String get kc2Q6Option1;
+
+  /// Knowledge Check 2, question 6, option 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Redness'**
+  String get kc2Q6Option2;
+
+  /// Knowledge Check 2, question 6, option 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Flaky skin around the nipple'**
+  String get kc2Q6Option3;
+
+  /// Knowledge Check 2, question 6, option 4.
+  ///
+  /// In en, this message translates to:
+  /// **'All of the above'**
+  String get kc2Q6Option4;
+
+  /// Knowledge Check 2, question 7.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a breast change means you definitely have cancer.'**
+  String get kc2Q7Prompt;
+
+  /// Heading of Knowledge Check 3, with its title.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge Check 3 — Risk Factors'**
+  String get knowledgeCheck3Heading;
+
+  /// Knowledge Check 3, question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting older can increase the risk of breast cancer.'**
+  String get kc3Q1Prompt;
+
+  /// Knowledge Check 3, question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Which can increase breast cancer risk?'**
+  String get kc3Q2Prompt;
+
+  /// Knowledge Check 3, question 2, option 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Family history'**
+  String get kc3Q2Option1;
+
+  /// Knowledge Check 3, question 2, option 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Certain inherited gene changes'**
+  String get kc3Q2Option2;
+
+  /// Knowledge Check 3, question 2, option 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Increasing age'**
+  String get kc3Q2Option3;
+
+  /// Knowledge Check 3, question 2, option 4.
+  ///
+  /// In en, this message translates to:
+  /// **'All of the above'**
+  String get kc3Q2Option4;
+
+  /// Knowledge Check 3, question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Having a family history means you will definitely develop breast cancer.'**
+  String get kc3Q3Prompt;
+
+  /// Knowledge Check 3, question 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Can someone develop breast cancer without a known family history?'**
+  String get kc3Q4Prompt;
+
+  /// Knowledge Check 3, question 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Which lifestyle factor can increase breast cancer risk?'**
+  String get kc3Q5Prompt;
+
+  /// Knowledge Check 3, question 5, option 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol consumption'**
+  String get kc3Q5Option1;
+
+  /// Knowledge Check 3, question 5, option 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get kc3Q5Option2;
+
+  /// Knowledge Check 3, question 5, option 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Drinking water'**
+  String get kc3Q5Option3;
+
+  /// Knowledge Check 3, question 5, option 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleeping'**
+  String get kc3Q5Option4;
+
+  /// Knowledge Check 3, question 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Breast cancer risk is determined by only one factor.'**
+  String get kc3Q6Prompt;
+
+  /// Heading of Knowledge Check 4, with its title.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge Check 4 — Screening & Early Detection'**
+  String get knowledgeCheck4Heading;
+
+  /// Knowledge Check 4, question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the purpose of breast cancer screening?'**
+  String get kc4Q1Prompt;
+
+  /// Knowledge Check 4, question 1, option 1.
+  ///
+  /// In en, this message translates to:
+  /// **'To treat cancer'**
+  String get kc4Q1Option1;
+
+  /// Knowledge Check 4, question 1, option 2.
+  ///
+  /// In en, this message translates to:
+  /// **'To look for cancer before symptoms appear'**
+  String get kc4Q1Option2;
+
+  /// Knowledge Check 4, question 1, option 3.
+  ///
+  /// In en, this message translates to:
+  /// **'To prevent all breast cancer'**
+  String get kc4Q1Option3;
+
+  /// Knowledge Check 4, question 1, option 4.
+  ///
+  /// In en, this message translates to:
+  /// **'To diagnose every breast lump'**
+  String get kc4Q1Option4;
+
+  /// Knowledge Check 4, question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'What is a mammogram?'**
+  String get kc4Q2Prompt;
+
+  /// Knowledge Check 4, question 2, option 1.
+  ///
+  /// In en, this message translates to:
+  /// **'An X-ray image of the breast'**
+  String get kc4Q2Option1;
+
+  /// Knowledge Check 4, question 2, option 2.
+  ///
+  /// In en, this message translates to:
+  /// **'A blood test'**
+  String get kc4Q2Option2;
+
+  /// Knowledge Check 4, question 2, option 3.
+  ///
+  /// In en, this message translates to:
+  /// **'An ultrasound of the heart'**
+  String get kc4Q2Option3;
+
+  /// Knowledge Check 4, question 2, option 4.
+  ///
+  /// In en, this message translates to:
+  /// **'A genetic test'**
+  String get kc4Q2Option4;
+
+  /// Knowledge Check 4, question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Mammograms can sometimes detect breast cancer before a lump can be felt.'**
+  String get kc4Q3Prompt;
+
+  /// Knowledge Check 4, question 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Does everyone need exactly the same breast cancer screening schedule?'**
+  String get kc4Q4Prompt;
+
+  /// Knowledge Check 4, question 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Which test is commonly used for breast cancer screening?'**
+  String get kc4Q5Prompt;
+
+  /// Knowledge Check 4, question 5, option 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Mammogram'**
+  String get kc4Q5Option1;
+
+  /// Knowledge Check 4, question 5, option 2.
+  ///
+  /// In en, this message translates to:
+  /// **'ECG'**
+  String get kc4Q5Option2;
+
+  /// Knowledge Check 4, question 5, option 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Eye examination'**
+  String get kc4Q5Option3;
+
+  /// Knowledge Check 4, question 5, option 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Urine test'**
+  String get kc4Q5Option4;
+
+  /// Knowledge Check 4, question 6.
+  ///
+  /// In en, this message translates to:
+  /// **'If you notice a new breast lump, should you wait until your next screening appointment?'**
+  String get kc4Q6Prompt;
+
+  /// Knowledge Check 4, question 7.
+  ///
+  /// In en, this message translates to:
+  /// **'Early detection can help make breast cancer easier to treat.'**
+  String get kc4Q7Prompt;
+
+  /// Diet guide "do" item 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat plenty of fruits and vegetables, such as broccoli, spinach, carrots and berries.'**
+  String get dietDo1;
+
+  /// Diet guide "do" item 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Include whole grains such as oats, whole-wheat roti, millets and brown rice.'**
+  String get dietDo2;
+
+  /// Diet guide "do" item 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat protein-rich foods such as dal, beans, chickpeas, eggs and fish.'**
+  String get dietDo3;
+
+  /// Diet guide "do" item 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Include healthy fats from nuts, seeds and unsaturated oils.'**
+  String get dietDo4;
+
+  /// Diet guide "do" item 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink plenty of water and limit sugary beverages.'**
+  String get dietDo5;
+
+  /// Diet guide "do" item 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintain a balanced diet to help maintain a healthy weight.'**
+  String get dietDo6;
+
+  /// Diet guide "do" item 7.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose fresh, minimally processed foods more often.'**
+  String get dietDo7;
+
+  /// Diet guide "don't" item 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid alcohol, as it increases breast cancer risk.'**
+  String get dietDont1;
+
+  /// Diet guide "don't" item 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit processed meats such as sausages, bacon and salami.'**
+  String get dietDont2;
+
+  /// Diet guide "don't" item 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit red meat consumption.'**
+  String get dietDont3;
+
+  /// Diet guide "don't" item 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce sugary drinks and foods high in added sugar.'**
+  String get dietDont4;
+
+  /// Diet guide "don't" item 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid eating fast food and heavily processed snacks too frequently.'**
+  String get dietDont5;
+
+  /// Diet guide "don't" item 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Don’t rely on supplements or herbal products to prevent cancer.'**
+  String get dietDont6;
+
+  /// Diet guide "don't" item 7.
+  ///
+  /// In en, this message translates to:
+  /// **'Don’t follow extreme diets or eliminate entire food groups unnecessarily.'**
+  String get dietDont7;
+
+  /// Self-check tab sub-nav label for the guided self-check.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-check'**
+  String get selfCheckTabSelfCheck;
+
+  /// Self-check tab sub-nav label for the pre-quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-Quiz'**
+  String get selfCheckTabPreQuiz;
+
+  /// Self-check tab sub-nav label for the post-quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-Quiz'**
+  String get selfCheckTabPostQuiz;
 }
 
 class _AppLocalizationsDelegate

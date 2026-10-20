@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../data/sample_session_quiz.dart';
+import '../data/session_quiz_content.dart';
 import '../models/session_quiz_question.dart';
 
 /// Thrown by [QuizService.addQuestion] when the requested question
@@ -106,21 +106,35 @@ class QuizService {
     });
   }
 
-  /// Writes the sample questions into [quizId]. Uses fixed document IDs
-  /// (`sample_1`, `sample_2`, ...) so running it twice just rewrites the
-  /// same documents instead of creating duplicates. Admin-only in
-  /// practice, since Firestore rules only let admins write.
-  static Future<void> seedSampleQuestions(String quizId) async {
+  /// The standard questions for [quizId] — the post-session set for the
+  /// post-session quiz, otherwise the pre-session set.
+  static List<SessionQuizQuestion> standardQuestionsFor(String quizId) =>
+      quizId == postSession ? postSessionQuizQuestions : preSessionQuizQuestions;
+
+  /// Writes the standard questions into [quizId], each stored under its
+  /// own readable name (e.g. `pre_mammogram_purpose`) as the document ID.
+  /// Because the IDs are fixed, running it twice just rewrites the same
+  /// documents instead of creating duplicates. Admin-only in practice,
+  /// since Firestore rules only let admins write.
+  static Future<void> seedStandardQuestions(String quizId) async {
+    final questions = standardQuestionsFor(quizId);
     final batch = _firestore.batch();
     final baseOrder = DateTime.now().millisecondsSinceEpoch;
-    for (var i = 0; i < sampleSessionQuizQuestions.length; i++) {
-      batch.set(_questions(quizId).doc('sample_${i + 1}'), {
-        ...sampleSessionQuizQuestions[i].toMap(),
-        'order': baseOrder + i,
+    for (var i = 0; i < questions.length; i++) {
+      final question = questions[i];
+      batch.set(_questions(quizId).doc(question.id!), {
+        ...question.toMap(),
+        'order': baseOrder + i, // keeps them in the order listed
         'createdAt': FieldValue.serverTimestamp(),
         'updatedAt': FieldValue.serverTimestamp(),
       });
     }
     await batch.commit();
+  }
+
+  /// Permanently deletes a question from [quizId]. This can't be undone.
+  /// Only admins can do this — Firestore rules reject it for anyone else.
+  static Future<void> deleteQuestion(String quizId, String questionId) async {
+    await _questions(quizId).doc(questionId).delete();
   }
 }

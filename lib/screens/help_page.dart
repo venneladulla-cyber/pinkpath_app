@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../l10n/generated/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/responsive.dart';
@@ -7,9 +6,8 @@ import '../models/help_content.dart';
 import '../widgets/app_background.dart';
 import '../widgets/pinkpath_card.dart';
 
-/// Help section — a short guidance paragraph, a translate toggle, and
-/// resource boxes (government hospitals, SLCF contact) that currently
-/// show a "coming soon" placeholder until real content is added.
+/// Help section — a short guidance paragraph and a resource box with the
+/// SLCF contact email.
 class HelpPage extends StatelessWidget {
   const HelpPage({super.key});
 
@@ -64,7 +62,7 @@ class HelpPage extends StatelessWidget {
   }
 }
 
-/// One resource box (e.g. "Government hospitals:"). Shows the item list
+/// One resource box (e.g. "Contact SLCF:"). Shows the item list
 /// if populated, otherwise a "coming soon" placeholder.
 class _HelpSectionCard extends StatelessWidget {
   final HelpResourceSection section;
@@ -113,10 +111,8 @@ class _HelpSectionCard extends StatelessWidget {
                 padding: EdgeInsets.only(bottom: r.font(4)),
                 child: Text(
                   '• $item',
-                  style: TextStyle(
-                    fontSize: fontSize,
-                    color: AppColors.textDark,
-                  ),
+                  style:
+                      TextStyle(fontSize: fontSize, color: AppColors.textDark),
                 ),
               ),
         ],

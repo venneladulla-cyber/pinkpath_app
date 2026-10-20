@@ -8,6 +8,7 @@ import '../theme/volunteer_tab.dart';
 import '../models/volunteer_section.dart';
 import '../../widgets/app_background.dart';
 import '../../widgets/pinkpath_card.dart';
+import '../../widgets/early_detection_points.dart';
 import '../widgets/volunteer_header.dart';
 import '../widgets/volunteer_bottom_nav.dart';
 import '../helper/resources_bottom_nav.dart';
@@ -162,8 +163,8 @@ class _VolunteerHomeContent extends StatelessWidget {
   }
 
   Widget _buildSection(VolunteerSection section, int index, Responsive r) {
-    // "Why Early Detection Matters" (index 1) has the awareness graphic
-    // beside its content box in the reference design.
+    // "Why Early Detection Matters" (index 1) has the awareness box
+    // above the early-detection points.
     if (index == 1) {
       return _SectionWithGraphic(section: section, r: r);
     }
@@ -172,7 +173,7 @@ class _VolunteerHomeContent extends StatelessWidget {
 }
 
 /// Title + single content card layout (used for "What is Breast
-/// Cancer?" and "Our Mission").
+/// Cancer?").
 class _PlainSection extends StatelessWidget {
   final VolunteerSection section;
   final Responsive r;
@@ -196,18 +197,25 @@ class _PlainSection extends StatelessWidget {
         ),
         SizedBox(height: r.font(12)),
         PinkPathCard(
-          child: SizedBox(
-            height: r.font(140),
-            child: _SectionBody(section: section, fontSize: r.font(13)),
-          ),
+          // A card with real copy fits snugly around it (no blank space
+          // underneath); only an empty "coming soon" card keeps a
+          // minimum height so it doesn't collapse.
+          child: section.body.isEmpty
+              ? ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: r.font(140)),
+                  child: _SectionBody(section: section, fontSize: r.font(13)),
+                )
+              : _SectionBody(section: section, fontSize: r.font(13)),
         ),
       ],
     );
   }
 }
 
-/// Title above two side-by-side boxes: the awareness graphic and a
-/// content card (used for "Why Early Detection Matters").
+/// Title, then the "Did you know?" awareness box, then a card with the
+/// early-detection points (used for "Why Early Detection Matters").
+/// Stacked rather than side by side, because the points are too long
+/// for a half-width column.
 class _SectionWithGraphic extends StatelessWidget {
   final VolunteerSection section;
   final Responsive r;
@@ -230,19 +238,10 @@ class _SectionWithGraphic extends StatelessWidget {
           ),
         ),
         SizedBox(height: r.font(12)),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: _AwarenessGraphicPlaceholder(r: r)),
-              SizedBox(width: r.font(10)),
-              Expanded(
-                child: PinkPathCard(
-                  child: _SectionBody(section: section, fontSize: r.font(13)),
-                ),
-              ),
-            ],
-          ),
+        _AwarenessGraphicPlaceholder(r: r),
+        SizedBox(height: r.font(12)),
+        PinkPathCard(
+          child: EarlyDetectionPoints(fontSize: r.font(13)),
         ),
       ],
     );

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-
 import '../l10n/generated/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/responsive.dart';
 import '../helper/section_card.dart';
 import '../widgets/app_background.dart';
 import '../widgets/pinkpath_card.dart';
+import '../widgets/early_detection_points.dart';
 
 /// The "Home" tab content — info sections shown on the main home page.
 /// The header, top tab row, and bottom nav bar are all rendered by
@@ -110,8 +110,10 @@ class _IllustratedCard extends StatelessWidget {
   }
 }
 
-/// Card 2 layout: title on top, then a dark "DID YOU KNOW?" stat box
-/// next to a plain paragraph.
+/// Card 2 layout: title on top, then the dark "DID YOU KNOW?" stat box,
+/// then the five early-detection points with the closing "Remember"
+/// note. The points are long, so they sit below the box at full width
+/// instead of squeezed into a narrow column beside it.
 class _StatCard extends StatelessWidget {
   final double fontSize;
 
@@ -135,53 +137,39 @@ class _StatCard extends StatelessWidget {
             ),
           ),
           SizedBox(height: r.font(12)),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: r.font(130),
-                padding: EdgeInsets.all(r.font(12)),
-                decoration: BoxDecoration(
-                  color: AppColors.darkPink,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.homeCard2StatTitle,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: r.font(11),
-                        letterSpacing: 0.3,
-                      ),
-                    ),
-                    SizedBox(height: r.font(6)),
-                    Text(
-                      l10n.homeCard2StatBody,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: r.font(11),
-                        height: 1.3,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(width: r.font(12)),
-              Expanded(
-                child: Text(
-                  l10n.homeCard2SideBody,
+          Container(
+            width: double.infinity,
+            padding: EdgeInsets.all(r.font(14)),
+            decoration: BoxDecoration(
+              color: AppColors.darkPink,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.homeCard2StatTitle,
                   style: TextStyle(
-                    fontSize: fontSize,
-                    color: AppColors.textDark,
-                    height: 1.4,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: r.font(12),
+                    letterSpacing: 0.3,
                   ),
                 ),
-              ),
-            ],
+                SizedBox(height: r.font(6)),
+                Text(
+                  l10n.homeCard2StatBody,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: r.font(12),
+                    height: 1.3,
+                  ),
+                ),
+              ],
+            ),
           ),
+          SizedBox(height: r.font(16)),
+          EarlyDetectionPoints(fontSize: fontSize),
         ],
       ),
     );

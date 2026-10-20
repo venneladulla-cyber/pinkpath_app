@@ -6,10 +6,11 @@ import '../widgets/pinkpath_header.dart';
 import '../widgets/pinkpath_bottom_nav.dart';
 import '../helper/learn_bottom_nav.dart';
 import '../helper/health_bottom_nav.dart';
+import '../helper/self_check_bottom_nav.dart';
 import 'health_page.dart';
 import 'help_page.dart';
 import 'learn_page.dart';
-import 'self_check_page.dart';
+import 'self_check_tab_page.dart';
 import 'home_content.dart';
 import 'splash_page.dart';
 
@@ -20,8 +21,8 @@ import 'splash_page.dart';
 /// icon row ([PinkPathBottomNav]) at the top, right under the header,
 /// is the only way to switch between them. The bottom of the screen is
 /// reserved for a tab-specific sub-nav instead: Learn shows
-/// [LearnBottomNav] and Health shows [HealthBottomNav]; every other
-/// tab has nothing there.
+/// [LearnBottomNav], Self-check shows [SelfCheckBottomNav] and Health
+/// shows [HealthBottomNav]; every other tab has nothing there.
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -33,7 +34,7 @@ class _HomePageState extends State<HomePage> {
   AppTab _selectedTab = AppTab.home;
 
   /// Which Learn sub-section is showing (0 = Myth vs Fact, 1 = Breast
-  /// Cancer, 2 = Survivor, 3 = Knowledge). Lives here, not in
+  /// Cancer, 2 = Common Questions, 3 = Knowledge). Lives here, not in
   /// [LearnPage], because the bottom nav that controls it now lives in
   /// this Scaffold, not in Learn's body.
   int _learnSubTabIndex = 0;
@@ -43,6 +44,10 @@ class _HomePageState extends State<HomePage> {
   /// [_learnSubTabIndex] — the controlling nav lives in this Scaffold.
   int _healthSubTabIndex = 0;
 
+  /// Which Self-check sub-section is showing (0 = Self-check, 1 =
+  /// Pre-Quiz, 2 = Post-Quiz). Same reasoning as [_learnSubTabIndex].
+  int _selfCheckSubTabIndex = 0;
+
   void _onTabSelected(AppTab tab) => setState(() => _selectedTab = tab);
 
   void _onLearnSubTabSelected(int index) =>
@@ -50,6 +55,9 @@ class _HomePageState extends State<HomePage> {
 
   void _onHealthSubTabSelected(int index) =>
       setState(() => _healthSubTabIndex = index);
+
+  void _onSelfCheckSubTabSelected(int index) =>
+      setState(() => _selfCheckSubTabIndex = index);
 
   void _signOut() async {
     if (!await confirmLogout(context)) return;
@@ -68,7 +76,7 @@ class _HomePageState extends State<HomePage> {
       case AppTab.learn:
         return LearnPage(selectedIndex: _learnSubTabIndex);
       case AppTab.selfCheck:
-        return const SelfCheckPage();
+        return SelfCheckTabPage(selectedIndex: _selfCheckSubTabIndex);
       case AppTab.healthyLiving:
         return HealthPage(selectedIndex: _healthSubTabIndex);
       case AppTab.help:
@@ -85,13 +93,17 @@ class _HomePageState extends State<HomePage> {
           selectedIndex: _learnSubTabIndex,
           onSelected: _onLearnSubTabSelected,
         );
+      case AppTab.selfCheck:
+        return SelfCheckBottomNav(
+          selectedIndex: _selfCheckSubTabIndex,
+          onSelected: _onSelfCheckSubTabSelected,
+        );
       case AppTab.healthyLiving:
         return HealthBottomNav(
           selectedIndex: _healthSubTabIndex,
           onSelected: _onHealthSubTabSelected,
         );
       case AppTab.home:
-      case AppTab.selfCheck:
       case AppTab.help:
         return null;
     }
@@ -115,7 +127,7 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
       // Only shown for tabs that have their own sub-nav (Learn,
-      // Health); every other tab has no bottom bar at all. Wrapped in
+      // Self-check, Health); every other tab has no bottom bar at all. Wrapped in
       // SafeArea(top: false) since both sub-nav bars are plain
       // Containers, not a BottomNavigationBar — they won't avoid the
       // system gesture/home indicator area on their own.

@@ -52,17 +52,12 @@ class VolunteerPage extends StatelessWidget {
                 ),
                 SizedBox(height: r.font(16)),
                 PinkPathCard(
-                  child: SizedBox(
-                    height: r.font(160),
-                    child: Center(
-                      child: Text(
-                        l10n.volunteerContentComingSoon,
-                        style: TextStyle(
-                          fontSize: r.font(13),
-                          fontStyle: FontStyle.italic,
-                          color: AppColors.hintGrey,
-                        ),
-                      ),
+                  child: Text(
+                    l10n.volunteerWhyBody,
+                    style: TextStyle(
+                      fontSize: r.font(14),
+                      color: AppColors.textDark,
+                      height: 1.5,
                     ),
                   ),
                 ),

@@ -15,14 +15,23 @@ import 'session_quiz_question_editor_page.dart';
 /// [quizId]. Questions are read live from Firestore, so anything an
 /// admin adds or edits shows up for everyone without an app update.
 ///
-/// Admins (users whose record has `isAdmin: true`) additionally see an
-/// "Add Question" button and an edit button on each question. Everyone
-/// else just sees and answers the questions.
+/// Editing — adding, editing and deleting questions, and loading the
+/// standard ones — is only offered when [allowEditing] is true AND the
+/// signed-in user is an admin (`isAdmin: true` on their record).
+/// Volunteer Mode passes `allowEditing: true`. User Mode leaves it at its
+/// default of false, so User Mode only ever shows and answers the
+/// questions, even for an account that happens to be marked admin.
 class SessionQuizPage extends StatefulWidget {
   final String quizId;
   final String title;
+  final bool allowEditing;
 
-  const SessionQuizPage({super.key, required this.quizId, required this.title});
+  const SessionQuizPage({
+    super.key,
+    required this.quizId,
+    required this.title,
+    this.allowEditing = false,
+  });
 
   @override
   State<SessionQuizPage> createState() => _SessionQuizPageState();
@@ -38,7 +47,10 @@ class _SessionQuizPageState extends State<SessionQuizPage> {
   @override
   void initState() {
     super.initState();
-    _isAdminStream = AuthService.watchIsAdmin();
+    // Without editing, nobody is treated as admin here, so the page never
+    // even looks up the user's admin flag.
+    _isAdminStream =
+        widget.allowEditing ? AuthService.watchIsAdmin() : Stream.value(false);
     _questionsStream = QuizService.watchQuestions(widget.quizId);
   }
 
@@ -52,15 +64,15 @@ class _SessionQuizPageState extends State<SessionQuizPage> {
     }
   }
 
-  /// Admin-only: writes the sample questions into this (empty) quiz.
-  Future<void> _loadSamples() async {
+  /// Admin-only: writes the standard questions into this (empty) quiz.
+  Future<void> _loadStandardQuestions() async {
     if (_seeding) return;
     final l10n = AppLocalizations.of(context);
     setState(() => _seeding = true);
     try {
-      await QuizService.seedSampleQuestions(widget.quizId);
+      await QuizService.seedStandardQuestions(widget.quizId);
     } on FirebaseException catch (e) {
-      debugPrint('Loading sample questions failed: ${e.code} — $e');
+      debugPrint('Loading standard questions failed: ${e.code} — $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -72,12 +84,67 @@ class _SessionQuizPageState extends State<SessionQuizPage> {
         ),
       );
     } catch (e) {
-      debugPrint('Loading sample questions failed: $e');
+      debugPrint('Loading standard questions failed: $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l10n.quizSaveFailed)));
     } finally {
       if (mounted) setState(() => _seeding = false);
+    }
+  }
+
+  /// Admin-only: asks for confirmation, then permanently deletes
+  /// [question] from Firestore. The list updates by itself afterwards,
+  /// since the page is listening to the database.
+  Future<void> _confirmAndDelete(SessionQuizQuestion question) async {
+    final id = question.id;
+    if (id == null) return;
+    final l10n = AppLocalizations.of(context);
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.deleteQuestionLabel),
+        content: Text(l10n.deleteQuestionMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancelButton),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(
+              l10n.deleteButton,
+              style: TextStyle(
+                color: AppColors.mythRed,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    try {
+      await QuizService.deleteQuestion(widget.quizId, id);
+    } on FirebaseException catch (e) {
+      debugPrint('Deleting quiz question failed: ${e.code} — $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            e.code == 'permission-denied'
+                ? l10n.quizPermissionDeniedError
+                : l10n.quizDeleteFailed,
+          ),
+        ),
+      );
+    } catch (e) {
+      debugPrint('Deleting quiz question failed: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.quizDeleteFailed)));
     }
   }
 
@@ -170,7 +237,7 @@ class _SessionQuizPageState extends State<SessionQuizPage> {
                               if (isAdmin)
                                 Center(
                                   child: OutlinedButton.icon(
-                                    onPressed: _seeding ? null : _loadSamples,
+                                    onPressed: _seeding ? null : _loadStandardQuestions,
                                     icon: _seeding
                                         ? SizedBox(
                                             width: r.font(16),
@@ -181,7 +248,7 @@ class _SessionQuizPageState extends State<SessionQuizPage> {
                                           )
                                         : Icon(Icons.download, size: r.font(18)),
                                     label: Text(
-                                      l10n.loadSampleQuestionsButton,
+                                      l10n.loadStandardQuestionsButton,
                                       style: TextStyle(fontSize: r.font(14)),
                                     ),
                                     style: OutlinedButton.styleFrom(
@@ -209,15 +276,30 @@ class _SessionQuizPageState extends State<SessionQuizPage> {
                                     if (isAdmin)
                                       Align(
                                         alignment: Alignment.centerRight,
-                                        child: IconButton(
-                                          tooltip: l10n.editQuestionLabel,
-                                          icon: Icon(
-                                            Icons.edit,
-                                            color: AppColors.darkPink,
-                                            size: r.font(20),
-                                          ),
-                                          onPressed: () =>
-                                              _openEditor(questions[i]),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            IconButton(
+                                              tooltip: l10n.editQuestionLabel,
+                                              icon: Icon(
+                                                Icons.edit,
+                                                color: AppColors.darkPink,
+                                                size: r.font(20),
+                                              ),
+                                              onPressed: () =>
+                                                  _openEditor(questions[i]),
+                                            ),
+                                            IconButton(
+                                              tooltip: l10n.deleteQuestionLabel,
+                                              icon: Icon(
+                                                Icons.delete_outline,
+                                                color: AppColors.mythRed,
+                                                size: r.font(20),
+                                              ),
+                                              onPressed: () =>
+                                                  _confirmAndDelete(questions[i]),
+                                            ),
+                                          ],
                                         ),
                                       ),
                                     QuizQuestionTile(

@@ -68,10 +68,6 @@
   "@homeCard2StatBody": {
     "description": "Body of the dark stat box on the second Home tab card."
   },
-  "homeCard2SideBody": "Early detection greatly improves treatment success and recovery.",
-  "@homeCard2SideBody": {
-    "description": "Paragraph beside the stat box on the second Home tab card."
-  },
   "homeCard3Title": "How The App Helps You",
   "@homeCard3Title": {
     "description": "Title of the third Home tab card."
@@ -96,45 +92,45 @@
   "@factLabel": {
     "description": "Header strip label on the back (fact) side of a flip card."
   },
-  "myth1": "Only women with a family history get breast cancer.",
+  "myth1": "Breast cancer only affects older women.",
   "@myth1": {
-    "description": "Myth side of card 1."
+    "description": "Myth card 1, front (myth) side."
   },
-  "fact1": "Most people diagnosed with breast cancer have no family history of it at all.",
+  "fact1": "Breast cancer is more common in older women, but younger women can also develop it. Women of all ages should be aware of changes in their breasts.",
   "@fact1": {
-    "description": "Fact side of card 1."
+    "description": "Myth card 1, back (fact) side."
   },
-  "myth2": "A mammogram causes breast cancer to spread.",
+  "myth2": "If there is no pain, there is no breast cancer.",
   "@myth2": {
-    "description": "Myth side of card 2."
+    "description": "Myth card 2, front (myth) side."
   },
-  "fact2": "Mammograms use a very low dose of radiation and do not cause cancer to spread.",
+  "fact2": "Breast cancer can develop without causing pain. A painless lump or another unusual breast change should also be taken seriously.",
   "@fact2": {
-    "description": "Fact side of card 2."
+    "description": "Myth card 2, back (fact) side."
   },
-  "myth3": "Breast cancer always causes a noticeable lump.",
+  "myth3": "Breast cancer is always hereditary.",
   "@myth3": {
-    "description": "Myth side of card 3."
+    "description": "Myth card 3, front (myth) side."
   },
-  "fact3": "Early breast cancer often has no symptoms at all, which is why screening matters.",
+  "fact3": "Most women diagnosed with breast cancer do not have a known family history of the disease. Family history can increase risk, but breast cancer can also occur without it.",
   "@fact3": {
-    "description": "Fact side of card 3."
+    "description": "Myth card 3, back (fact) side."
   },
-  "myth4": "Men cannot get breast cancer.",
+  "myth4": "Wearing a tight bra causes breast cancer.",
   "@myth4": {
-    "description": "Myth side of card 4."
+    "description": "Myth card 4, front (myth) side."
   },
-  "fact4": "Men have breast tissue too and can develop breast cancer.",
+  "fact4": "There is no reliable scientific evidence that wearing tight bras or underwire bras causes breast cancer.",
   "@fact4": {
-    "description": "Fact side of card 4."
+    "description": "Myth card 4, back (fact) side."
   },
-  "myth5": "Wearing an underwire bra increases your risk of breast cancer.",
+  "myth5": "Breast cancer is contagious.",
   "@myth5": {
-    "description": "Myth side of card 5."
+    "description": "Myth card 5, front (myth) side."
   },
-  "fact5": "There is no scientific evidence linking bra style or underwire to breast cancer risk.",
+  "fact5": "Breast cancer cannot spread from one person to another through touching, hugging, sharing food, or living in the same household.",
   "@fact5": {
-    "description": "Fact side of card 5."
+    "description": "Myth card 5, back (fact) side."
   },
   "selfCheckHeaderTitle": "SELF-CHECK",
   "@selfCheckHeaderTitle": {
@@ -277,10 +273,6 @@
   "@helpBody": {
     "description": "Intro paragraph on the help page."
   },
-  "helpSection1Title": "Government hospitals:",
-  "@helpSection1Title": {
-    "description": "Title of the first help resource box."
-  },
   "helpSection2Subtitle": "Need support or have questions?",
   "@helpSection2Subtitle": {
     "description": "Lead-in question above the second help resource box."
@@ -406,10 +398,6 @@
   "@privacyFooter": {
     "description": "Footer note on the splash screen."
   },
-  "ourMissionTitle": "Our Mission",
-  "@ourMissionTitle": {
-    "description": "Title of the third Volunteer home section."
-  },
   "volunteerContentComingSoon": "Content coming soon.",
   "@volunteerContentComingSoon": {
     "description": "Placeholder shown in a Volunteer home section with no body copy yet."
@@ -429,10 +417,6 @@
   "faqTitle": "COMMON QUESTIONS",
   "@faqTitle": {
     "description": "Heading of the FAQ page."
-  },
-  "faqQuestion1Example": "Does every lump mean cancer? (ex)",
-  "@faqQuestion1Example": {
-    "description": "Sample FAQ question 1 — a placeholder example, not a real answer yet."
   },
   "sessionsTabPreQuiz": "Pre-Quiz",
   "@sessionsTabPreQuiz": {
@@ -454,7 +438,7 @@
   "@volunteerPageTitle": {
     "description": "Heading of the Volunteer tab page."
   },
-  "volunteerWhyHeading": "Why Volunteer? / Why Volunteers Matter",
+  "volunteerWhyHeading": "Why Volunteer?",
   "@volunteerWhyHeading": {
     "description": "Subheading on the Volunteer tab page."
   },
@@ -473,10 +457,6 @@
   "learnTabBreastCancer": "Breast Cancer",
   "@learnTabBreastCancer": {
     "description": "Learn tab sub-nav label for the Breast Cancer symptoms list."
-  },
-  "learnTabSurvivor": "Survivor",
-  "@learnTabSurvivor": {
-    "description": "Learn tab sub-nav label for Survivors' Stories."
   },
   "learnTabKnowledge": "Knowledge",
   "@learnTabKnowledge": {
@@ -498,11 +478,11 @@
   "@dietGuideTitle": {
     "description": "Heading of the Diet Guide page."
   },
-  "dietGuideDosHeader": "DO'S OF A DIET",
+  "dietGuideDosHeader": "Do’s: Diet to Reduce Breast Cancer Risk",
   "@dietGuideDosHeader": {
     "description": "Green header of the \"do's\" list."
   },
-  "dietGuideDontsHeader": "DON'TS OF A DIET",
+  "dietGuideDontsHeader": "Don’ts: Diet to Reduce Breast Cancer Risk",
   "@dietGuideDontsHeader": {
     "description": "Red header of the \"don'ts\" list."
   },
@@ -522,42 +502,9 @@
   "@animationPlaceholder": {
     "description": "Placeholder shown in an empty animation slot."
   },
-  "survivorPageTitle": "Survivors' Stories",
-  "@survivorPageTitle": {
-    "description": "Heading of the Survivors' Stories page."
-  },
-  "survivorImagePlaceholder": "Image\n(maybe)",
-  "@survivorImagePlaceholder": {
-    "description": "Placeholder label for a survivor story's image slot."
-  },
-  "survivorBodyPlaceholder": "(Video or text)",
-  "@survivorBodyPlaceholder": {
-    "description": "Placeholder label for a survivor story's video/text content slot."
-  },
   "knowledgeChecksTitle": "KNOWLEDGE CHECKS",
   "@knowledgeChecksTitle": {
     "description": "Heading of the Knowledge Checks page."
-  },
-  "knowledgeCheckLabel": "Knowledge check {number}",
-  "@knowledgeCheckLabel": {
-    "description": "Header of one knowledge check, with its number.",
-    "placeholders": {
-      "number": {
-        "type": "int"
-      }
-    }
-  },
-  "knowledgeCheckHint": "(click and dropdown of questions appear)",
-  "@knowledgeCheckHint": {
-    "description": "Instruction under each knowledge check's header."
-  },
-  "knowledgeQuestionsComingSoon": "More questions coming soon.",
-  "@knowledgeQuestionsComingSoon": {
-    "description": "Placeholder shown when an empty knowledge check is expanded."
-  },
-  "knowledgeMoreQuestionsNote": "(10 such questions in each knowledge check)",
-  "@knowledgeMoreQuestionsNote": {
-    "description": "Note shown under the first knowledge check's sample questions."
   },
   "trueLabel": "True",
   "@trueLabel": {
@@ -566,34 +513,6 @@
   "falseLabel": "False",
   "@falseLabel": {
     "description": "A True/False question's \"False\" option."
-  },
-  "knowledgeQ1Prompt": "Breast cancer only affects older women.",
-  "@knowledgeQ1Prompt": {
-    "description": "Knowledge check 1, sample question 1 (True/False)."
-  },
-  "knowledgeQ2Prompt": "Which of these may be a warning sign?",
-  "@knowledgeQ2Prompt": {
-    "description": "Knowledge check 1, sample question 2 (multiple choice)."
-  },
-  "knowledgeQ2OptionA": "Lump",
-  "@knowledgeQ2OptionA": {
-    "description": "Knowledge check 1, question 2, option A (correct)."
-  },
-  "knowledgeQ2OptionB": "Headache",
-  "@knowledgeQ2OptionB": {
-    "description": "Knowledge check 1, question 2, option B."
-  },
-  "knowledgeQ2OptionC": "Fever",
-  "@knowledgeQ2OptionC": {
-    "description": "Knowledge check 1, question 2, option C."
-  },
-  "knowledgeQ2OptionD": "Cold",
-  "@knowledgeQ2OptionD": {
-    "description": "Knowledge check 1, question 2, option D."
-  },
-  "knowledgeQ3Prompt": "If you notice unusual changes, should you ignore them if they do not hurt?",
-  "@knowledgeQ3Prompt": {
-    "description": "Knowledge check 1, sample question 3 (True/False)."
   },
   "createGoogleAccountLink": "New to Google? Create a Google account",
   "@createGoogleAccountLink": {
@@ -688,10 +607,6 @@
   "@quizPermissionDeniedError": {
     "description": "Shown when Firestore rejects a quiz write as not allowed."
   },
-  "loadSampleQuestionsButton": "Load sample questions",
-  "@loadSampleQuestionsButton": {
-    "description": "Admin-only button on an empty quiz that writes the sample questions to Firestore."
-  },
   "questionNameLabel": "Question name (optional)",
   "@questionNameLabel": {
     "description": "Label of the optional name field in the quiz editor; the name becomes the question's ID in the database."
@@ -751,5 +666,613 @@
   "emailSignInFailedError": "Sign-in failed. Please check your email and password and try again.",
   "@emailSignInFailedError": {
     "description": "Generic fallback error for email/password sign-in failures."
+  },
+  "earlyDetectionPoint1Title": "Better chances of successful treatment",
+  "@earlyDetectionPoint1Title": {
+    "description": "Early detection point 1, bold lead-in."
+  },
+  "earlyDetectionPoint1Body": "Breast cancer detected early is generally easier to treat and has better outcomes.",
+  "@earlyDetectionPoint1Body": {
+    "description": "Early detection point 1, explanation."
+  },
+  "earlyDetectionPoint2Title": "Prevents the cancer from spreading",
+  "@earlyDetectionPoint2Title": {
+    "description": "Early detection point 2, bold lead-in."
+  },
+  "earlyDetectionPoint2Body": "Early diagnosis can help doctors treat cancer before it spreads to other parts of the body.",
+  "@earlyDetectionPoint2Body": {
+    "description": "Early detection point 2, explanation."
+  },
+  "earlyDetectionPoint3Title": "Less intensive treatment",
+  "@earlyDetectionPoint3Title": {
+    "description": "Early detection point 3, bold lead-in."
+  },
+  "earlyDetectionPoint3Body": "Some early-stage cancers can be treated with less extensive surgery or other treatments.",
+  "@earlyDetectionPoint3Body": {
+    "description": "Early detection point 3, explanation."
+  },
+  "earlyDetectionPoint4Title": "Saves lives",
+  "@earlyDetectionPoint4Title": {
+    "description": "Early detection point 4, bold lead-in."
+  },
+  "earlyDetectionPoint4Body": "Early detection can reduce the risk of dying from breast cancer.",
+  "@earlyDetectionPoint4Body": {
+    "description": "Early detection point 4, explanation."
+  },
+  "earlyDetectionPoint5Title": "Protects your health and well-being",
+  "@earlyDetectionPoint5Title": {
+    "description": "Early detection point 5, bold lead-in."
+  },
+  "earlyDetectionPoint5Body": "Recognizing changes early and seeking medical advice can help people make informed decisions about their treatment.",
+  "@earlyDetectionPoint5Body": {
+    "description": "Early detection point 5, explanation."
+  },
+  "earlyDetectionRememberTitle": "Remember",
+  "@earlyDetectionRememberTitle": {
+    "description": "Bold lead-in of the closing note under the early detection points."
+  },
+  "earlyDetectionRememberBody": "A new lump, change in breast shape, skin changes, or unusual nipple discharge should be checked by a healthcare professional. These changes do not always mean cancer, but they should not be ignored.",
+  "@earlyDetectionRememberBody": {
+    "description": "Closing note under the early detection points."
+  },
+  "volunteerWhyBody": "Volunteering with the Stargazer Lily Cancer Foundation is an opportunity to make a meaningful difference in the fight against breast cancer stigma in India. Through awareness programs, hospital initiatives, and the distribution of care packages, we work to educate communities, encourage early detection, and support patients and their families. By joining us, you can help spread awareness, break misconceptions, and create a more informed, compassionate, and supportive society. Your time and efforts can make a lasting impact on someone's life.",
+  "@volunteerWhyBody": {
+    "description": "Body of the \"Why Volunteer?\" box on the Volunteer tab page."
+  },
+  "deleteQuestionLabel": "Delete Question",
+  "@deleteQuestionLabel": {
+    "description": "Admin delete-button tooltip and title of the delete confirmation dialog."
+  },
+  "deleteQuestionMessage": "This will permanently delete this question for everyone. This can't be undone.",
+  "@deleteQuestionMessage": {
+    "description": "Body of the delete-question confirmation dialog."
+  },
+  "deleteButton": "Delete",
+  "@deleteButton": {
+    "description": "Confirm button in the delete confirmation dialog."
+  },
+  "cancelButton": "Cancel",
+  "@cancelButton": {
+    "description": "Cancel button in confirmation dialogs."
+  },
+  "quizDeleteFailed": "Couldn't delete the question. Please try again.",
+  "@quizDeleteFailed": {
+    "description": "Shown when deleting a quiz question fails."
+  },
+  "loadStandardQuestionsButton": "Load standard questions",
+  "@loadStandardQuestionsButton": {
+    "description": "Admin-only button on an empty quiz that writes the standard questions to Firestore."
+  },
+  "myth6": "Finding a lump means you definitely have cancer.",
+  "fact6": "Many breast lumps are non-cancerous. However, every new or unusual lump should be examined by a qualified healthcare professional.",
+  "@myth6": {
+    "description": "Myth card 6, front (myth) side."
+  },
+  "@fact6": {
+    "description": "Myth card 6, back (fact) side."
+  },
+  "myth7": "Breast cancer cannot be treated.",
+  "fact7": "Breast cancer is treatable, especially when detected early. Treatment options depend on the type and stage of cancer and may include surgery, radiation, chemotherapy, hormone therapy, or targeted medicines.",
+  "@myth7": {
+    "description": "Myth card 7, front (myth) side."
+  },
+  "@fact7": {
+    "description": "Myth card 7, back (fact) side."
+  },
+  "myth8": "Only women who have children can get breast cancer.",
+  "fact8": "Women who have never been pregnant can also develop breast cancer. Pregnancy and breastfeeding can influence risk, but they do not guarantee protection.",
+  "@myth8": {
+    "description": "Myth card 8, front (myth) side."
+  },
+  "@fact8": {
+    "description": "Myth card 8, back (fact) side."
+  },
+  "myth9": "A breast examination is shameful or inappropriate.",
+  "fact9": "Breast health is a normal part of healthcare. Women have the right to ask questions, request a female healthcare provider where available, and seek a private, respectful examination.",
+  "@myth9": {
+    "description": "Myth card 9, front (myth) side."
+  },
+  "@fact9": {
+    "description": "Myth card 9, back (fact) side."
+  },
+  "myth10": "If breast cancer runs in the family, nothing can be done to reduce the risk.",
+  "fact10": "Family history can increase risk, but knowing your family history and discussing it with a healthcare professional can help you make informed decisions about screening and risk management.",
+  "@myth10": {
+    "description": "Myth card 10, front (myth) side."
+  },
+  "@fact10": {
+    "description": "Myth card 10, back (fact) side."
+  },
+  "faq1Question": "What is breast cancer?",
+  "faq1Answer": "Breast cancer is a disease in which cells in the breast grow abnormally and form a lump or tumour. Sometimes these cells can spread to other parts of the body.",
+  "@faq1Question": {
+    "description": "Common question 1."
+  },
+  "@faq1Answer": {
+    "description": "Answer to common question 1. Lines are separated by \\n; a line starting with \"• \" is shown as a bullet point."
+  },
+  "faq2Question": "What are the warning signs of breast cancer?",
+  "faq2Answer": "Look out for:\n• A new lump or thickening in the breast or armpit.\n• A sudden change in the size or shape of a breast.\n• Dimpling or puckering of the skin.\n• A nipple that has recently turned inward.\n• Unusual fluid or blood coming from the nipple.\n• Redness, swelling or changes in the skin of the breast.\nIf any of these changes occur, visit a healthcare professional. These signs do not necessarily mean cancer, but they need attention.",
+  "@faq2Question": {
+    "description": "Common question 2."
+  },
+  "@faq2Answer": {
+    "description": "Answer to common question 2. Lines are separated by \\n; a line starting with \"• \" is shown as a bullet point."
+  },
+  "faq3Question": "How can I check for changes in my breasts?",
+  "faq3Answer": "Become familiar with how your breasts normally look and feel. Notice any new changes when bathing, dressing or doing everyday activities. You do not need to follow a complicated routine or perform a special monthly test. If you notice a change, consult a healthcare professional.",
+  "@faq3Question": {
+    "description": "Common question 3."
+  },
+  "@faq3Answer": {
+    "description": "Answer to common question 3. Lines are separated by \\n; a line starting with \"• \" is shown as a bullet point."
+  },
+  "faq4Question": "At what age should I start worrying about breast cancer?",
+  "faq4Answer": "Breast cancer can occur at different ages, although the risk increases with age. Women should be aware of breast changes throughout adulthood. Women aged 30 and above can ask their healthcare providers about clinical breast examinations and appropriate screening options available locally.",
+  "@faq4Question": {
+    "description": "Common question 4."
+  },
+  "@faq4Answer": {
+    "description": "Answer to common question 4. Lines are separated by \\n; a line starting with \"• \" is shown as a bullet point."
+  },
+  "faq5Question": "Does every breast lump mean cancer?",
+  "faq5Answer": "No. Many breast lumps are caused by non-cancerous conditions, such as cysts or other benign changes. However, you cannot reliably determine whether a lump is cancerous by touching it. Have every new or unusual lump examined by a healthcare professional.",
+  "@faq5Question": {
+    "description": "Common question 5."
+  },
+  "@faq5Answer": {
+    "description": "Answer to common question 5. Lines are separated by \\n; a line starting with \"• \" is shown as a bullet point."
+  },
+  "faq6Question": "Is breast cancer curable?",
+  "faq6Answer": "Many breast cancers can be treated successfully, particularly when detected early. Treatment depends on the type and stage of the cancer. Early medical attention can make a significant difference.",
+  "@faq6Question": {
+    "description": "Common question 6."
+  },
+  "@faq6Answer": {
+    "description": "Answer to common question 6. Lines are separated by \\n; a line starting with \"• \" is shown as a bullet point."
+  },
+  "faq7Question": "Does breastfeeding protect against breast cancer?",
+  "faq7Answer": "Breastfeeding is associated with a reduced risk of breast cancer. However, breastfeeding does not completely prevent breast cancer, and women who breastfeed can still develop it.",
+  "@faq7Question": {
+    "description": "Common question 7."
+  },
+  "@faq7Answer": {
+    "description": "Answer to common question 7. Lines are separated by \\n; a line starting with \"• \" is shown as a bullet point."
+  },
+  "faq8Question": "What is a mammogram? Is it painful?",
+  "faq8Answer": "A mammogram is an X-ray examination of the breast that can help detect changes that may be too small to feel. During the test, the breast is briefly compressed between two plates. Some women experience discomfort, but the test is generally quick. Ask a healthcare professional whether you need one based on your age, risk and symptoms.",
+  "@faq8Question": {
+    "description": "Common question 8."
+  },
+  "@faq8Answer": {
+    "description": "Answer to common question 8. Lines are separated by \\n; a line starting with \"• \" is shown as a bullet point."
+  },
+  "faq9Question": "Can breast cancer be prevented?",
+  "faq9Answer": "There is no guaranteed way to prevent breast cancer. However, avoiding tobacco, limiting alcohol, staying physically active and maintaining overall health may help reduce certain risks. Some risk factors, including age and inherited genes, cannot be changed.",
+  "@faq9Question": {
+    "description": "Common question 9."
+  },
+  "@faq9Answer": {
+    "description": "Answer to common question 9. Lines are separated by \\n; a line starting with \"• \" is shown as a bullet point."
+  },
+  "faq10Question": "What should I do if I notice a breast lump but cannot afford a doctor?",
+  "faq10Answer": "Do not ignore a new lump because of financial concerns. Contact your nearest government primary health centre (PHC), community health centre (CHC) or government hospital. Ask an ASHA worker or ANM about available examinations, referrals and financial assistance.",
+  "@faq10Question": {
+    "description": "Common question 10."
+  },
+  "@faq10Answer": {
+    "description": "Answer to common question 10. Lines are separated by \\n; a line starting with \"• \" is shown as a bullet point."
+  },
+  "faq11Question": "Can breast cancer affect both breasts?",
+  "faq11Answer": "Yes. Breast cancer can develop in either breast. In some cases, it can develop in both breasts, either at the same time or at different times.",
+  "@faq11Question": {
+    "description": "Common question 11."
+  },
+  "@faq11Answer": {
+    "description": "Answer to common question 11. Lines are separated by \\n; a line starting with \"• \" is shown as a bullet point."
+  },
+  "faq12Question": "Will I lose my breast if I have breast cancer?",
+  "faq12Answer": "Not necessarily. Some women can have breast-conserving surgery, which removes the cancer while keeping much of the breast. Others may need a mastectomy, which removes the breast. The appropriate treatment depends on the cancer and the individual's medical circumstances. Doctors can discuss available options, including reconstruction where appropriate.",
+  "@faq12Question": {
+    "description": "Common question 12."
+  },
+  "@faq12Answer": {
+    "description": "Answer to common question 12. Lines are separated by \\n; a line starting with \"• \" is shown as a bullet point."
+  },
+  "faq13Question": "Can I get breast cancer if nobody in my family has had it?",
+  "faq13Answer": "Yes. Most women diagnosed with breast cancer have no known family history. A lack of family history does not mean there is no risk.",
+  "@faq13Question": {
+    "description": "Common question 13."
+  },
+  "@faq13Answer": {
+    "description": "Answer to common question 13. Lines are separated by \\n; a line starting with \"• \" is shown as a bullet point."
+  },
+  "faq14Question": "Whom should I approach if I am scared or embarrassed to get examined?",
+  "faq14Answer": "You can speak to a female doctor, nurse, ASHA worker or ANM if one is available. You can request privacy and ask the healthcare worker to explain each step before an examination. Your concerns are valid, and seeking care is a normal part of looking after your health.",
+  "@faq14Question": {
+    "description": "Common question 14."
+  },
+  "@faq14Answer": {
+    "description": "Answer to common question 14. Lines are separated by \\n; a line starting with \"• \" is shown as a bullet point."
+  },
+  "learnTabCommonQuestions": "Common Questions",
+  "@learnTabCommonQuestions": {
+    "description": "Learn tab sub-nav label for the common questions page (replaces the old Survivor tab)."
+  },
+  "yesLabel": "Yes",
+  "@yesLabel": {
+    "description": "Answer option \"Yes\" in Yes/No quiz questions."
+  },
+  "noLabel": "No",
+  "@noLabel": {
+    "description": "Answer option \"No\" in Yes/No quiz questions."
+  },
+  "knowledgeCheck1Heading": "Knowledge Check 1 — Breast Cancer Basics",
+  "@knowledgeCheck1Heading": {
+    "description": "Heading of Knowledge Check 1, with its title."
+  },
+  "kc1Q1Prompt": "Breast cancer can affect women of different ages.",
+  "@kc1Q1Prompt": {
+    "description": "Knowledge Check 1, question 1."
+  },
+  "kc1Q2Prompt": "What is breast cancer?",
+  "@kc1Q2Prompt": {
+    "description": "Knowledge Check 1, question 2."
+  },
+  "kc1Q2Option1": "An infection of the breast",
+  "@kc1Q2Option1": {
+    "description": "Knowledge Check 1, question 2, option 1."
+  },
+  "kc1Q2Option2": "Uncontrolled growth of abnormal breast cells",
+  "@kc1Q2Option2": {
+    "description": "Knowledge Check 1, question 2, option 2."
+  },
+  "kc1Q2Option3": "A hormonal imbalance",
+  "@kc1Q2Option3": {
+    "description": "Knowledge Check 1, question 2, option 3."
+  },
+  "kc1Q2Option4": "A skin disease",
+  "@kc1Q2Option4": {
+    "description": "Knowledge Check 1, question 2, option 4."
+  },
+  "kc1Q3Prompt": "Which may be a warning sign of breast cancer?",
+  "@kc1Q3Prompt": {
+    "description": "Knowledge Check 1, question 3."
+  },
+  "kc1Q3Option1": "A new lump",
+  "@kc1Q3Option1": {
+    "description": "Knowledge Check 1, question 3, option 1."
+  },
+  "kc1Q3Option2": "A change in breast shape",
+  "@kc1Q3Option2": {
+    "description": "Knowledge Check 1, question 3, option 2."
+  },
+  "kc1Q3Option3": "Nipple discharge",
+  "@kc1Q3Option3": {
+    "description": "Knowledge Check 1, question 3, option 3."
+  },
+  "kc1Q3Option4": "All of the above",
+  "@kc1Q3Option4": {
+    "description": "Knowledge Check 1, question 3, option 4."
+  },
+  "kc1Q4Prompt": "A breast lump always means cancer.",
+  "@kc1Q4Prompt": {
+    "description": "Knowledge Check 1, question 4."
+  },
+  "kc1Q5Prompt": "Breast cancer can sometimes have no noticeable symptoms.",
+  "@kc1Q5Prompt": {
+    "description": "Knowledge Check 1, question 5."
+  },
+  "kc1Q6Prompt": "Breast cancer only occurs in women with a family history of cancer.",
+  "@kc1Q6Prompt": {
+    "description": "Knowledge Check 1, question 6."
+  },
+  "kc1Q7Prompt": "What should you do if you notice an unusual breast change?",
+  "@kc1Q7Prompt": {
+    "description": "Knowledge Check 1, question 7."
+  },
+  "kc1Q7Option1": "Ignore it if it doesn't hurt",
+  "@kc1Q7Option1": {
+    "description": "Knowledge Check 1, question 7, option 1."
+  },
+  "kc1Q7Option2": "Wait several months",
+  "@kc1Q7Option2": {
+    "description": "Knowledge Check 1, question 7, option 2."
+  },
+  "kc1Q7Option3": "Speak to a healthcare professional",
+  "@kc1Q7Option3": {
+    "description": "Knowledge Check 1, question 7, option 3."
+  },
+  "kc1Q7Option4": "Diagnose yourself online",
+  "@kc1Q7Option4": {
+    "description": "Knowledge Check 1, question 7, option 4."
+  },
+  "knowledgeCheck2Heading": "Knowledge Check 2 — Know Your Breast Health",
+  "@knowledgeCheck2Heading": {
+    "description": "Heading of Knowledge Check 2, with its title."
+  },
+  "kc2Q1Prompt": "Knowing how your breasts normally look and feel can help you notice changes.",
+  "@kc2Q1Prompt": {
+    "description": "Knowledge Check 2, question 1."
+  },
+  "kc2Q2Prompt": "Which can be a warning sign?",
+  "@kc2Q2Prompt": {
+    "description": "Knowledge Check 2, question 2."
+  },
+  "kc2Q2Option1": "A new lump under the arm",
+  "@kc2Q2Option1": {
+    "description": "Knowledge Check 2, question 2, option 1."
+  },
+  "kc2Q2Option2": "A change in breast size or shape",
+  "@kc2Q2Option2": {
+    "description": "Knowledge Check 2, question 2, option 2."
+  },
+  "kc2Q2Option3": "Nipple pulling inward",
+  "@kc2Q2Option3": {
+    "description": "Knowledge Check 2, question 2, option 3."
+  },
+  "kc2Q2Option4": "All of the above",
+  "@kc2Q2Option4": {
+    "description": "Knowledge Check 2, question 2, option 4."
+  },
+  "kc2Q3Prompt": "Breast cancer always causes pain.",
+  "@kc2Q3Prompt": {
+    "description": "Knowledge Check 2, question 3."
+  },
+  "kc2Q4Prompt": "Which type of nipple discharge may need medical attention?",
+  "@kc2Q4Prompt": {
+    "description": "Knowledge Check 2, question 4."
+  },
+  "kc2Q4Option1": "Blood-stained discharge",
+  "@kc2Q4Option1": {
+    "description": "Knowledge Check 2, question 4, option 1."
+  },
+  "kc2Q4Option2": "No discharge",
+  "@kc2Q4Option2": {
+    "description": "Knowledge Check 2, question 4, option 2."
+  },
+  "kc2Q4Option3": "Normal breast milk during breastfeeding",
+  "@kc2Q4Option3": {
+    "description": "Knowledge Check 2, question 4, option 3."
+  },
+  "kc2Q4Option4": "None of these",
+  "@kc2Q4Option4": {
+    "description": "Knowledge Check 2, question 4, option 4."
+  },
+  "kc2Q5Prompt": "A change in only one breast should be ignored if the other looks normal.",
+  "@kc2Q5Prompt": {
+    "description": "Knowledge Check 2, question 5."
+  },
+  "kc2Q6Prompt": "Which skin change may be a warning sign?",
+  "@kc2Q6Prompt": {
+    "description": "Knowledge Check 2, question 6."
+  },
+  "kc2Q6Option1": "Dimpling",
+  "@kc2Q6Option1": {
+    "description": "Knowledge Check 2, question 6, option 1."
+  },
+  "kc2Q6Option2": "Redness",
+  "@kc2Q6Option2": {
+    "description": "Knowledge Check 2, question 6, option 2."
+  },
+  "kc2Q6Option3": "Flaky skin around the nipple",
+  "@kc2Q6Option3": {
+    "description": "Knowledge Check 2, question 6, option 3."
+  },
+  "kc2Q6Option4": "All of the above",
+  "@kc2Q6Option4": {
+    "description": "Knowledge Check 2, question 6, option 4."
+  },
+  "kc2Q7Prompt": "Finding a breast change means you definitely have cancer.",
+  "@kc2Q7Prompt": {
+    "description": "Knowledge Check 2, question 7."
+  },
+  "knowledgeCheck3Heading": "Knowledge Check 3 — Risk Factors",
+  "@knowledgeCheck3Heading": {
+    "description": "Heading of Knowledge Check 3, with its title."
+  },
+  "kc3Q1Prompt": "Getting older can increase the risk of breast cancer.",
+  "@kc3Q1Prompt": {
+    "description": "Knowledge Check 3, question 1."
+  },
+  "kc3Q2Prompt": "Which can increase breast cancer risk?",
+  "@kc3Q2Prompt": {
+    "description": "Knowledge Check 3, question 2."
+  },
+  "kc3Q2Option1": "Family history",
+  "@kc3Q2Option1": {
+    "description": "Knowledge Check 3, question 2, option 1."
+  },
+  "kc3Q2Option2": "Certain inherited gene changes",
+  "@kc3Q2Option2": {
+    "description": "Knowledge Check 3, question 2, option 2."
+  },
+  "kc3Q2Option3": "Increasing age",
+  "@kc3Q2Option3": {
+    "description": "Knowledge Check 3, question 2, option 3."
+  },
+  "kc3Q2Option4": "All of the above",
+  "@kc3Q2Option4": {
+    "description": "Knowledge Check 3, question 2, option 4."
+  },
+  "kc3Q3Prompt": "Having a family history means you will definitely develop breast cancer.",
+  "@kc3Q3Prompt": {
+    "description": "Knowledge Check 3, question 3."
+  },
+  "kc3Q4Prompt": "Can someone develop breast cancer without a known family history?",
+  "@kc3Q4Prompt": {
+    "description": "Knowledge Check 3, question 4."
+  },
+  "kc3Q5Prompt": "Which lifestyle factor can increase breast cancer risk?",
+  "@kc3Q5Prompt": {
+    "description": "Knowledge Check 3, question 5."
+  },
+  "kc3Q5Option1": "Alcohol consumption",
+  "@kc3Q5Option1": {
+    "description": "Knowledge Check 3, question 5, option 1."
+  },
+  "kc3Q5Option2": "Reading",
+  "@kc3Q5Option2": {
+    "description": "Knowledge Check 3, question 5, option 2."
+  },
+  "kc3Q5Option3": "Drinking water",
+  "@kc3Q5Option3": {
+    "description": "Knowledge Check 3, question 5, option 3."
+  },
+  "kc3Q5Option4": "Sleeping",
+  "@kc3Q5Option4": {
+    "description": "Knowledge Check 3, question 5, option 4."
+  },
+  "kc3Q6Prompt": "Breast cancer risk is determined by only one factor.",
+  "@kc3Q6Prompt": {
+    "description": "Knowledge Check 3, question 6."
+  },
+  "knowledgeCheck4Heading": "Knowledge Check 4 — Screening & Early Detection",
+  "@knowledgeCheck4Heading": {
+    "description": "Heading of Knowledge Check 4, with its title."
+  },
+  "kc4Q1Prompt": "What is the purpose of breast cancer screening?",
+  "@kc4Q1Prompt": {
+    "description": "Knowledge Check 4, question 1."
+  },
+  "kc4Q1Option1": "To treat cancer",
+  "@kc4Q1Option1": {
+    "description": "Knowledge Check 4, question 1, option 1."
+  },
+  "kc4Q1Option2": "To look for cancer before symptoms appear",
+  "@kc4Q1Option2": {
+    "description": "Knowledge Check 4, question 1, option 2."
+  },
+  "kc4Q1Option3": "To prevent all breast cancer",
+  "@kc4Q1Option3": {
+    "description": "Knowledge Check 4, question 1, option 3."
+  },
+  "kc4Q1Option4": "To diagnose every breast lump",
+  "@kc4Q1Option4": {
+    "description": "Knowledge Check 4, question 1, option 4."
+  },
+  "kc4Q2Prompt": "What is a mammogram?",
+  "@kc4Q2Prompt": {
+    "description": "Knowledge Check 4, question 2."
+  },
+  "kc4Q2Option1": "An X-ray image of the breast",
+  "@kc4Q2Option1": {
+    "description": "Knowledge Check 4, question 2, option 1."
+  },
+  "kc4Q2Option2": "A blood test",
+  "@kc4Q2Option2": {
+    "description": "Knowledge Check 4, question 2, option 2."
+  },
+  "kc4Q2Option3": "An ultrasound of the heart",
+  "@kc4Q2Option3": {
+    "description": "Knowledge Check 4, question 2, option 3."
+  },
+  "kc4Q2Option4": "A genetic test",
+  "@kc4Q2Option4": {
+    "description": "Knowledge Check 4, question 2, option 4."
+  },
+  "kc4Q3Prompt": "Mammograms can sometimes detect breast cancer before a lump can be felt.",
+  "@kc4Q3Prompt": {
+    "description": "Knowledge Check 4, question 3."
+  },
+  "kc4Q4Prompt": "Does everyone need exactly the same breast cancer screening schedule?",
+  "@kc4Q4Prompt": {
+    "description": "Knowledge Check 4, question 4."
+  },
+  "kc4Q5Prompt": "Which test is commonly used for breast cancer screening?",
+  "@kc4Q5Prompt": {
+    "description": "Knowledge Check 4, question 5."
+  },
+  "kc4Q5Option1": "Mammogram",
+  "@kc4Q5Option1": {
+    "description": "Knowledge Check 4, question 5, option 1."
+  },
+  "kc4Q5Option2": "ECG",
+  "@kc4Q5Option2": {
+    "description": "Knowledge Check 4, question 5, option 2."
+  },
+  "kc4Q5Option3": "Eye examination",
+  "@kc4Q5Option3": {
+    "description": "Knowledge Check 4, question 5, option 3."
+  },
+  "kc4Q5Option4": "Urine test",
+  "@kc4Q5Option4": {
+    "description": "Knowledge Check 4, question 5, option 4."
+  },
+  "kc4Q6Prompt": "If you notice a new breast lump, should you wait until your next screening appointment?",
+  "@kc4Q6Prompt": {
+    "description": "Knowledge Check 4, question 6."
+  },
+  "kc4Q7Prompt": "Early detection can help make breast cancer easier to treat.",
+  "@kc4Q7Prompt": {
+    "description": "Knowledge Check 4, question 7."
+  },
+  "dietDo1": "Eat plenty of fruits and vegetables, such as broccoli, spinach, carrots and berries.",
+  "@dietDo1": {
+    "description": "Diet guide \"do\" item 1."
+  },
+  "dietDo2": "Include whole grains such as oats, whole-wheat roti, millets and brown rice.",
+  "@dietDo2": {
+    "description": "Diet guide \"do\" item 2."
+  },
+  "dietDo3": "Eat protein-rich foods such as dal, beans, chickpeas, eggs and fish.",
+  "@dietDo3": {
+    "description": "Diet guide \"do\" item 3."
+  },
+  "dietDo4": "Include healthy fats from nuts, seeds and unsaturated oils.",
+  "@dietDo4": {
+    "description": "Diet guide \"do\" item 4."
+  },
+  "dietDo5": "Drink plenty of water and limit sugary beverages.",
+  "@dietDo5": {
+    "description": "Diet guide \"do\" item 5."
+  },
+  "dietDo6": "Maintain a balanced diet to help maintain a healthy weight.",
+  "@dietDo6": {
+    "description": "Diet guide \"do\" item 6."
+  },
+  "dietDo7": "Choose fresh, minimally processed foods more often.",
+  "@dietDo7": {
+    "description": "Diet guide \"do\" item 7."
+  },
+  "dietDont1": "Avoid alcohol, as it increases breast cancer risk.",
+  "@dietDont1": {
+    "description": "Diet guide \"don't\" item 1."
+  },
+  "dietDont2": "Limit processed meats such as sausages, bacon and salami.",
+  "@dietDont2": {
+    "description": "Diet guide \"don't\" item 2."
+  },
+  "dietDont3": "Limit red meat consumption.",
+  "@dietDont3": {
+    "description": "Diet guide \"don't\" item 3."
+  },
+  "dietDont4": "Reduce sugary drinks and foods high in added sugar.",
+  "@dietDont4": {
+    "description": "Diet guide \"don't\" item 4."
+  },
+  "dietDont5": "Avoid eating fast food and heavily processed snacks too frequently.",
+  "@dietDont5": {
+    "description": "Diet guide \"don't\" item 5."
+  },
+  "dietDont6": "Don’t rely on supplements or herbal products to prevent cancer.",
+  "@dietDont6": {
+    "description": "Diet guide \"don't\" item 6."
+  },
+  "dietDont7": "Don’t follow extreme diets or eliminate entire food groups unnecessarily.",
+  "@dietDont7": {
+    "description": "Diet guide \"don't\" item 7."
+  },
+  "selfCheckTabSelfCheck": "Self-check",
+  "@selfCheckTabSelfCheck": {
+    "description": "Self-check tab sub-nav label for the guided self-check."
+  },
+  "selfCheckTabPreQuiz": "Pre-Quiz",
+  "@selfCheckTabPreQuiz": {
+    "description": "Self-check tab sub-nav label for the pre-quiz."
+  },
+  "selfCheckTabPostQuiz": "Post-Quiz",
+  "@selfCheckTabPostQuiz": {
+    "description": "Self-check tab sub-nav label for the post-quiz."
   }
 }

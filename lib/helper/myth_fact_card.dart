@@ -11,6 +11,11 @@ import '../widgets/pinkpath_card.dart';
 /// A card that starts on its "myth" (red) side and flips with a 3D
 /// rotation to reveal the "fact" (green) side when tapped. Tapping again
 /// flips it back. Each card manages its own flip state independently.
+///
+/// [height] is the card's MINIMUM height. A card whose myth or fact text
+/// needs more room than that grows to fit the taller of the two sides, so
+/// long facts are never cut off, and both sides always stay the same size
+/// (so the card doesn't jump in height as it flips).
 class MythFactCard extends StatefulWidget {
   final MythFact data;
   final double height;
@@ -52,10 +57,71 @@ class _MythFactCardState extends State<MythFactCard>
     });
   }
 
+  /// The height this card needs: the larger of the myth side and the fact
+  /// side (header strip + padded text), but never less than [widget.height].
+  /// The text is measured with the same style, width and text scale the
+  /// card faces use, so what's measured is what gets drawn.
+  double _neededHeight(
+    BuildContext context,
+    Responsive r,
+    AppLocalizations l10n,
+    double cardWidth,
+  ) {
+    final baseStyle = DefaultTextStyle.of(context).style;
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+
+    double measure(String text, TextStyle style, double maxWidth, TextAlign align) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: baseStyle.merge(style)),
+        textDirection: direction,
+        textAlign: align,
+        textScaler: scaler,
+      )..layout(maxWidth: maxWidth);
+      return painter.height;
+    }
+
+    final bodyStyle = TextStyle(
+      fontSize: r.font(13),
+      fontWeight: FontWeight.w600,
+    );
+    final headerStyle = TextStyle(
+      fontWeight: FontWeight.bold,
+      fontSize: r.font(13),
+      letterSpacing: 0.5,
+    );
+
+    final bodyWidth = max(50.0, cardWidth - 2 * r.font(12));
+    final bodyHeight = max(
+      measure(widget.data.myth, bodyStyle, bodyWidth, TextAlign.center),
+      measure(widget.data.fact, bodyStyle, bodyWidth, TextAlign.center),
+    );
+    final labelHeight = max(
+      max(
+        measure(l10n.mythLabel, headerStyle, double.infinity, TextAlign.start),
+        measure(l10n.factLabel, headerStyle, double.infinity, TextAlign.start),
+      ),
+      r.font(14), // the icon next to the label
+    );
+
+    final headerHeight = labelHeight + 2 * r.font(6);
+    final bodyPadding = 2 * r.font(12);
+    const safety = 6.0; // absorbs tiny rounding differences
+    return max(widget.height, headerHeight + bodyHeight + bodyPadding + safety);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final r = Responsive(context);
 
+    return LayoutBuilder(builder: (context, constraints) {
+      final height = _neededHeight(context, r, l10n, constraints.maxWidth);
+      return _buildFlipCard(l10n, height);
+    });
+  }
+
+  Widget _buildFlipCard(AppLocalizations l10n, double height) {
     return GestureDetector(
       onTap: _handleTap,
       child: AnimatedBuilder(
@@ -67,7 +133,7 @@ class _MythFactCardState extends State<MythFactCard>
 
           final content = showFrontFace
               ? _CardFace(
-                  height: widget.height,
+                  height: height,
                   label: l10n.mythLabel,
                   icon: Icons.close,
                   headerColor: AppColors.mythRed,
@@ -78,7 +144,7 @@ class _MythFactCardState extends State<MythFactCard>
                   transform: Matrix4.identity()..rotateY(pi),
                   alignment: Alignment.center,
                   child: _CardFace(
-                    height: widget.height,
+                    height: height,
                     label: l10n.factLabel,
                     icon: Icons.check,
                     headerColor: AppColors.factGreen,

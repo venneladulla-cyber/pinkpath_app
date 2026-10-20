@@ -1,9 +1,8 @@
 import '../../l10n/generated/app_localizations.dart';
 
 /// One content section on the Volunteer home page (e.g. "What is
-/// Breast Cancer?", "Our Mission") — a title with body copy still
-/// pending. `body` is left empty until real copy is ready; the page
-/// shows a "coming soon" placeholder for any empty section.
+/// Breast Cancer?") — a title with body copy. `body` may be left empty,
+/// in which case the page shows a "coming soon" placeholder instead.
 class VolunteerSection {
   final String title;
   final String body;
@@ -11,10 +10,12 @@ class VolunteerSection {
   const VolunteerSection({required this.title, this.body = ''});
 }
 
-/// TODO: fill in `body` for each section once real copy is ready — all
-/// three are currently placeholder boxes in the reference design.
+/// The sections shown on the Volunteer home page, in order. "What is
+/// Breast Cancer?" reuses the User Mode Home tab's copy (the same ARB
+/// keys), so both modes always say the same thing. The second section,
+/// "Why Early Detection Matters", has no `body` here because the page
+/// draws it from the shared [EarlyDetectionPoints] widget instead.
 List<VolunteerSection> volunteerSections(AppLocalizations l10n) => [
-      VolunteerSection(title: l10n.homeCard1Title),
+      VolunteerSection(title: l10n.homeCard1Title, body: l10n.homeCard1Body),
       VolunteerSection(title: l10n.homeCard2Title),
-      VolunteerSection(title: l10n.ourMissionTitle),
     ];
