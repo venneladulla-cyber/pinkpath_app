@@ -140,43 +140,6 @@
   "@selfCheckSubtitle": {
     "description": "Instruction under the self-check heading."
   },
-  "selfCheckStep1Video": "Doctor-led self examination video step 1\n(short video — add the real asset here)",
-  "@selfCheckStep1Video": {
-    "description": "Video slot description for self-check step 1."
-  },
-  "selfCheckStep2Video": "Doctor-led self examination video step 2\n(short video — add the real asset here)\n\nContinue with a checkpoint question, and so on for as many steps as there are for an effective examination.",
-  "@selfCheckStep2Video": {
-    "description": "Video slot description for self-check step 2."
-  },
-  "selfCheckCheckpointLabel": "Checkpoint Question {number}:",
-  "@selfCheckCheckpointLabel": {
-    "description": "Heading for a checkpoint quiz, with the step number.",
-    "placeholders": {
-      "number": {
-        "type": "int"
-      }
-    }
-  },
-  "selfCheckPrompt1": "What should you do first? (ex)",
-  "@selfCheckPrompt1": {
-    "description": "Checkpoint question prompt for self-check step 1."
-  },
-  "selfCheckOption1a": "Stand in front of a mirror",
-  "@selfCheckOption1a": {
-    "description": "Checkpoint 1, option A (correct)."
-  },
-  "selfCheckOption1b": "Lie down immediately",
-  "@selfCheckOption1b": {
-    "description": "Checkpoint 1, option B."
-  },
-  "selfCheckOption1c": "Start exercising",
-  "@selfCheckOption1c": {
-    "description": "Checkpoint 1, option C."
-  },
-  "selfCheckOption1d": "Call a friend",
-  "@selfCheckOption1d": {
-    "description": "Checkpoint 1, option D."
-  },
   "selfCheckFootNote1": "If you notice any unusual changes during your self-check, such as a lump, swelling, skin changes, or nipple changes, consult a healthcare professional.",
   "@selfCheckFootNote1": {
     "description": "First guidance note at the bottom of the self-check page."
@@ -289,33 +252,9 @@
   "@exercisesTitle": {
     "description": "Heading of the healthy living page."
   },
-  "exercisesIntro": "Physical activity has been associated with reductions in risk of breast cancer among both premenopausal and postmenopausal women.\n\nDo these exercises every ___ to stay active, maintain a healthy lifestyle, and support your overall well-being.",
+  "exercisesIntro": "Physical activity has been associated with reductions in risk of breast cancer among both premenopausal and postmenopausal women.\n\nDo these exercises every day to stay active, maintain a healthy lifestyle, and support your overall well-being.",
   "@exercisesIntro": {
     "description": "Intro paragraph on the healthy living page. The \"___\" blank needs a real frequency once decided."
-  },
-  "exerciseVideoPlaceholder": "(Silent video of professional showing the exercise step by step)",
-  "@exerciseVideoPlaceholder": {
-    "description": "Placeholder note in each exercise video slot."
-  },
-  "exerciseHeading": "EXERCISE {number}: {name}",
-  "@exerciseHeading": {
-    "description": "Heading of one exercise entry, with its number and name.",
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "exercisePlaceholderName": "(name)",
-  "@exercisePlaceholderName": {
-    "description": "Placeholder exercise name until real exercises are decided."
-  },
-  "exercisePlaceholderInstruction": "(any instuction eg: do 30 times)",
-  "@exercisePlaceholderInstruction": {
-    "description": "Placeholder exercise instruction until real exercises are decided."
   },
   "gettingStartedTitle": "Let's get started!",
   "@gettingStartedTitle": {
@@ -345,22 +284,6 @@
   "@continueWithGoogle": {
     "description": "Label of the Google sign-in button."
   },
-  "agreeToTermsPrefix": "By continuing, you agree to our",
-  "@agreeToTermsPrefix": {
-    "description": "Text before the Terms of Service / Privacy Policy links."
-  },
-  "andConnector": "and",
-  "@andConnector": {
-    "description": "The word \"and\" joining the two legal links."
-  },
-  "termsOfServiceLink": "Terms of Service",
-  "@termsOfServiceLink": {
-    "description": "The \"Terms of Service\" link text."
-  },
-  "privacyPolicyLink": "Privacy Policy",
-  "@privacyPolicyLink": {
-    "description": "The \"Privacy Policy\" link text."
-  },
   "googleSignInFailed": "Google sign-in failed. Please try again.",
   "@googleSignInFailed": {
     "description": "Shown if the Google sign-in flow fails or throws an error."
@@ -373,10 +296,6 @@
         "type": "String"
       }
     }
-  },
-  "legalPageComingSoon": "Coming soon.",
-  "@legalPageComingSoon": {
-    "description": "Shown when tapping the Terms of Service / Privacy Policy links, since those pages don't exist yet."
   },
   "appTagline": "Breast Cancer App",
   "@appTagline": {
@@ -441,14 +360,6 @@
   "volunteerWhyHeading": "Why Volunteer?",
   "@volunteerWhyHeading": {
     "description": "Subheading on the Volunteer tab page."
-  },
-  "volunteerNowHeading": "Volunteer Now!",
-  "@volunteerNowHeading": {
-    "description": "Call-to-action heading on the Volunteer tab page."
-  },
-  "volunteerFormComingSoon": "Coming Soon!",
-  "@volunteerFormComingSoon": {
-    "description": "Shown in place of the sign-up form/link until it's ready."
   },
   "learnTabMythVsFact": "Myth vs Fact",
   "@learnTabMythVsFact": {
@@ -1266,5 +1177,45 @@
   "animationLoadFailed": "Couldn't load the animation.",
   "@animationLoadFailed": {
     "description": "Shown in place of an animation box if its HTML file cannot be loaded."
+  },
+  "exercise1Title": "Exercise 1 - Jumping Jacks",
+  "@exercise1Title": {
+    "description": "Title above exercise 1's animation."
+  },
+  "exercise2Title": "Exercise 2 - Squats",
+  "@exercise2Title": {
+    "description": "Title above exercise 2's animation."
+  },
+  "exercise3Title": "Exercise 3 - High Knees",
+  "@exercise3Title": {
+    "description": "Title above exercise 3's animation."
+  },
+  "exercise4Title": "Exercise 4 - Lunges",
+  "@exercise4Title": {
+    "description": "Title above exercise 4's animation."
+  },
+  "exercise5Title": "Exercise 5 - Side Stretch",
+  "@exercise5Title": {
+    "description": "Title above exercise 5's animation."
+  },
+  "exercise6Title": "Exercise 6 - Tree Pose",
+  "@exercise6Title": {
+    "description": "Title above exercise 6's animation."
+  },
+  "previousButton": "Previous",
+  "@previousButton": {
+    "description": "\"Previous\" button that goes back one step or exercise."
+  },
+  "nextButton": "Next",
+  "@nextButton": {
+    "description": "\"Next\" button that goes forward one step or exercise."
+  },
+  "pauseButton": "Pause",
+  "@pauseButton": {
+    "description": "Button that pauses the animation."
+  },
+  "playButton": "Play",
+  "@playButton": {
+    "description": "Button that resumes a paused animation."
   }
 }

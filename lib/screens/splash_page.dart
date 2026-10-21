@@ -10,6 +10,15 @@ import 'onboarding_page.dart';
 class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
 
+  /// How much of the logo image's height to show, from its middle (1.0 =
+  /// all of it). Lower it to cut more of the empty space above and below the
+  /// artwork; raise it if the artwork starts to get clipped.
+  static const double _logoVisibleHeight = 1.2;
+
+  /// The logo's width: 65% of the screen, kept between 220 and 320.
+  static double _logoWidth(BuildContext context) =>
+      (MediaQuery.sizeOf(context).width * 0.65).clamp(220.0, 320.0).toDouble();
+
   @override
   Widget build(BuildContext context) {
     final r = Responsive(context);
@@ -47,9 +56,20 @@ class SplashPage extends StatelessWidget {
                         children: [
                           // Logo (flower + PinkPath wordmark already
                           // baked into the image asset)
-                          Image.asset(
-                            'assets/images/flower.png',
-                            height: r.font(40),
+                          // The logo image has empty margins above and below
+                          // the artwork. Showing only its middle band
+                          // (_logoVisibleHeight) trims that white space, and
+                          // sizing it by width (_logoWidth) makes it longer.
+                          // Tune the two numbers if needed.
+                          ClipRect(
+                            child: Align(
+                              heightFactor: _logoVisibleHeight,
+                              child: Image.asset(
+                                'assets/images/flower.png',
+                                width: _logoWidth(context),
+                                fit: BoxFit.fitWidth,
+                              ),
+                            ),
                           ),
                           SizedBox(height: r.font(6)),
 

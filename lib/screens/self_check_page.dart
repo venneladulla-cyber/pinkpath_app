@@ -1,23 +1,64 @@
 import 'package:flutter/material.dart';
-
 import '../l10n/generated/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/responsive.dart';
-import '../models/self_check_step.dart';
+import '../widgets/animation_controls.dart';
 import '../widgets/app_background.dart';
-import '../widgets/pinkpath_card.dart';
+import '../widgets/html_animation_view.dart';
 
-/// Self-check section — a guided monthly self-exam: numbered steps
-/// with a video slot and an optional checkpoint quiz each, followed by
-/// guidance notes.
-class SelfCheckPage extends StatelessWidget {
+/// Self-check section — a guided monthly self-exam shown as four animated
+/// steps, one at a time. Previous / Next buttons move between the steps; each
+/// animation carries its own step heading and Pause button. The page always
+/// opens on step 1, and the animation box is only as tall as the animation
+/// itself.
+///
+/// Each step has an English and a Telugu animation in assets/images/ (already
+/// listed in pubspec.yaml); the one that matches the app's language is shown,
+/// and if a Telugu file is missing the English one is shown instead.
+class SelfCheckPage extends StatefulWidget {
   const SelfCheckPage({super.key});
+
+  @override
+  State<SelfCheckPage> createState() => _SelfCheckPageState();
+}
+
+class _SelfCheckPageState extends State<SelfCheckPage> {
+  static const List<_StepFiles> _steps = [
+    _StepFiles(
+      english: 'assets/images/step-1-raise-arm.html',
+      telugu: 'assets/images/step-1-raise-arm-telugu.html',
+    ),
+    _StepFiles(
+      english: 'assets/images/step-2-small-circles.html',
+      telugu: 'assets/images/step-2-small-circles-telugu.html',
+    ),
+    _StepFiles(
+      english: 'assets/images/step-3-strips.html',
+      telugu: 'assets/images/step-3-strips-telugu.html',
+    ),
+    _StepFiles(
+      english: 'assets/images/step-4-switch-sides.html',
+      telugu: 'assets/images/step-4-switch-sides-telugu.html',
+    ),
+  ];
+
+  int _step = 0;
 
   @override
   Widget build(BuildContext context) {
     final r = Responsive(context);
     final l10n = AppLocalizations.of(context);
-    final steps = selfCheckSteps(l10n);
+    final step = _steps[_step];
+
+    // Reading the locale here also rebuilds this page when the language is
+    // switched, so the matching file is shown straight away.
+    final isTelugu = Localizations.localeOf(context).languageCode == 'te';
+    final assetPath = isTelugu ? step.telugu : step.english;
+
+    // The most the animation box may grow to; it shrinks to fit the
+    // animation once that has loaded.
+    final animationHeight =
+        (MediaQuery.sizeOf(context).height * 0.8).clamp(400.0, 720.0).toDouble();
 
     return AppBackground(
       child: SingleChildScrollView(
@@ -53,10 +94,22 @@ class SelfCheckPage extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: r.font(20)),
-                for (final step in steps) ...[
-                  _SelfCheckStepCard(step: step, fontSize: r.font(14)),
-                  SizedBox(height: r.font(20)),
-                ],
+                AnimationControls(
+                  hasPrevious: _step > 0,
+                  hasNext: _step < _steps.length - 1,
+                  // Each step's animation already has its own Pause button.
+                  showPause: false,
+                  onPrevious: () => setState(() => _step--),
+                  onNext: () => setState(() => _step++),
+                ),
+                SizedBox(height: r.font(12)),
+                HtmlAnimationView(
+                  assetPath: assetPath,
+                  fallbackAssetPath: step.english,
+                  height: animationHeight,
+                  fitContentHeight: true,
+                ),
+                SizedBox(height: r.font(20)),
                 Text(
                   l10n.selfCheckFootNote1,
                   style: TextStyle(
@@ -86,162 +139,10 @@ class SelfCheckPage extends StatelessWidget {
   }
 }
 
-/// One numbered step: "N." beside a video-slot card, with an optional
-/// checkpoint quiz card underneath.
-class _SelfCheckStepCard extends StatelessWidget {
-  final SelfCheckStep step;
-  final double fontSize;
+/// The English and Telugu animation files of one step.
+class _StepFiles {
+  final String english;
+  final String telugu;
 
-  const _SelfCheckStepCard({required this.step, required this.fontSize});
-
-  @override
-  Widget build(BuildContext context) {
-    final r = Responsive(context);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              '${step.stepNumber}.',
-              style: TextStyle(
-                fontSize: r.font(18),
-                fontWeight: FontWeight.bold,
-                color: AppColors.textDark,
-              ),
-            ),
-            SizedBox(width: r.font(10)),
-            Expanded(
-              child: PinkPathCard(
-                color: AppColors.lightPinkBg,
-                child: Text(
-                  step.videoDescription,
-                  style: TextStyle(
-                    fontSize: fontSize,
-                    color: AppColors.textDark,
-                    height: 1.5,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-        if (step.checkpoint != null) ...[
-          SizedBox(height: r.font(12)),
-          Padding(
-            padding: EdgeInsets.only(left: r.font(28)),
-            child: _CheckpointQuiz(
-              stepNumber: step.stepNumber,
-              checkpoint: step.checkpoint!,
-              fontSize: fontSize,
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-/// The pink checkpoint-question card: a prompt, tappable options, and
-/// a correct/wrong result once one is selected.
-///
-/// Still a [StatefulWidget] — `_selectedIndex` is genuine UI interaction
-/// state (which option the user tapped), unrelated to which language
-/// is active, so it keeps its own state exactly as before.
-class _CheckpointQuiz extends StatefulWidget {
-  final int stepNumber;
-  final CheckpointQuestion checkpoint;
-  final double fontSize;
-
-  const _CheckpointQuiz({
-    required this.stepNumber,
-    required this.checkpoint,
-    required this.fontSize,
-  });
-
-  @override
-  State<_CheckpointQuiz> createState() => _CheckpointQuizState();
-}
-
-class _CheckpointQuizState extends State<_CheckpointQuiz> {
-  int? _selectedIndex;
-
-  @override
-  Widget build(BuildContext context) {
-    final r = Responsive(context);
-    final l10n = AppLocalizations.of(context);
-    final checkpoint = widget.checkpoint;
-    final isCorrect =
-        _selectedIndex != null && _selectedIndex == checkpoint.correctIndex;
-
-    return PinkPathCard(
-      color: const Color(0xFFF3A9D6),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.selfCheckCheckpointLabel(widget.stepNumber),
-            style: TextStyle(
-              fontSize: widget.fontSize,
-              fontWeight: FontWeight.bold,
-              color: AppColors.textDark,
-            ),
-          ),
-          SizedBox(height: r.font(10)),
-          Text(
-            checkpoint.prompt,
-            style: TextStyle(
-              fontSize: widget.fontSize,
-              fontWeight: FontWeight.bold,
-              fontStyle: FontStyle.italic,
-              color: AppColors.textDark,
-            ),
-          ),
-          SizedBox(height: r.font(8)),
-          for (int i = 0; i < checkpoint.options.length; i++)
-            InkWell(
-              onTap: () => setState(() => _selectedIndex = i),
-              child: Padding(
-                padding: EdgeInsets.symmetric(vertical: r.font(4)),
-                child: Row(
-                  children: [
-                    Icon(
-                      _selectedIndex == i
-                          ? Icons.radio_button_checked
-                          : Icons.radio_button_off,
-                      size: r.font(18),
-                      color: AppColors.textDark,
-                    ),
-                    SizedBox(width: r.font(8)),
-                    Expanded(
-                      child: Text(
-                        checkpoint.options[i],
-                        style: TextStyle(
-                          fontSize: widget.fontSize,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.textDark,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          if (_selectedIndex != null) ...[
-            SizedBox(height: r.font(8)),
-            Text(
-              isCorrect ? l10n.selfCheckQuizCorrect : l10n.selfCheckQuizWrong,
-              style: TextStyle(
-                fontSize: widget.fontSize,
-                fontWeight: FontWeight.bold,
-                color: isCorrect ? AppColors.factGreen : AppColors.mythRed,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
+  const _StepFiles({required this.english, required this.telugu});
 }

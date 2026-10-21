@@ -1,9 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart'
-    show defaultTargetPlatform, TargetPlatform;
-import 'package:flutter/gestures.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/material.dart';
-
 import '../l10n/generated/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/responsive.dart';
@@ -47,28 +44,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
   /// Whether the in-flight attempt is the email one — tells a card
   /// which of its two buttons should show the spinner.
   bool _emailInProgress = false;
-
-  late final TapGestureRecognizer _termsRecognizer;
-  late final TapGestureRecognizer _privacyRecognizer;
-
-  @override
-  void initState() {
-    super.initState();
-    _termsRecognizer = TapGestureRecognizer()..onTap = _showLegalComingSoon;
-    _privacyRecognizer = TapGestureRecognizer()..onTap = _showLegalComingSoon;
-  }
-
-  @override
-  void dispose() {
-    _termsRecognizer.dispose();
-    _privacyRecognizer.dispose();
-    super.dispose();
-  }
-
-  void _showLegalComingSoon() {
-    final l10n = AppLocalizations.of(context);
-    _showSnack(l10n.legalPageComingSoon);
-  }
 
   void _showSnack(String message, {Duration? duration}) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -281,83 +256,34 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           title: l10n.userCardTitle,
                           description: l10n.userCardDescription,
                           isGoogleLoading:
-                              _signingInAs == UserType.user &&
-                              !_emailInProgress,
+                              _signingInAs == UserType.user && !_emailInProgress,
                           isEmailLoading:
                               _signingInAs == UserType.user && _emailInProgress,
                           enabled: enabled,
-                          onGoogleContinue: () => _signInWithGoogle(
-                            UserType.user,
-                            AuthService.signInWithGoogle,
-                          ),
+                          onGoogleContinue: () =>
+                              _signInWithGoogle(UserType.user, AuthService.signInWithGoogle),
                           onEmailContinue: (email, password) =>
-                              _continueWithEmail(
-                                UserType.user,
-                                email,
-                                password,
-                              ),
-                          onCreateAccount: () => _signInWithGoogle(
-                            UserType.user,
-                            AuthService.signInWithGoogleWeb,
-                          ),
+                              _continueWithEmail(UserType.user, email, password),
+                          onCreateAccount: () =>
+                              _signInWithGoogle(UserType.user, AuthService.signInWithGoogleWeb),
                         ),
                         SizedBox(height: r.font(20)),
                         _ModeCard(
                           icon: Icons.volunteer_activism,
                           title: l10n.volunteerCardTitle,
                           description: l10n.volunteerCardDescription,
-                          isGoogleLoading:
-                              _signingInAs == UserType.volunteer &&
+                          isGoogleLoading: _signingInAs == UserType.volunteer &&
                               !_emailInProgress,
-                          isEmailLoading:
-                              _signingInAs == UserType.volunteer &&
+                          isEmailLoading: _signingInAs == UserType.volunteer &&
                               _emailInProgress,
                           enabled: enabled,
-                          onGoogleContinue: () => _signInWithGoogle(
-                            UserType.volunteer,
-                            AuthService.signInWithGoogle,
-                          ),
+                          onGoogleContinue: () =>
+                              _signInWithGoogle(UserType.volunteer, AuthService.signInWithGoogle),
                           onEmailContinue: (email, password) =>
                               _continueWithEmail(
-                                UserType.volunteer,
-                                email,
-                                password,
-                              ),
-                          onCreateAccount: () => _signInWithGoogle(
-                            UserType.volunteer,
-                            AuthService.signInWithGoogleWeb,
-                          ),
-                        ),
-                        SizedBox(height: r.font(28)),
-                        RichText(
-                          textAlign: TextAlign.center,
-                          text: TextSpan(
-                            style: TextStyle(
-                              fontSize: r.font(12),
-                              color: AppColors.textDark,
-                            ),
-                            children: [
-                              TextSpan(text: '${l10n.agreeToTermsPrefix} '),
-                              TextSpan(
-                                text: l10n.termsOfServiceLink,
-                                style: const TextStyle(
-                                  color: AppColors.primaryPink,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                                recognizer: _termsRecognizer,
-                              ),
-                              TextSpan(text: ' ${l10n.andConnector} '),
-                              TextSpan(
-                                text: l10n.privacyPolicyLink,
-                                style: const TextStyle(
-                                  color: AppColors.primaryPink,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                                recognizer: _privacyRecognizer,
-                              ),
-                              const TextSpan(text: '.'),
-                            ],
-                          ),
+                                  UserType.volunteer, email, password),
+                          onCreateAccount: () =>
+                              _signInWithGoogle(UserType.volunteer, AuthService.signInWithGoogleWeb),
                         ),
                         SizedBox(height: r.font(24)),
                       ],
@@ -573,9 +499,9 @@ class _ModeCardState extends State<_ModeCard> {
               child: ElevatedButton(
                 onPressed: widget.enabled
                     ? () => widget.onEmailContinue(
-                        _emailController.text,
-                        _passwordController.text,
-                      )
+                          _emailController.text,
+                          _passwordController.text,
+                        )
                     : null,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primaryPink,

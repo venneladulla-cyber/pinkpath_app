@@ -1,24 +1,61 @@
 import '../l10n/generated/app_localizations.dart';
 
-/// One guided exercise entry on the Healthy Living page: a name, a
-/// short instruction, followed by a video slot demonstrating it.
+/// One guided exercise on the Exercises page: its number, its title
+/// (e.g. "Exercise 1 - Jumping Jacks") and the bundled HTML animation
+/// that demonstrates it — one file for English, one for Telugu.
 class Exercise {
-  final String name;
-  final String instruction;
+  final int number;
+  final String title;
+  final String englishAsset;
+  final String teluguAsset;
 
-  const Exercise({required this.name, required this.instruction});
+  const Exercise({
+    required this.number,
+    required this.title,
+    required this.englishAsset,
+    required this.teluguAsset,
+  });
 }
 
-/// TODO: replace name/instruction with real content once exercises are
-/// finalized, and swap the video placeholder note (used for every
-/// entry, in the page itself) for the real asset/embed per exercise.
+/// The six exercises, in order. The animation files live in
+/// assets/images/ (already listed in pubspec.yaml). The Telugu file for an
+/// exercise is the English file's name plus "-telugu", e.g.
+/// exercise-1-jumping-jacks.html and exercise-1-jumping-jacks-telugu.html.
 List<Exercise> exercises(AppLocalizations l10n) => [
       Exercise(
-        name: l10n.exercisePlaceholderName,
-        instruction: l10n.exercisePlaceholderInstruction,
+        number: 1,
+        title: l10n.exercise1Title,
+        englishAsset: 'assets/images/exercise-1-jumping-jacks.html',
+        teluguAsset: 'assets/images/exercise-1-jumping-jacks-telugu.html',
       ),
       Exercise(
-        name: l10n.exercisePlaceholderName,
-        instruction: l10n.exercisePlaceholderInstruction,
+        number: 2,
+        title: l10n.exercise2Title,
+        englishAsset: 'assets/images/exercise-2-squats.html',
+        teluguAsset: 'assets/images/exercise-2-squats-telugu.html',
+      ),
+      Exercise(
+        number: 3,
+        title: l10n.exercise3Title,
+        englishAsset: 'assets/images/exercise-3-high-knees.html',
+        teluguAsset: 'assets/images/exercise-3-high-knees-telugu.html',
+      ),
+      Exercise(
+        number: 4,
+        title: l10n.exercise4Title,
+        englishAsset: 'assets/images/exercise-4-lunges.html',
+        teluguAsset: 'assets/images/exercise-4-lunges-telugu.html',
+      ),
+      Exercise(
+        number: 5,
+        title: l10n.exercise5Title,
+        englishAsset: 'assets/images/exercise-5-side-stretch.html',
+        teluguAsset: 'assets/images/exercise-5-side-stretch-telugu.html',
+      ),
+      Exercise(
+        number: 6,
+        title: l10n.exercise6Title,
+        englishAsset: 'assets/images/exercise-6-tree-pose.html',
+        teluguAsset: 'assets/images/exercise-6-tree-pose-telugu.html',
       ),
     ];

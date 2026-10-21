@@ -126,34 +126,6 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఏవైనా అసాధారణ మార్పులను గమనించడానికి మరియు అవసరమైతే ముందుగా చర్య తీసుకోవడానికి ప్రతి నెలా ఈ స్వీయ-పరీక్ష చేయండి!';
 
   @override
-  String get selfCheckStep1Video =>
-      'డాక్టర్ నేతృత్వంలోని స్వీయ పరీక్ష వీడియో దశ 1\n(చిన్న వీడియో — ఇక్కడ నిజమైన అసెట్‌ను జోడించండి)';
-
-  @override
-  String get selfCheckStep2Video =>
-      'డాక్టర్ నేతృత్వంలోని స్వీయ పరీక్ష వీడియో దశ 2\n(చిన్న వీడియో — ఇక్కడ నిజమైన అసెట్‌ను జోడించండి)\n\nఒక చెక్‌పాయింట్ ప్రశ్నతో కొనసాగించండి, సమర్థవంతమైన పరీక్షకు ఎన్ని దశలు ఉన్నా అలాగే.';
-
-  @override
-  String selfCheckCheckpointLabel(int number) {
-    return 'చెక్‌పాయింట్ ప్రశ్న $number:';
-  }
-
-  @override
-  String get selfCheckPrompt1 => 'మీరు మొదట ఏమి చేయాలి? (ఉదా.)';
-
-  @override
-  String get selfCheckOption1a => 'అద్దం ముందు నిలబడండి';
-
-  @override
-  String get selfCheckOption1b => 'వెంటనే పడుకోండి';
-
-  @override
-  String get selfCheckOption1c => 'వ్యాయామం మొదలుపెట్టండి';
-
-  @override
-  String get selfCheckOption1d => 'స్నేహితుడికి కాల్ చేయండి';
-
-  @override
   String get selfCheckFootNote1 =>
       'మీ స్వీయ-పరీక్ష సమయంలో గడ్డ, వాపు, చర్మంలో మార్పులు లేదా నిపుల్ మార్పులు వంటి ఏవైనా అసాధారణ మార్పులను గమనిస్తే, ఒక వైద్య నిపుణుడిని సంప్రదించండి.';
 
@@ -251,23 +223,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get exercisesIntro =>
-      'రుతుక్రమం ఆగని మరియు రుతుక్రమం ఆగిన మహిళలు ఇద్దరిలోనూ శారీరక శ్రమ బ్రెస్ట్ క్యాన్సర్ ప్రమాదాన్ని తగ్గించడంతో సంబంధం కలిగి ఉంది.\n\nచురుకుగా ఉండటానికి, ఆరోగ్యకరమైన జీవనశైలిని కొనసాగించడానికి మరియు మీ మొత్తం శ్రేయస్సుకు తోడ్పడటానికి ప్రతి ___ ఈ వ్యాయామాలు చేయండి.';
-
-  @override
-  String get exerciseVideoPlaceholder =>
-      '(వ్యాయామాన్ని దశలవారీగా చూపిస్తున్న నిపుణుడి నిశ్శబ్ద వీడియో)';
-
-  @override
-  String exerciseHeading(int number, String name) {
-    return 'వ్యాయామం $number: $name';
-  }
-
-  @override
-  String get exercisePlaceholderName => '(పేరు)';
-
-  @override
-  String get exercisePlaceholderInstruction =>
-      '(ఏదైనా సూచన ఉదా: 30 సార్లు చేయండి)';
+      'రుతుక్రమం ఆగని మరియు రుతుక్రమం ఆగిన మహిళలు ఇద్దరిలోనూ శారీరక శ్రమ బ్రెస్ట్ క్యాన్సర్ ప్రమాదాన్ని తగ్గించడంతో సంబంధం కలిగి ఉంది.\n\nచురుకుగా ఉండటానికి, ఆరోగ్యకరమైన జీవనశైలిని కొనసాగించడానికి మరియు మీ మొత్తం శ్రేయస్సుకు తోడ్పడటానికి ప్రతిరోజూ ఈ వ్యాయామాలు చేయండి.';
 
   @override
   String get gettingStartedTitle => 'ప్రారంభిద్దాం!';
@@ -294,18 +250,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get continueWithGoogle => 'గూగుల్‌తో కొనసాగించండి';
 
   @override
-  String get agreeToTermsPrefix => 'కొనసాగించడం ద్వారా, మీరు మా';
-
-  @override
-  String get andConnector => 'మరియు';
-
-  @override
-  String get termsOfServiceLink => 'సేవా నిబంధనలు';
-
-  @override
-  String get privacyPolicyLink => 'గోప్యతా విధానం';
-
-  @override
   String get googleSignInFailed =>
       'గూగుల్ సైన్-ఇన్ విఫలమైంది. దయచేసి మళ్ళీ ప్రయత్నించండి.';
 
@@ -313,9 +257,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String accountModeMismatchError(String mode) {
     return 'ఈ ఇమెయిల్ ఇప్పటికే $modeగా నమోదు చేయబడింది. వేరే ఖాతాతో సైన్ ఇన్ చేయడానికి \"గూగుల్‌తో కొనసాగించండి\" మళ్ళీ నొక్కి \"మరో ఖాతాను జోడించండి\" ఎంచుకోండి.';
   }
-
-  @override
-  String get legalPageComingSoon => 'త్వరలో వస్తుంది.';
 
   @override
   String get appTagline => 'బ్రెస్ట్ క్యాన్సర్ యాప్';
@@ -366,12 +307,6 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get volunteerWhyHeading => 'ఎందుకు వాలంటీర్ చేయాలి?';
-
-  @override
-  String get volunteerNowHeading => 'ఇప్పుడే వాలంటీర్ అవ్వండి!';
-
-  @override
-  String get volunteerFormComingSoon => 'త్వరలో వస్తుంది!';
 
   @override
   String get learnTabMythVsFact => 'అపోహ వర్సెస్ వాస్తవం';
@@ -1076,4 +1011,34 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get animationLoadFailed => 'యానిమేషన్‌ను లోడ్ చేయలేకపోయాము.';
+
+  @override
+  String get exercise1Title => 'వ్యాయామం 1 - జంపింగ్ జాక్స్';
+
+  @override
+  String get exercise2Title => 'వ్యాయామం 2 - స్క్వాట్స్';
+
+  @override
+  String get exercise3Title => 'వ్యాయామం 3 - హై నీస్';
+
+  @override
+  String get exercise4Title => 'వ్యాయామం 4 - లంజెస్';
+
+  @override
+  String get exercise5Title => 'వ్యాయామం 5 - సైడ్ స్ట్రెచ్';
+
+  @override
+  String get exercise6Title => 'వ్యాయామం 6 - ట్రీ పోజ్';
+
+  @override
+  String get previousButton => 'మునుపటి';
+
+  @override
+  String get nextButton => 'తదుపరి';
+
+  @override
+  String get pauseButton => 'పాజ్';
+
+  @override
+  String get playButton => 'ప్లే';
 }

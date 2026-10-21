@@ -308,54 +308,6 @@ abstract class AppLocalizations {
   /// **'Do this self-check each month to help you notice any unusual changes and take action early if needed!'**
   String get selfCheckSubtitle;
 
-  /// Video slot description for self-check step 1.
-  ///
-  /// In en, this message translates to:
-  /// **'Doctor-led self examination video step 1\n(short video — add the real asset here)'**
-  String get selfCheckStep1Video;
-
-  /// Video slot description for self-check step 2.
-  ///
-  /// In en, this message translates to:
-  /// **'Doctor-led self examination video step 2\n(short video — add the real asset here)\n\nContinue with a checkpoint question, and so on for as many steps as there are for an effective examination.'**
-  String get selfCheckStep2Video;
-
-  /// Heading for a checkpoint quiz, with the step number.
-  ///
-  /// In en, this message translates to:
-  /// **'Checkpoint Question {number}:'**
-  String selfCheckCheckpointLabel(int number);
-
-  /// Checkpoint question prompt for self-check step 1.
-  ///
-  /// In en, this message translates to:
-  /// **'What should you do first? (ex)'**
-  String get selfCheckPrompt1;
-
-  /// Checkpoint 1, option A (correct).
-  ///
-  /// In en, this message translates to:
-  /// **'Stand in front of a mirror'**
-  String get selfCheckOption1a;
-
-  /// Checkpoint 1, option B.
-  ///
-  /// In en, this message translates to:
-  /// **'Lie down immediately'**
-  String get selfCheckOption1b;
-
-  /// Checkpoint 1, option C.
-  ///
-  /// In en, this message translates to:
-  /// **'Start exercising'**
-  String get selfCheckOption1c;
-
-  /// Checkpoint 1, option D.
-  ///
-  /// In en, this message translates to:
-  /// **'Call a friend'**
-  String get selfCheckOption1d;
-
   /// First guidance note at the bottom of the self-check page.
   ///
   /// In en, this message translates to:
@@ -527,32 +479,8 @@ abstract class AppLocalizations {
   /// Intro paragraph on the healthy living page. The "___" blank needs a real frequency once decided.
   ///
   /// In en, this message translates to:
-  /// **'Physical activity has been associated with reductions in risk of breast cancer among both premenopausal and postmenopausal women.\n\nDo these exercises every ___ to stay active, maintain a healthy lifestyle, and support your overall well-being.'**
+  /// **'Physical activity has been associated with reductions in risk of breast cancer among both premenopausal and postmenopausal women.\n\nDo these exercises every day to stay active, maintain a healthy lifestyle, and support your overall well-being.'**
   String get exercisesIntro;
-
-  /// Placeholder note in each exercise video slot.
-  ///
-  /// In en, this message translates to:
-  /// **'(Silent video of professional showing the exercise step by step)'**
-  String get exerciseVideoPlaceholder;
-
-  /// Heading of one exercise entry, with its number and name.
-  ///
-  /// In en, this message translates to:
-  /// **'EXERCISE {number}: {name}'**
-  String exerciseHeading(int number, String name);
-
-  /// Placeholder exercise name until real exercises are decided.
-  ///
-  /// In en, this message translates to:
-  /// **'(name)'**
-  String get exercisePlaceholderName;
-
-  /// Placeholder exercise instruction until real exercises are decided.
-  ///
-  /// In en, this message translates to:
-  /// **'(any instuction eg: do 30 times)'**
-  String get exercisePlaceholderInstruction;
 
   /// Heading of the onboarding page.
   ///
@@ -596,30 +524,6 @@ abstract class AppLocalizations {
   /// **'Continue with Google'**
   String get continueWithGoogle;
 
-  /// Text before the Terms of Service / Privacy Policy links.
-  ///
-  /// In en, this message translates to:
-  /// **'By continuing, you agree to our'**
-  String get agreeToTermsPrefix;
-
-  /// The word "and" joining the two legal links.
-  ///
-  /// In en, this message translates to:
-  /// **'and'**
-  String get andConnector;
-
-  /// The "Terms of Service" link text.
-  ///
-  /// In en, this message translates to:
-  /// **'Terms of Service'**
-  String get termsOfServiceLink;
-
-  /// The "Privacy Policy" link text.
-  ///
-  /// In en, this message translates to:
-  /// **'Privacy Policy'**
-  String get privacyPolicyLink;
-
   /// Shown if the Google sign-in flow fails or throws an error.
   ///
   /// In en, this message translates to:
@@ -631,12 +535,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This email is already registered as {mode}. Tap Continue with Google again and choose \"Add another account\" to sign in with a different one.'**
   String accountModeMismatchError(String mode);
-
-  /// Shown when tapping the Terms of Service / Privacy Policy links, since those pages don't exist yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon.'**
-  String get legalPageComingSoon;
 
   /// Tagline under the logo on the splash screen.
   ///
@@ -733,18 +631,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Why Volunteer?'**
   String get volunteerWhyHeading;
-
-  /// Call-to-action heading on the Volunteer tab page.
-  ///
-  /// In en, this message translates to:
-  /// **'Volunteer Now!'**
-  String get volunteerNowHeading;
-
-  /// Shown in place of the sign-up form/link until it's ready.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming Soon!'**
-  String get volunteerFormComingSoon;
 
   /// Learn tab sub-nav label for Myth vs Fact.
   ///
@@ -1963,6 +1849,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load the animation.'**
   String get animationLoadFailed;
+
+  /// Title above exercise 1's animation.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise 1 - Jumping Jacks'**
+  String get exercise1Title;
+
+  /// Title above exercise 2's animation.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise 2 - Squats'**
+  String get exercise2Title;
+
+  /// Title above exercise 3's animation.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise 3 - High Knees'**
+  String get exercise3Title;
+
+  /// Title above exercise 4's animation.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise 4 - Lunges'**
+  String get exercise4Title;
+
+  /// Title above exercise 5's animation.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise 5 - Side Stretch'**
+  String get exercise5Title;
+
+  /// Title above exercise 6's animation.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise 6 - Tree Pose'**
+  String get exercise6Title;
+
+  /// "Previous" button that goes back one step or exercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previousButton;
+
+  /// "Next" button that goes forward one step or exercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextButton;
+
+  /// Button that pauses the animation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pauseButton;
+
+  /// Button that resumes a paused animation.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get playButton;
 }
 
 class _AppLocalizationsDelegate

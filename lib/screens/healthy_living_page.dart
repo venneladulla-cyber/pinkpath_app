@@ -1,23 +1,52 @@
 import 'package:flutter/material.dart';
-
 import '../l10n/generated/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/responsive.dart';
 import '../models/exercise.dart';
+import '../widgets/animation_controls.dart';
 import '../widgets/app_background.dart';
+import '../widgets/html_animation_view.dart';
 import '../widgets/pinkpath_card.dart';
 
-/// Healthy living section — an "EXERCISES" title banner, an intro
-/// paragraph on why physical activity matters, then a numbered list of
-/// exercises (name + instruction + a video slot for each).
-class HealthyLivingPage extends StatelessWidget {
+/// Exercises section (Health's 2nd sub-tab) — an "EXERCISES" banner, an
+/// intro paragraph, then ONE exercise at a time: its title, Previous /
+/// Pause / Next buttons, and its animation. The page opens on exercise 1.
+///
+/// The animation follows the app's language: the Telugu file after
+/// "Translate to Telugu", the English file otherwise. If an exercise has
+/// no Telugu file yet, the English one is shown instead.
+class HealthyLivingPage extends StatefulWidget {
   const HealthyLivingPage({super.key});
+
+  @override
+  State<HealthyLivingPage> createState() => _HealthyLivingPageState();
+}
+
+class _HealthyLivingPageState extends State<HealthyLivingPage> {
+  final HtmlAnimationController _animation = HtmlAnimationController();
+  int _index = 0;
+
+  @override
+  void dispose() {
+    _animation.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final r = Responsive(context);
     final l10n = AppLocalizations.of(context);
     final exerciseList = exercises(l10n);
+    final exercise = exerciseList[_index];
+
+    // Reading the locale here also rebuilds this page when the language
+    // is switched, so the matching file is shown straight away.
+    final isTelugu = Localizations.localeOf(context).languageCode == 'te';
+    final assetPath = isTelugu ? exercise.teluguAsset : exercise.englishAsset;
+
+    // About half the screen height, kept within a sensible range.
+    final animationHeight =
+        (MediaQuery.sizeOf(context).height * 0.5).clamp(300.0, 480.0).toDouble();
 
     return AppBackground(
       child: SingleChildScrollView(
@@ -31,8 +60,8 @@ class HealthyLivingPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Title banner — a distinct colored card, not the
-                // whole page's background.
+                // Title banner — a distinct colored card, not the whole
+                // page's background.
                 PinkPathCard(
                   color: AppColors.darkPink,
                   child: Center(
@@ -61,89 +90,38 @@ class HealthyLivingPage extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: r.font(20)),
-                for (int i = 0; i < exerciseList.length; i++) ...[
-                  _ExerciseEntry(
-                    number: i + 1,
-                    exercise: exerciseList[i],
-                    fontSize: r.font(14),
+                PinkPathCard(
+                  color: AppColors.lightPinkBg,
+                  child: Text(
+                    exercise.title,
+                    style: TextStyle(
+                      fontSize: r.font(16),
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textDark,
+                    ),
                   ),
-                  SizedBox(height: r.font(20)),
-                ],
+                ),
+                SizedBox(height: r.font(12)),
+                AnimationControls(
+                  hasPrevious: _index > 0,
+                  hasNext: _index < exerciseList.length - 1,
+                  animation: _animation,
+                  onPrevious: () => setState(() => _index--),
+                  onNext: () => setState(() => _index++),
+                ),
+                SizedBox(height: r.font(12)),
+                HtmlAnimationView(
+                  assetPath: assetPath,
+                  fallbackAssetPath: exercise.englishAsset,
+                  height: animationHeight,
+                  controller: _animation,
+                ),
+                SizedBox(height: r.font(16)),
               ],
             ),
           ),
         ),
       ),
-    );
-  }
-}
-
-/// One "EXERCISE N: (name)" header card + instruction, followed by a
-/// video-slot card underneath.
-class _ExerciseEntry extends StatelessWidget {
-  final int number;
-  final Exercise exercise;
-  final double fontSize;
-
-  const _ExerciseEntry({
-    required this.number,
-    required this.exercise,
-    required this.fontSize,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final r = Responsive(context);
-    final l10n = AppLocalizations.of(context);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        PinkPathCard(
-          color: AppColors.lightPinkBg,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.exerciseHeading(number, exercise.name),
-                style: TextStyle(
-                  fontSize: fontSize,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textDark,
-                ),
-              ),
-              SizedBox(height: r.font(4)),
-              Text(
-                exercise.instruction,
-                style: TextStyle(
-                  fontSize: fontSize,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textDark,
-                ),
-              ),
-            ],
-          ),
-        ),
-        SizedBox(height: r.font(14)),
-        PinkPathCard(
-          color: AppColors.lightPinkBg.withValues(alpha: 0.6),
-          padding: EdgeInsets.all(r.font(16)),
-          child: SizedBox(
-            height: r.font(160),
-            child: Center(
-              child: Text(
-                l10n.exerciseVideoPlaceholder,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: fontSize,
-                  fontStyle: FontStyle.italic,
-                  color: AppColors.textDark,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tree pose exercise animation</title>
+<style>
+:root{--bg:#F4F8F1;--card:#E3F0E6;--ink:#12332B;--mut:#4A6B60;--acc:#2E8B57;--line:#B9CFC2;--font:'Avenir Next','Segoe UI',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1F1A;--card:#1B332B;--ink:#EAF4EE;--mut:#A6C2B5;--acc:#4FB08A;--line:#34554A}}
+html[lang=te]{--font:'Noto Sans Telugu','Nirmala UI',Gautami,'Telugu Sangam MN',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 32px}
+.top{display:flex;justify-content:flex-end;gap:6px;margin-bottom:10px}
+.art{background:var(--card);border-radius:20px;padding:12px}.art svg{display:block;width:100%;height:auto;max-height:50vh}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.3;margin:22px 0 8px}
+p{font-size:clamp(17px,3.4vw,20px);line-height:1.7;color:var(--mut);margin:0 0 12px;max-width:58ch}
+.reps{display:inline-block;font-size:16px;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--acc);color:#fff}
+.safe{font-size:14px;margin-top:18px}
+button{font:inherit;font-size:14px;padding:7px 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ctrl{margin-top:18px}
+</style></head><body><main class="wrap">
+<div class="top"><button id="len" aria-pressed="true">English</button><button id="lte" aria-pressed="false" lang="te">తెలుగు</button></div>
+<div class="art"><svg viewBox="0 0 300 200" role="img" aria-label="Tree pose exercise animation"><line x1="20" y1="174" x2="280" y2="174" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/><g id="f"></g></svg></div>
+<h1 id="h"></h1><p id="how"></p><span class="reps" id="reps"></span><p class="safe" id="safe"></p>
+<div class="ctrl"><button id="pp"></button></div>
+</main>
+<script>
+var INK='#12332B',ARM='#2E8B57';
+var DEF={t:0,lu:0,lf:0,ru:0,rf:0,ll:0,lk:0,rl:0,rk:0,lift:0,hw:0,sw:0,face:0};
+function P(o){var r={};for(var k in DEF)r[k]=o[k]===undefined?DEF[k]:o[k];return r;}
+function flip(p){return P({t:-p.t,lu:-p.ru,lf:-p.rf,ru:-p.lu,rf:-p.lf,ll:-p.rl,lk:-p.rk,rl:-p.ll,rk:-p.lk,lift:p.lift,hw:p.hw,sw:p.sw,face:p.face});}
+function swap(p){return P({t:p.t,lu:p.ru,lf:p.rf,ru:p.lu,rf:p.lf,ll:p.rl,lk:p.rk,rl:p.ll,rk:p.lk,lift:p.lift,hw:p.hw,sw:p.sw,face:p.face});}
+function lerp(a,b,u){var r={};for(var k in a)r[k]=a[k]+(b[k]-a[k])*u;return r;}
+function fig(p){
+ var d=Math.PI/180,t=p.t*d,hw=p.hw,sw=p.sw;
+ function pt(o,a,l){return [o[0]+Math.sin(a*d)*l,o[1]+Math.cos(a*d)*l];}
+ var S=[Math.sin(t)*52,-Math.cos(t)*52],pe=[Math.cos(t),Math.sin(t)];
+ var sl=[S[0]-sw*pe[0],S[1]-sw*pe[1]],sr=[S[0]+sw*pe[0],S[1]+sw*pe[1]],hd=[S[0]+Math.sin(t)*20,S[1]-Math.cos(t)*20];
+ var el=pt(sl,p.lu,28),hl=pt(el,p.lf,26),er=pt(sr,p.ru,28),hr=pt(er,p.rf,26);
+ var hL=[-hw,0],hR=[hw,0],kl=pt(hL,p.ll,38),fl=pt(kl,p.lk,38),kr=pt(hR,p.rl,38),fr=pt(kr,p.rk,38);
+ var ox=150-(fl[0]+fr[0])/2,oy=172-Math.max(fl[1],fr[1])-p.lift;
+ function c(q){return (q[0]+ox).toFixed(1)+','+(q[1]+oy).toFixed(1);}
+ function pl(a,col,w2){return '<polyline points="'+a.map(c).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+w2+'" stroke-linecap="round" stroke-linejoin="round"/>';}
+ var pr=p.face?1:0,CL=pr?'#6E8F83':INK,AL=pr?'#8CCBA8':ARM;
+ var armL=pl([sl,el,hl],AL,8),armR=pl([sr,er,hr],ARM,8);
+ var s=pl([hL,kl,fl],CL,10)+pl([hR,kr,fr],INK,10);
+ if(pr)s+=pl([fl,[fl[0]+10,fl[1]]],CL,8)+pl([fr,[fr[0]+10,fr[1]]],INK,8)+armL;
+ if(hw)s+=pl([hL,hR],INK,10);
+ s+=pl([[0,0],S],INK,13);
+ if(sw)s+=pl([sl,sr],INK,10);
+ s+='<circle cx="'+(hd[0]+ox).toFixed(1)+'" cy="'+(hd[1]+oy).toFixed(1)+'" r="13" fill="'+INK+'"/>';
+ if(!pr)s+=armL;
+ s+=armR;
+ s='<g transform="translate(150 172) scale(.8) translate(-150 -172)">'+s+'</g>';
+ return s;
+}
+if(typeof module!=='undefined')module.exports={fig:fig,P:P,flip:flip,swap:swap,lerp:lerp};
+
+var C={"A": {"lu": 10, "lf": 165, "ru": -10, "rf": -165, "ll": -3, "lk": -3, "rl": 3, "rk": 3, "hw": 6, "sw": 14}, "B": {"lu": 165, "lf": 172, "ru": -165, "rf": -172, "ll": 6, "lk": 3, "rl": 65, "rk": -95, "hw": 6, "sw": 14}, "seq": ["A", "B", "A", "M"], "seg": 2.2, "mir": "flip", "en": ["Tree pose", "Balance on one leg, rest the other foot on your inner thigh, and join your hands overhead.", "Hold 20 seconds on each side"], "te": ["వృక్షాసనం", "ఒక కాలిపై నిలబడి, మరో పాదాన్ని లోపలి తొడపై ఉంచి, చేతులను తలపై జోడించండి.", "ప్రతి వైపు 20 సెకన్లు ఉండండి"]},L={en:{pp:['Pause','Play'],safe:'Stop if you feel pain or dizziness.'},te:{pp:['ఆపండి','ప్లే'],safe:'నొప్పి లేదా తల తిరుగుతున్నట్లు అనిపిస్తే ఆపండి.'}};
+var A=P(C.A),B=P(C.B),M=C.mir==='flip'?flip(B):C.mir==='swap'?swap(B):B,PS={A:A,B:B,M:M};
+function $(x){return document.getElementById(x);}
+function sm(x){return x*x*(3-2*x);}
+var lang='en',paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,T=paused?C.seg:0,last=performance.now();
+function setLang(l){lang=l;document.documentElement.lang=l;var t=C[l];$('h').textContent=t[0];$('how').textContent=t[1];$('reps').textContent=t[2];$('safe').textContent=L[l].safe;
+ $('len').setAttribute('aria-pressed',l==='en');$('lte').setAttribute('aria-pressed',l==='te');$('pp').textContent=L[l].pp[paused?1:0];}
+function draw(){var n=C.seq.length,k=Math.floor(T/C.seg)%n,u=sm((T%C.seg)/C.seg);$('f').innerHTML=fig(lerp(PS[C.seq[k]],PS[C.seq[(k+1)%n]],u));}
+function frame(now){var dt=Math.min(now-last,50)/1000;last=now;if(!paused){T+=dt;draw();}requestAnimationFrame(frame);}
+$('len').onclick=function(){setLang('en');};$('lte').onclick=function(){setLang('te');};
+$('pp').onclick=function(){paused=!paused;$('pp').textContent=L[lang].pp[paused?1:0];};
+setLang('en');draw();requestAnimationFrame(frame);
+</script></body></html>

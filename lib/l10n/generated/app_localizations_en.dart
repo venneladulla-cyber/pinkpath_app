@@ -124,34 +124,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Do this self-check each month to help you notice any unusual changes and take action early if needed!';
 
   @override
-  String get selfCheckStep1Video =>
-      'Doctor-led self examination video step 1\n(short video — add the real asset here)';
-
-  @override
-  String get selfCheckStep2Video =>
-      'Doctor-led self examination video step 2\n(short video — add the real asset here)\n\nContinue with a checkpoint question, and so on for as many steps as there are for an effective examination.';
-
-  @override
-  String selfCheckCheckpointLabel(int number) {
-    return 'Checkpoint Question $number:';
-  }
-
-  @override
-  String get selfCheckPrompt1 => 'What should you do first? (ex)';
-
-  @override
-  String get selfCheckOption1a => 'Stand in front of a mirror';
-
-  @override
-  String get selfCheckOption1b => 'Lie down immediately';
-
-  @override
-  String get selfCheckOption1c => 'Start exercising';
-
-  @override
-  String get selfCheckOption1d => 'Call a friend';
-
-  @override
   String get selfCheckFootNote1 =>
       'If you notice any unusual changes during your self-check, such as a lump, swelling, skin changes, or nipple changes, consult a healthcare professional.';
 
@@ -249,23 +221,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exercisesIntro =>
-      'Physical activity has been associated with reductions in risk of breast cancer among both premenopausal and postmenopausal women.\n\nDo these exercises every ___ to stay active, maintain a healthy lifestyle, and support your overall well-being.';
-
-  @override
-  String get exerciseVideoPlaceholder =>
-      '(Silent video of professional showing the exercise step by step)';
-
-  @override
-  String exerciseHeading(int number, String name) {
-    return 'EXERCISE $number: $name';
-  }
-
-  @override
-  String get exercisePlaceholderName => '(name)';
-
-  @override
-  String get exercisePlaceholderInstruction =>
-      '(any instuction eg: do 30 times)';
+      'Physical activity has been associated with reductions in risk of breast cancer among both premenopausal and postmenopausal women.\n\nDo these exercises every day to stay active, maintain a healthy lifestyle, and support your overall well-being.';
 
   @override
   String get gettingStartedTitle => 'Let\'s get started!';
@@ -291,27 +247,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueWithGoogle => 'Continue with Google';
 
   @override
-  String get agreeToTermsPrefix => 'By continuing, you agree to our';
-
-  @override
-  String get andConnector => 'and';
-
-  @override
-  String get termsOfServiceLink => 'Terms of Service';
-
-  @override
-  String get privacyPolicyLink => 'Privacy Policy';
-
-  @override
   String get googleSignInFailed => 'Google sign-in failed. Please try again.';
 
   @override
   String accountModeMismatchError(String mode) {
     return 'This email is already registered as $mode. Tap Continue with Google again and choose \"Add another account\" to sign in with a different one.';
   }
-
-  @override
-  String get legalPageComingSoon => 'Coming soon.';
 
   @override
   String get appTagline => 'Breast Cancer App';
@@ -362,12 +303,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get volunteerWhyHeading => 'Why Volunteer?';
-
-  @override
-  String get volunteerNowHeading => 'Volunteer Now!';
-
-  @override
-  String get volunteerFormComingSoon => 'Coming Soon!';
 
   @override
   String get learnTabMythVsFact => 'Myth vs Fact';
@@ -1054,4 +989,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get animationLoadFailed => 'Couldn\'t load the animation.';
+
+  @override
+  String get exercise1Title => 'Exercise 1 - Jumping Jacks';
+
+  @override
+  String get exercise2Title => 'Exercise 2 - Squats';
+
+  @override
+  String get exercise3Title => 'Exercise 3 - High Knees';
+
+  @override
+  String get exercise4Title => 'Exercise 4 - Lunges';
+
+  @override
+  String get exercise5Title => 'Exercise 5 - Side Stretch';
+
+  @override
+  String get exercise6Title => 'Exercise 6 - Tree Pose';
+
+  @override
+  String get previousButton => 'Previous';
+
+  @override
+  String get nextButton => 'Next';
+
+  @override
+  String get pauseButton => 'Pause';
+
+  @override
+  String get playButton => 'Play';
 }
