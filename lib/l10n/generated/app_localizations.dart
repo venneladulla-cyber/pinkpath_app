@@ -806,24 +806,6 @@ abstract class AppLocalizations {
   /// **'Importance of maintaining a healthy lifestyle'**
   String get lifeStyleTitle;
 
-  /// Label above the English-language animation slot.
-  ///
-  /// In en, this message translates to:
-  /// **'English:'**
-  String get lifeStyleEnglishLabel;
-
-  /// Label above the Telugu-language animation slot.
-  ///
-  /// In en, this message translates to:
-  /// **'Telugu:'**
-  String get lifeStyleTeluguLabel;
-
-  /// Placeholder shown in an empty animation slot.
-  ///
-  /// In en, this message translates to:
-  /// **'(Insert animation)'**
-  String get animationPlaceholder;
-
   /// Heading of the Knowledge Checks page.
   ///
   /// In en, this message translates to:
@@ -1975,6 +1957,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Post-Quiz'**
   String get selfCheckTabPostQuiz;
+
+  /// Shown in place of an animation box if its HTML file cannot be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the animation.'**
+  String get animationLoadFailed;
 }
 
 class _AppLocalizationsDelegate

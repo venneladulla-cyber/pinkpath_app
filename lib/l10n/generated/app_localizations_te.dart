@@ -407,15 +407,6 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఆరోగ్యకరమైన జీవనశైలిని కొనసాగించడం యొక్క ప్రాముఖ్యత';
 
   @override
-  String get lifeStyleEnglishLabel => 'ఆంగ్లం:';
-
-  @override
-  String get lifeStyleTeluguLabel => 'తెలుగు:';
-
-  @override
-  String get animationPlaceholder => '(యానిమేషన్‌ను చేర్చండి)';
-
-  @override
   String get knowledgeChecksTitle => 'జ్ఞాన పరీక్షలు';
 
   @override
@@ -1082,4 +1073,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get selfCheckTabPostQuiz => 'తదుపరి క్విజ్';
+
+  @override
+  String get animationLoadFailed => 'యానిమేషన్‌ను లోడ్ చేయలేకపోయాము.';
 }

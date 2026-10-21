@@ -490,18 +490,6 @@
   "@lifeStyleTitle": {
     "description": "Heading of the Life Style page."
   },
-  "lifeStyleEnglishLabel": "English:",
-  "@lifeStyleEnglishLabel": {
-    "description": "Label above the English-language animation slot."
-  },
-  "lifeStyleTeluguLabel": "Telugu:",
-  "@lifeStyleTeluguLabel": {
-    "description": "Label above the Telugu-language animation slot."
-  },
-  "animationPlaceholder": "(Insert animation)",
-  "@animationPlaceholder": {
-    "description": "Placeholder shown in an empty animation slot."
-  },
   "knowledgeChecksTitle": "KNOWLEDGE CHECKS",
   "@knowledgeChecksTitle": {
     "description": "Heading of the Knowledge Checks page."
@@ -1274,5 +1262,9 @@
   "selfCheckTabPostQuiz": "Post-Quiz",
   "@selfCheckTabPostQuiz": {
     "description": "Self-check tab sub-nav label for the post-quiz."
+  },
+  "animationLoadFailed": "Couldn't load the animation.",
+  "@animationLoadFailed": {
+    "description": "Shown in place of an animation box if its HTML file cannot be loaded."
   }
 }

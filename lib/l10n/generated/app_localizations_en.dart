@@ -401,15 +401,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lifeStyleTitle => 'Importance of maintaining a healthy lifestyle';
 
   @override
-  String get lifeStyleEnglishLabel => 'English:';
-
-  @override
-  String get lifeStyleTeluguLabel => 'Telugu:';
-
-  @override
-  String get animationPlaceholder => '(Insert animation)';
-
-  @override
   String get knowledgeChecksTitle => 'KNOWLEDGE CHECKS';
 
   @override
@@ -1060,4 +1051,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selfCheckTabPostQuiz => 'Post-Quiz';
+
+  @override
+  String get animationLoadFailed => 'Couldn\'t load the animation.';
 }

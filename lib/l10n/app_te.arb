@@ -118,9 +118,6 @@
   "dietGuideDosHeader": "చేయవలసినవి: రొమ్ము క్యాన్సర్ ప్రమాదాన్ని తగ్గించడానికి",
   "dietGuideDontsHeader": "చేయకూడనివి: రొమ్ము క్యాన్సర్ ప్రమాదాన్ని తగ్గించడానికి",
   "lifeStyleTitle": "ఆరోగ్యకరమైన జీవనశైలిని కొనసాగించడం యొక్క ప్రాముఖ్యత",
-  "lifeStyleEnglishLabel": "ఆంగ్లం:",
-  "lifeStyleTeluguLabel": "తెలుగు:",
-  "animationPlaceholder": "(యానిమేషన్‌ను చేర్చండి)",
   "knowledgeChecksTitle": "జ్ఞాన పరీక్షలు",
   "trueLabel": "నిజం",
   "falseLabel": "అబద్ధం",
@@ -312,5 +309,6 @@
   "dietDont7": "అతిగా ఆహార నియమాలు పాటించకండి లేదా అవసరం లేకుండా ఏదైనా ఒక రకమైన ఆహారాన్ని పూర్తిగా మానేయకండి.",
   "selfCheckTabSelfCheck": "స్వీయ-పరీక్ష",
   "selfCheckTabPreQuiz": "ముందస్తు క్విజ్",
-  "selfCheckTabPostQuiz": "తదుపరి క్విజ్"
+  "selfCheckTabPostQuiz": "తదుపరి క్విజ్",
+  "animationLoadFailed": "యానిమేషన్‌ను లోడ్ చేయలేకపోయాము."
 }
