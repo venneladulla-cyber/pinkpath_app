@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "704526365899-mgj0scl2g28k5690j3ssbt07m4n92fa1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.breastcancer.pinkpath",
+            "certificate_hash": "55161218cfe2478f97e5d0862da3e7e883aeddda"
+          }
+        },
+        {
           "client_id": "704526365899-5shp6v4ccfjqg4f0oanjpsfcqjl2fpif.apps.googleusercontent.com",
           "client_type": 3
         }

@@ -1909,6 +1909,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Play'**
   String get playButton;
+
+  /// No description provided for @deleteAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccountButton;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your account and your data. This cannot be undone.'**
+  String get deleteAccountMessage;
+
+  /// No description provided for @deleteAccountDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted.'**
+  String get deleteAccountDone;
+
+  /// No description provided for @deleteAccountReloginNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'For your security, please sign in again and then delete your account straight away.'**
+  String get deleteAccountReloginNeeded;
+
+  /// No description provided for @deleteAccountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete your account. Please try again.'**
+  String get deleteAccountFailed;
+
+  /// No description provided for @privacyPolicyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicyLink;
+
+  /// No description provided for @medicalDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'PinkPath is for awareness and education only. It does not diagnose or treat any condition. Please consult a doctor or visit your nearest health centre.'**
+  String get medicalDisclaimer;
 }
 
 class _AppLocalizationsDelegate

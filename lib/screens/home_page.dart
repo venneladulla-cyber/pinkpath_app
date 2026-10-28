@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../services/auth_service.dart';
 import '../widgets/confirm_logout_dialog.dart';
 import '../theme/app_tab.dart';
@@ -7,6 +8,7 @@ import '../widgets/pinkpath_bottom_nav.dart';
 import '../helper/learn_bottom_nav.dart';
 import '../helper/health_bottom_nav.dart';
 import '../helper/self_check_bottom_nav.dart';
+import '../widgets/account_actions.dart';
 import 'health_page.dart';
 import 'help_page.dart';
 import 'learn_page.dart';
@@ -22,7 +24,11 @@ import 'splash_page.dart';
 /// is the only way to switch between them. The bottom of the screen is
 /// reserved for a tab-specific sub-nav instead: Learn shows
 /// [LearnBottomNav], Self-check shows [SelfCheckBottomNav] and Health
-/// shows [HealthBottomNav]; every other tab has nothing there.
+/// shows [HealthBottomNav].
+///
+/// The Help tab has no sub-nav, so its bottom area holds
+/// [AccountActions] instead: the medical disclaimer, the privacy policy
+/// link and "Delete my account" (required by Google Play).
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -35,13 +41,12 @@ class _HomePageState extends State<HomePage> {
 
   /// Which Learn sub-section is showing (0 = Myth vs Fact, 1 = Breast
   /// Cancer, 2 = Common Questions, 3 = Knowledge). Lives here, not in
-  /// [LearnPage], because the bottom nav that controls it now lives in
+  /// [LearnPage], because the bottom nav that controls it lives in
   /// this Scaffold, not in Learn's body.
   int _learnSubTabIndex = 0;
 
   /// Which Health sub-section is showing (0 = Diet Guide, 1 =
-  /// Exercises, 2 = Life Style). Same reasoning as
-  /// [_learnSubTabIndex] — the controlling nav lives in this Scaffold.
+  /// Exercises, 2 = Life Style). Same reasoning as [_learnSubTabIndex].
   int _healthSubTabIndex = 0;
 
   /// Which Self-check sub-section is showing (0 = Self-check, 1 =
@@ -84,8 +89,9 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  /// The tab-specific bottom bar for the currently active tab, or null
-  /// for tabs that don't have one.
+  /// The bottom bar for the currently active tab: a sub-nav for Learn,
+  /// Self-check and Health; the account section for Help; nothing for
+  /// Home.
   Widget? _buildBottomBar() {
     switch (_selectedTab) {
       case AppTab.learn:
@@ -103,8 +109,13 @@ class _HomePageState extends State<HomePage> {
           selectedIndex: _healthSubTabIndex,
           onSelected: _onHealthSubTabSelected,
         );
-      case AppTab.home:
       case AppTab.help:
+        // Disclaimer + Privacy policy + Delete my account.
+        return const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 24),
+          child: AccountActions(),
+        );
+      case AppTab.home:
         return null;
     }
   }
@@ -126,13 +137,11 @@ class _HomePageState extends State<HomePage> {
           Expanded(child: _buildBody()),
         ],
       ),
-      // Only shown for tabs that have their own sub-nav (Learn,
-      // Self-check, Health); every other tab has no bottom bar at all. Wrapped in
-      // SafeArea(top: false) since both sub-nav bars are plain
-      // Containers, not a BottomNavigationBar — they won't avoid the
-      // system gesture/home indicator area on their own.
-      bottomNavigationBar:
-          bottomBar == null ? null : SafeArea(top: false, child: bottomBar),
+      // Wrapped in SafeArea(top: false) since none of these bottom
+      // widgets avoid the system gesture/home indicator area on their own.
+      bottomNavigationBar: bottomBar == null
+          ? null
+          : SafeArea(top: false, child: bottomBar),
     );
   }
 }

@@ -301,5 +301,15 @@
   "previousButton": "మునుపటి",
   "nextButton": "తదుపరి",
   "pauseButton": "పాజ్",
-  "playButton": "ప్లే"
+  "playButton": "ప్లే",
+  "deleteAccountButton": "నా ఖాతాను తొలగించు",
+  "deleteAccountTitle": "మీ ఖాతాను తొలగించాలా?",
+  "deleteAccountMessage": "ఇది మీ ఖాతాను మరియు మీ డేటాను శాశ్వతంగా తొలగిస్తుంది. దీన్ని తిరిగి పొందలేరు.",
+  "cancelButton": "రద్దు చేయి",
+  "deleteButton": "తొలగించు",
+  "deleteAccountDone": "మీ ఖాతా తొలగించబడింది.",
+  "deleteAccountReloginNeeded": "మీ భద్రత కోసం, దయచేసి మళ్లీ సైన్ ఇన్ చేసి, వెంటనే మీ ఖాతాను తొలగించండి.",
+  "deleteAccountFailed": "మీ ఖాతాను తొలగించలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
+  "privacyPolicyLink": "గోప్యతా విధానం",
+  "medicalDisclaimer": "PinkPath అవగాహన మరియు విద్య కోసం మాత్రమే. ఇది ఎలాంటి వ్యాధిని నిర్ధారించదు లేదా చికిత్స చేయదు. దయచేసి డాక్టర్‌ను సంప్రదించండి లేదా మీ దగ్గరలోని ఆరోగ్య కేంద్రాన్ని సందర్శించండి."
 }

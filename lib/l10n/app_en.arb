@@ -1217,5 +1217,16 @@
   "playButton": "Play",
   "@playButton": {
     "description": "Button that resumes a paused animation."
-  }
+  },
+  "deleteAccountButton": "Delete my account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountMessage": "This permanently deletes your account and your data. This cannot be undone.",
+  "cancelButton": "Cancel",
+  "deleteButton": "Delete",
+  "deleteAccountDone": "Your account has been deleted.",
+  "deleteAccountReloginNeeded": "For your security, please sign in again and then delete your account straight away.",
+  "deleteAccountFailed": "Could not delete your account. Please try again.",
+  "privacyPolicyLink": "Privacy policy",
+  "medicalDisclaimer": "PinkPath is for awareness and education only. It does not diagnose or treat any condition. Please consult a doctor or visit your nearest health centre."
+
 }

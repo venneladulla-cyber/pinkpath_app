@@ -534,10 +534,10 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఇది ఈ ప్రశ్నను అందరికీ శాశ్వతంగా తొలగిస్తుంది. దీన్ని తిరిగి పొందలేరు.';
 
   @override
-  String get deleteButton => 'తొలగించండి';
+  String get deleteButton => 'తొలగించు';
 
   @override
-  String get cancelButton => 'రద్దు చేయండి';
+  String get cancelButton => 'రద్దు చేయి';
 
   @override
   String get quizDeleteFailed =>
@@ -1041,4 +1041,32 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get playButton => 'ప్లే';
+
+  @override
+  String get deleteAccountButton => 'నా ఖాతాను తొలగించు';
+
+  @override
+  String get deleteAccountTitle => 'మీ ఖాతాను తొలగించాలా?';
+
+  @override
+  String get deleteAccountMessage =>
+      'ఇది మీ ఖాతాను మరియు మీ డేటాను శాశ్వతంగా తొలగిస్తుంది. దీన్ని తిరిగి పొందలేరు.';
+
+  @override
+  String get deleteAccountDone => 'మీ ఖాతా తొలగించబడింది.';
+
+  @override
+  String get deleteAccountReloginNeeded =>
+      'మీ భద్రత కోసం, దయచేసి మళ్లీ సైన్ ఇన్ చేసి, వెంటనే మీ ఖాతాను తొలగించండి.';
+
+  @override
+  String get deleteAccountFailed =>
+      'మీ ఖాతాను తొలగించలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get privacyPolicyLink => 'గోప్యతా విధానం';
+
+  @override
+  String get medicalDisclaimer =>
+      'PinkPath అవగాహన మరియు విద్య కోసం మాత్రమే. ఇది ఎలాంటి వ్యాధిని నిర్ధారించదు లేదా చికిత్స చేయదు. దయచేసి డాక్టర్‌ను సంప్రదించండి లేదా మీ దగ్గరలోని ఆరోగ్య కేంద్రాన్ని సందర్శించండి.';
 }

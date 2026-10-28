@@ -24,6 +24,11 @@ class AuthService {
   static final FirebaseAuth _auth = FirebaseAuth.instance;
   static final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
+  /// How recently someone must have signed in before they can delete
+  /// their account. Firebase itself refuses `user.delete()` for older
+  /// sign-ins, so we check first — before deleting any Firestore data.
+  static const Duration _recentLoginWindow = Duration(minutes: 5);
+
   /// Runs the Google sign-in flow and exchanges it for a Firebase Auth
   /// session. Returns the signed-in [User], or null if the person
   /// cancelled the Google account picker (not an error — just no
@@ -76,7 +81,8 @@ class AuthService {
 
   /// Creates the Firestore record for a brand-new account, tagged with
   /// whichever mode card the person tapped ("User" or "Volunteer").
-  /// New records always start with `isAdmin: false`.
+  /// New records always start with `isAdmin: false` (the Firestore
+  /// rules reject anything else).
   static Future<void> createUserRecord({
     required String uid,
     required String email,
@@ -127,18 +133,14 @@ class AuthService {
   }
 
   /// Signs in through Google's web sign-in page (shown in a browser
-  /// sheet) instead of the device's account picker. Unlike
-  /// [signInWithGoogle], that page offers "Create account" — and once
-  /// the new account exists, the flow carries straight on and signs in
-  /// with it, so a brand-new account lands in the app without being
-  /// picked from a list afterwards.
+  /// sheet) instead of the device's account picker. Only used when
+  /// `kShowCreateGoogleAccountLink` is true in onboarding_page.dart —
+  /// which is now false. Kept here so it can be switched back on later
+  /// once the Web client ID/secret is configured in Firebase.
   ///
   /// Returns the signed-in [User], or null if the person closed the
   /// sheet before finishing (not an error).
   static Future<User?> signInWithGoogleWeb() async {
-    // 'select_account' makes Google show its account chooser (with "Use
-    // another account" → "Create account") even if a Google session is
-    // already open in the browser.
     final provider = GoogleAuthProvider()
       ..setCustomParameters({'prompt': 'select_account'});
     try {
@@ -150,6 +152,56 @@ class AuthService {
       }
       rethrow;
     }
+  }
+
+  /// Permanently deletes the signed-in person's data and account.
+  ///
+  /// Order matters:
+  ///  1. Check the sign-in is recent enough. If not, throw
+  ///     'requires-recent-login' BEFORE touching any data, so we never
+  ///     end up with the Firestore record gone but the account still there.
+  ///  2. Delete their Firestore record(s).
+  ///  3. Delete the Firebase Auth account.
+  ///  4. Sign out of Google so the picker doesn't reuse the account.
+  ///
+  /// Callers should catch [FirebaseAuthException] with code
+  /// 'requires-recent-login', sign the person out, and ask them to sign
+  /// in again and delete straight away.
+  static Future<void> deleteAccount() async {
+    final user = _auth.currentUser;
+    if (user == null) return;
+
+    // 1. Recent-login check.
+    final token = await user.getIdTokenResult();
+    final authTime = token.authTime;
+    if (authTime == null ||
+        DateTime.now().difference(authTime) > _recentLoginWindow) {
+      throw FirebaseAuthException(
+        code: 'requires-recent-login',
+        message: 'Please sign in again before deleting your account.',
+      );
+    }
+
+    final uid = user.uid;
+
+    // 2. Delete Firestore data.
+    // TODO: if users/volunteers store data in OTHER collections
+    // (posts, session records, etc.), delete those documents here too,
+    // e.g.:
+    //   final posts = await _firestore
+    //       .collection('posts')
+    //       .where('authorId', isEqualTo: uid)
+    //       .get();
+    //   for (final doc in posts.docs) {
+    //     await doc.reference.delete();
+    //   }
+    await _firestore.collection('users').doc(uid).delete();
+
+    // 3. Delete the Auth account.
+    await user.delete();
+
+    // 4. Clear the cached Google account.
+    await _googleSignIn.signOut();
   }
 
   /// Signs out of both Firebase Auth and the Google account picker

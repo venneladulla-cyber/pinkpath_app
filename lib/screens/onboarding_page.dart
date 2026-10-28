@@ -1,6 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../config/app_links.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/responsive.dart';
@@ -12,23 +16,25 @@ import 'home_page.dart';
 import '../volunteer/screens/volunteer_home_page.dart';
 
 /// Whether each card shows the "New to Google? Create a Google account"
-/// link (under "or sign in with email"). On. The link opens Google's web
-/// sign-in page in a browser sheet, which came up black on the old test
-/// emulator, so check it on a real phone or a standard emulator before
-/// publishing — and set this to `false` if it misbehaves there.
-const bool kShowCreateGoogleAccountLink = true;
+/// link. OFF: that link uses Firebase's web sign-in flow, which needs a
+/// separate Web client ID/secret setup and was failing with a 401.
+/// People can still create a Google account through "Continue with
+/// Google" → "Add another account" on the device's account picker.
+const bool kShowCreateGoogleAccountLink = false;
 
 /// Screen 2 — "Let's get started!" with a User card and a Volunteer
 /// card. Each card offers, top to bottom: "Continue with Google", an
-/// expandable "or sign in with email" form, and (on Android/iOS) a "New to
-/// Google? Create a Google account" link.
+/// expandable "or sign in with email" form, and (only if
+/// [kShowCreateGoogleAccountLink] is true) a "Create a Google account"
+/// link. Below the cards: the medical disclaimer and a privacy policy
+/// link.
 ///
 /// Both sign-in methods funnel into the same [_handleSignedInUser] once
 /// they produce a Firebase [User]: [AuthService] looks the account up
 /// in Firestore — brand new → creates a record tagged with whichever
 /// card was tapped; existing account under the SAME mode → proceeds;
-/// existing account under the OTHER mode → rejected with an error,
-/// rather than silently switching them into whichever mode is stored.
+/// existing account under the OTHER mode → signed out and rejected with
+/// an error, rather than silently switching them into the stored mode.
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
 
@@ -62,6 +68,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
     });
   }
 
+  Future<void> _openPrivacyPolicy() async {
+    final ok = await launchUrl(
+      Uri.parse(kPrivacyPolicyUrl),
+      mode: LaunchMode.inAppBrowserView,
+    );
+    if (!ok) debugPrint('Could not open $kPrivacyPolicyUrl');
+  }
+
   /// Once either sign-in method produces a signed-in [User], looks the
   /// account up in Firestore and either rejects a mode mismatch,
   /// registers a brand-new account, or routes an existing one to its
@@ -71,6 +85,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
     final existingType = await AuthService.lookUpUserType(user.uid);
     if (existingType != null && existingType != requestedType) {
+      // Wrong card for this account: sign them out so they aren't left
+      // signed in (and routed into the app on next launch).
+      await AuthService.signOut();
       if (!mounted) return;
       final existingModeLabel = existingType == UserType.user
           ? l10n.userCardTitle
@@ -109,9 +126,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   /// Runs one Google sign-in attempt for [requestedType]'s card. [signIn]
   /// is either [AuthService.signInWithGoogle] (the device's account
-  /// picker) or [AuthService.signInWithGoogleWeb] (Google's web page,
-  /// which offers "Create account"). Both end the same way: Firestore
-  /// check, then the matching home page.
+  /// picker) or [AuthService.signInWithGoogleWeb] (Google's web page).
+  /// Both end the same way: Firestore check, then the matching home page.
   Future<void> _signInWithGoogle(
     UserType requestedType,
     Future<User?> Function() signIn,
@@ -132,10 +148,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
       }
       await _handleSignedInUser(user, requestedType);
     } catch (e) {
-      // TODO: remove this debugPrint once sign-in is confirmed working
-      // end-to-end — it's here so the real exception (not just the
-      // generic user-facing message) shows up in the terminal while
-      // diagnosing setup issues.
       debugPrint('Google sign-in failed: $e');
       if (!mounted) return;
       _showSnack(l10n.googleSignInFailed);
@@ -256,36 +268,79 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           title: l10n.userCardTitle,
                           description: l10n.userCardDescription,
                           isGoogleLoading:
-                              _signingInAs == UserType.user && !_emailInProgress,
+                              _signingInAs == UserType.user &&
+                              !_emailInProgress,
                           isEmailLoading:
                               _signingInAs == UserType.user && _emailInProgress,
                           enabled: enabled,
-                          onGoogleContinue: () =>
-                              _signInWithGoogle(UserType.user, AuthService.signInWithGoogle),
+                          onGoogleContinue: () => _signInWithGoogle(
+                            UserType.user,
+                            AuthService.signInWithGoogle,
+                          ),
                           onEmailContinue: (email, password) =>
-                              _continueWithEmail(UserType.user, email, password),
-                          onCreateAccount: () =>
-                              _signInWithGoogle(UserType.user, AuthService.signInWithGoogleWeb),
+                              _continueWithEmail(
+                                UserType.user,
+                                email,
+                                password,
+                              ),
+                          onCreateAccount: () => _signInWithGoogle(
+                            UserType.user,
+                            AuthService.signInWithGoogleWeb,
+                          ),
                         ),
                         SizedBox(height: r.font(20)),
                         _ModeCard(
                           icon: Icons.volunteer_activism,
                           title: l10n.volunteerCardTitle,
                           description: l10n.volunteerCardDescription,
-                          isGoogleLoading: _signingInAs == UserType.volunteer &&
+                          isGoogleLoading:
+                              _signingInAs == UserType.volunteer &&
                               !_emailInProgress,
-                          isEmailLoading: _signingInAs == UserType.volunteer &&
+                          isEmailLoading:
+                              _signingInAs == UserType.volunteer &&
                               _emailInProgress,
                           enabled: enabled,
-                          onGoogleContinue: () =>
-                              _signInWithGoogle(UserType.volunteer, AuthService.signInWithGoogle),
+                          onGoogleContinue: () => _signInWithGoogle(
+                            UserType.volunteer,
+                            AuthService.signInWithGoogle,
+                          ),
                           onEmailContinue: (email, password) =>
                               _continueWithEmail(
-                                  UserType.volunteer, email, password),
-                          onCreateAccount: () =>
-                              _signInWithGoogle(UserType.volunteer, AuthService.signInWithGoogleWeb),
+                                UserType.volunteer,
+                                email,
+                                password,
+                              ),
+                          onCreateAccount: () => _signInWithGoogle(
+                            UserType.volunteer,
+                            AuthService.signInWithGoogleWeb,
+                          ),
                         ),
                         SizedBox(height: r.font(24)),
+
+                        // Disclaimer + privacy policy, shown before anyone
+                        // creates an account.
+                        Text(
+                          l10n.medicalDisclaimer,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: AppColors.textDark,
+                            fontSize: r.font(12),
+                          ),
+                        ),
+                        SizedBox(height: r.font(4)),
+                        Center(
+                          child: TextButton(
+                            onPressed: _openPrivacyPolicy,
+                            child: Text(
+                              l10n.privacyPolicyLink,
+                              style: TextStyle(
+                                fontSize: r.font(13),
+                                color: AppColors.primaryPink,
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: r.font(12)),
                       ],
                     ),
                   ),
@@ -310,14 +365,12 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
 /// One mode card: an icon, a title + description, then — top to bottom —
 /// a "Continue with Google" button, an expandable "or sign in with
-/// email" form, and (on Android/iOS) a "New to Google? Create a Google
-/// account" link.
+/// email" form, and (only if [kShowCreateGoogleAccountLink]) a "Create
+/// a Google account" link.
 ///
 /// TODO: `icon` is a placeholder (a generic Material icon) standing in
-/// for the reference design's custom illustrations (a woman icon for
-/// User, hands-holding-a-heart for Volunteer) — swap for
-/// Image.asset(...) once real icon assets exist. (The Google "G" logo
-/// itself is already real — assets/images/google_logo.png.)
+/// for the reference design's custom illustrations — swap for
+/// Image.asset(...) once real icon assets exist.
 class _ModeCard extends StatefulWidget {
   final IconData icon;
   final String title;
@@ -499,9 +552,9 @@ class _ModeCardState extends State<_ModeCard> {
               child: ElevatedButton(
                 onPressed: widget.enabled
                     ? () => widget.onEmailContinue(
-                          _emailController.text,
-                          _passwordController.text,
-                        )
+                        _emailController.text,
+                        _passwordController.text,
+                      )
                     : null,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primaryPink,
@@ -526,10 +579,8 @@ class _ModeCardState extends State<_ModeCard> {
               ),
             ),
           ],
-          // 3. New to Google? Create a Google account. Opens Google's
-          // web sign-in page (which offers "Create account") and signs in
-          // with the new account — see AuthService.signInWithGoogleWeb.
-          // The browser-sheet sign-in is only supported on Android/iOS.
+          // 3. "Create a Google account" link — hidden while
+          // kShowCreateGoogleAccountLink is false.
           if (kShowCreateGoogleAccountLink &&
               (defaultTargetPlatform == TargetPlatform.android ||
                   defaultTargetPlatform == TargetPlatform.iOS)) ...[

@@ -1019,4 +1019,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playButton => 'Play';
+
+  @override
+  String get deleteAccountButton => 'Delete my account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountMessage =>
+      'This permanently deletes your account and your data. This cannot be undone.';
+
+  @override
+  String get deleteAccountDone => 'Your account has been deleted.';
+
+  @override
+  String get deleteAccountReloginNeeded =>
+      'For your security, please sign in again and then delete your account straight away.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Could not delete your account. Please try again.';
+
+  @override
+  String get privacyPolicyLink => 'Privacy policy';
+
+  @override
+  String get medicalDisclaimer =>
+      'PinkPath is for awareness and education only. It does not diagnose or treat any condition. Please consult a doctor or visit your nearest health centre.';
 }

@@ -1,12 +1,19 @@
 import 'package:flutter/material.dart';
+
 import '../../l10n/generated/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/responsive.dart';
+import '../../widgets/account_actions.dart';
 import '../../widgets/app_background.dart';
 import '../../widgets/pinkpath_card.dart';
 
 /// "Volunteer" — the 4th top-level Volunteer Mode tab: a "Why
 /// Volunteer?" heading with the foundation's message underneath.
+///
+/// The bottom of the page holds [AccountActions]: the medical
+/// disclaimer, the privacy policy link and "Delete my account"
+/// (required by Google Play). It uses dark text here because this
+/// page has a light background.
 class VolunteerPage extends StatelessWidget {
   const VolunteerPage({super.key});
 
@@ -60,6 +67,12 @@ class VolunteerPage extends StatelessWidget {
                     ),
                   ),
                 ),
+                SizedBox(height: r.font(24)),
+
+                // Disclaimer + Privacy policy + Delete my account.
+                const AccountActions(onDarkBackground: false),
+
+                SizedBox(height: r.font(8)),
               ],
             ),
           ),
